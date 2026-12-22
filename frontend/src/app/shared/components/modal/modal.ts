@@ -14,7 +14,7 @@ import { ModalStack, type StackedModal } from './modal-stack';
 
 /**
  * A modal dialog on the native `<dialog>` element (focus trap, Esc and top layer for free).
- * Open while `open` is true; `dismissable` allows closing with Esc / backdrop. Several
+ * Open while `open` is true; `dismissable` allows closing with Esc, Back or a tap outside. Several
  * open dialogs queue up (see ModalStack).
  */
 @Component({
@@ -59,5 +59,21 @@ export class Modal implements StackedModal {
   protected onCancel(e: Event): void {
     if (!this.dismissable()) e.preventDefault();
     else this.closed.emit();
+  }
+
+  /** Whether the press began outside: selecting text and letting go out there doesn't close. */
+  protected pressedOutside = false;
+
+  protected onClick(e: MouseEvent): void {
+    if (this.dismissable() && this.pressedOutside && this.outside(e)) this.closed.emit();
+    this.pressedOutside = false;
+  }
+
+  /** On the backdrop, whose events go to the dialog too, as do those on its frame. */
+  protected outside(e: MouseEvent): boolean {
+    const d = this.dialog().nativeElement;
+    if (e.target !== d) return false;
+    const r = d.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   }
 }

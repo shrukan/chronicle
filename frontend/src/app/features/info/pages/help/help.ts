@@ -99,7 +99,7 @@ const SETTINGS: Topic[] = [
   },
   {
     title: 'Your device’s Back button',
-    text: 'It closes an open window. Windows that need an answer, such as a hand-over, stay.',
+    text: 'It closes an open window, as does a tap outside it. Windows that need an answer, such as a hand-over, stay.',
   },
 ];
 

@@ -1,8 +1,12 @@
+<!-- The click is a tap outside the dialog; the keyboard's way is Esc (cancel). -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <dialog
   #dialog
   [class.paper]="!fullscreen()"
   [class.fullscreen]="fullscreen()"
   (cancel)="onCancel($event)"
+  (pointerdown)="pressedOutside = outside($event)"
+  (click)="onClick($event)"
   [attr.aria-label]="label()"
 >
   <ng-content />
