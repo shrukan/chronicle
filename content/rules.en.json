@@ -1,0 +1,604 @@
+{
+  "chapters": [
+    {
+      "title": "The game",
+      "sections": [
+        {
+          "id": "gameplay",
+          "title": "Gameplay",
+          "page": 9,
+          "body": [
+            "*My Father’s Work* takes place over the course of three **Generations**. Each Generation consists of three **rounds** which represent the Early, Middle, and Late years of your life. During each round, you will take turns choosing and performing a single action in clockwise order. An action is performed by placing one or more of your pieces (Servants, Caretakers, and your Self) on a single Location in Town or on your Estate and immediately carrying out that action. If you cannot or do not want to take any more actions, you must “pass.” A round ends once all players have passed.",
+            "At the end of three Generations, the game is over and points are tallied. The player with the most points wins. It is important for new players to note that Resources and money **do not** carry over from Generation to Generation (see “End of a Generation” on page 22). All shared tracks—except the Score Track—on the game board will be reset as well, so do not be discouraged if a Generation has left you penniless and shunned by the Angry Mob as each Generation is a fresh start and the villagers are very gullible.",
+            { "example": ["A Generation follows this sequence:\nStart of Generation\nRound 1 - Early Years\nRound 2 - Middle Years\nRound 3 - Late Years\nEnd of Generation"] }
+          ]
+        },
+        {
+          "id": "storybook",
+          "title": "Consulting the Storybook",
+          "page": 9,
+          "icons": ["StorybookToken"],
+          "body": [
+            "At the end of each round and Generation, you will need to consult the Storybook app and perform any tasks that the scenario may require before setting up for the next round of play. Usually, this will include retrieving items from the Scenario Box and putting them into play. Sometimes, the story will provide a reason for these items, sometimes it will not. Simply tap on the appropriate button to move the story forward and perform any actions required.",
+            "When you see the {icon:StorybookToken} symbol on a Location in Town, a card, or on a Storybook token, this means you will be able to perform a special Storybook action. This action can be performed by tapping the appropriate button in the app.",
+            { "example": ["The Storybook may give players secret messages or choices that only they should read. Be sure to follow the Storybook’s instructions closely. It is always up to that player what information they share or do not share with the group."] },
+            "Unless otherwise stated, the Storybook should be visible to all players during the game as it may have important instructions for setup or bonuses when you perform certain actions. It may even provide secret messages for players or change some of the rules of the game! Rules in the Storybook supersede any rules in this rulebook and must always be followed as written."
+          ]
+        },
+        {
+          "id": "start-of-generation",
+          "title": "Start of a Generation",
+          "page": 10,
+          "terms": ["Start of Generation", "Storage Shed"],
+          "body": [
+            "*Consult the Storybook, then:*",
+            "At the start of each Generation, all players draw one Experiment each from the A deck, the B deck, and the C deck to form their starting hand of three cards.",
+            { "image": "starting-hand", "alt": "One Experiment from each of the A, B and C decks" },
+            "Then, all players activate any Start of Generation abilities and suffer any penalties from their Estate Upgrades. Some Estate Upgrades (marked with a cracked stone border) that list penalties must be taken at the start of every Generation.",
+            { "example": ["Each player begins the game with a Storage Shed. This will allow them to gain a Resource of their choice. A “Resource” can be a Knowledge cube or an Ingredient or even money."] },
+            { "example": ["When an Estate Upgrade lists a penalty, it means that you must also suffer that penalty at the start of every Generation. For example, if you have a Dungeon, you gain 1 Creepy and 1 Insanity at the start of each Generation."] }
+          ]
+        },
+        {
+          "id": "start-of-round",
+          "title": "Start of a Round",
+          "page": 10,
+          "body": [
+            "*Consult the Storybook, then:*",
+            "As stated previously, there are three rounds per Generation. The app will keep track of the current round and Generation, and provide reminders when you reach the end of a Generation.",
+            "At the start of each round, each player draws one Experiment from the deck of their choice.",
+            "Then, each player gains **$3** from the supply."
+          ]
+        },
+        {
+          "id": "round-structure",
+          "title": "Round Structure",
+          "page": 10,
+          "terms": ["Start Player"],
+          "icons": ["StartPlayerToken"],
+          "body": [
+            "Beginning with the Start Player, each player takes **one** action for their turn, then play continues to the next player in clockwise order. An action consists of placing one or more pieces on a single Location and receiving the benefit **and** penalties shown there. If a player does not have any pieces available to take an action, they **must** pass. Once a player has passed, they can take no further actions this round. Once all players have passed, the round ends."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your turn",
+      "sections": [
+        {
+          "id": "your-turn",
+          "title": "Your Turn",
+          "page": 11,
+          "body": [
+            "On your turn, choose any piece(s) in your Quarters and place them on a single Location in **Town** or on your **Estate** then perform that Location’s effect immediately. You may place multiple pieces of a single type on a Location and receive the effect for each piece placed.",
+            {
+              "example": ["Annette places a Servant piece on the Park. Since she is the first player to place a piece here, she pays nothing to the supply, receives a Chemical, and ends her turn."],
+              "image": "pay-first",
+              "alt": "A Servant on the Park, which gives a Chemical"
+            },
+            "You may place pieces on a Location that is already occupied:",
+            "If a **Town Location** already contains **any** player’s pieces (including your own), you must **pay $1 to the supply as an added cost**. You never pay more than $1 total for this, no matter how many pieces occupy the Location, nor how many pieces you place at the same time.",
+            "There is never an added cost to place pieces on a Location on your Estate, even if there are already other pieces there. But, you may only perform one Estate action each turn.",
+            {
+              "example": ["Annette wants to collect 2 Gears on her turn, however John has already placed his Self piece on the Blacksmith. Annette places two Servants on the Blacksmith and pays $1 to the supply. She performs the Blacksmith ability twice and receives 2 Gears."],
+              "image": "pay-occupied",
+              "alt": "Two Servants placed on the occupied Blacksmith for $1, which gives 2 Gears"
+            }
+          ]
+        },
+        {
+          "id": "pieces",
+          "title": "Different Types of Player Pieces",
+          "page": 11,
+          "body": [
+            "You have three types of pieces that you may use to take actions. Each type has a uniquely-shaped base and functions differently. At the start of the game and the beginning of each Generation, you will only have your Spouse (which functions the same as a Servant), a Caretaker, and your Self."
+          ]
+        },
+        {
+          "id": "servants",
+          "title": "Servants (and Spouse)",
+          "page": 11,
+          "terms": ["Servant", "Spouse", "Lost"],
+          "body": [
+            "A circle piece represents a Servant. Servants are oblivious workers that mainly perform actions in Town. The circle piece with spikes represents your Spouse. *Your Spouse functions just like any other Servant, but sometimes story or game effects will refer to this piece specifically.*",
+            { "image": "servant-lost", "alt": "The Servant Cost of Record Knowledge: one Servant" },
+            "You may also place your Servants on your Estate Locations. However, this may result in the Servant(s) being overcome with terror and sent to Lost at the end of the round. Notice the Servant Cost listed in the upper corner of the Record Knowledge action. If a Servant is assigned to Record Knowledge, they will see too much and will be returned to Lost **at the end** of the round.",
+            { "image": "servants-lost", "alt": "The Servant Cost of Perform Experiment: two Servants" },
+            "Similarly, the Perform Experiment action requires 2 Servants to complete and both Servants are returned to Lost at the end of the round.",
+            { "example": ["A piece that becomes Lost can be purchased again during a later round. Which means you can regain your Spouse if you have enough money, just as in real life."] }
+          ]
+        },
+        {
+          "id": "caretaker",
+          "title": "Caretaker",
+          "page": 12,
+          "terms": ["Caretaker"],
+          "body": [
+            "A square piece represents a Caretaker. These corrupted minions are too monstrous to be seen in public, and may **only** perform **Estate** actions, but they suffer no penalties for doing so."
+          ]
+        },
+        {
+          "id": "self",
+          "title": "Self",
+          "page": 12,
+          "terms": ["Self"],
+          "body": [
+            "Your “Self” piece represents **you**. You may place your Self in Town or in your Estate to perform either type of action.",
+            "When placing your Self to perform an action in Town, you get to perform that action **twice** and you **do not** pay the $1 penalty if that Location already contains other pieces. Some Locations are marked with the **No Self Bonus symbol** (×1). You may only perform the action in these Locations **once** when your place your Self there.",
+            {
+              "example": ["Some Locations in town are marked with a No Self Bonus symbol. When your Self visits these locations, the ability listed can only be performed once instead of twice."],
+              "image": "no-self-bonus",
+              "alt": "The Church with the No Self Bonus symbol beside its name: use only once"
+            }
+          ]
+        },
+        {
+          "id": "free-actions",
+          "title": "“Free” Actions",
+          "page": 17,
+          "terms": ["free action", "Free action", "Free Action"],
+          "body": [
+            "Sometimes, an ability will offer a “free action.” A free action is an ability that you may take at any time during your turn in addition to your regular turn action. However, it is not “free” of cost: You must still pay any costs or penalties associated with the action in order to perform it."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Town",
+      "sections": [
+        {
+          "id": "penalty-locations",
+          "title": "Creepy, Insane, & Angry Mob Locations",
+          "page": 12,
+          "body": [
+            "Some Locations in Town have a darker background with spikes and have penalty symbols listed on the border. This indicates a Location deemed suspicious by the townsfolk. When you place pieces on a Location of this type, you must also suffer the listed penalty (or penalties). If you gain an Insanity or Creepy, move your token one space **to the right** on the appropriate track. If you Anger the Mob, move the Angry Mob token one space **to the left**. It does not matter how many pieces you place for a single action, you still only suffer the penalty **once per turn**. For example, your Self piece allows you to use a Location effect twice, but you only receive this negative once.",
+            {
+              "example": ["John wants to collect 2 Bodies from the Cemetery. Annette has already placed a Servant in that location. John decides to place his Self token there. He collects 2 Bodies from the Cemetery and does not have to pay the extra $1 (because he is placing his Self). Then, he suffers the penalty for that Location—1 Creepy & 1 Angry Mob—only once."],
+              "image": "penalty-once",
+              "alt": "A Self on the occupied Cemetery gains 2 Bodies, 1 Creepy and 1 Angry Mob"
+            }
+          ]
+        },
+        {
+          "id": "town-actions",
+          "title": "Town Actions",
+          "page": 13,
+          "body": [
+            "Depending on the current scenario you are playing, the layout and function of the Locations in Town may change. But here is a basic rundown of the most common structures and their abilities:"
+          ]
+        },
+        {
+          "id": "resources",
+          "title": "Resources",
+          "page": 13,
+          "terms": ["Resource"],
+          "body": [
+            "There are two main types of resources in *My Father’s Work*: Ingredients and Knowledge. Both will be integral to completing Experiments and can be gained from various Locations around Town and also from completing Experiments themselves.",
+            { "image": "ingredients", "alt": "The Ingredients: Chemical, Animal, Gear and Body" },
+            { "image": "knowledge", "alt": "The Knowledge cubes: Chemistry blue, Biology green, Engineering yellow, Occult gray" },
+            { "example": ["Each player begins the game with a Storage Shed. This will allow them to gain a Resource of their choice. A “Resource” can be a Knowledge cube or an Ingredient or even money."] }
+          ]
+        },
+        {
+          "id": "ingredients",
+          "title": "Ingredients - Park, Blacksmith, Cemetery, Farmer’s Market",
+          "page": 13,
+          "terms": ["Ingredient", "Park", "Blacksmith", "Cemetery", "Farmer’s Market", "Farmer's Market"],
+          "icons": ["Animal_Icon", "Bodies_Icon", "BodyResource", "Chemical_Icon", "Gears_Icon"],
+          "body": [
+            { "image": "ingredients", "alt": "The Ingredients: Chemical, Animal, Gear and Body" },
+            "These are the most common types of Locations in the game. For each piece you place at one of these Locations, gain the type of Ingredient listed and add it to your Quarters. Locations may provide multiple Ingredients. For every piece you place there, you always gain the full benefit listed."
+          ]
+        },
+        {
+          "id": "knowledge",
+          "title": "Knowledge - Traveling Caravan, Library",
+          "page": 13,
+          "terms": ["Knowledge", "Library", "Traveling Caravan"],
+          "body": [
+            { "image": "knowledge", "alt": "The Knowledge cubes: Chemistry blue, Biology green, Engineering yellow, Occult gray" },
+            "Knowledge is represented by cubes of four different colors. For each piece you place at one of these Locations, gain the color of Knowledge listed and add it to your Quarters.",
+            { "example": ["While Locations can provide Knowledge, the most consistent way to gain Knowledge is to Complete A-Level Experiments. A-Level Experiments will always allow you to gain Knowledge as a reward."] },
+            { "image": "library", "alt": "The Library: Biology, Chemistry or Engineering Knowledge" },
+            "Some Locations, such as the Library, have a diagonal slash between rewards. This means that you may gain your choice of one of the benefits listed. *If you use the Location more than once (by placing multiple pieces, for example), you may choose to collect the same or a different benefit for each use.*"
+          ]
+        },
+        {
+          "id": "laborers-union",
+          "title": "Laborer’s Union",
+          "page": 14,
+          "terms": ["Laborer’s Union", "Laborer's Union", "Lost"],
+          "body": [
+            { "image": "laborers-union", "alt": "The Laborer’s Union: pay to gain a Servant" },
+            "The Laborer’s Union may change depending on the scenario, however this Location will always provide you a new Servant. Pay any costs listed, take a Servant of your color from Lost and place it in your Quarters. *You can only gain pieces from Lost and only pieces in your color, so if there are none available, you cannot take this action.* Servants gained in this way may be used later in the same round of play. Unless otherwise stated, Servants (or any other pieces) return to your Quarters at the end of each round to be used again and return to Lost at the end of the Generation.",
+            "Sometimes, the Laborer’s Union will have an **infinity symbol** (∞) above the ability. This means that with one placement, you may perform this action as many times as you would like (and can pay for)."
+          ]
+        },
+        {
+          "id": "builders-office",
+          "title": "Builder’s Office",
+          "page": 14,
+          "terms": ["Builder’s Office", "Builder's Office"],
+          "body": [
+            { "image": "builders-office", "alt": "An Estate Upgrade tile with its cost in the bottom corner" },
+            "When you place a piece at this Location, you may buy one Estate Upgrade tile from the four available on the board by paying the cost (in $) listed in the circle at the bottom of the tile. Place the tile in the first empty plot on your Estate, from left to right. Then, resolve any penalties on the tile. The listed ability becomes available to use immediately. When an Upgrade is taken from the line-up, immediately slide the other tiles at the Builder’s Office down to fill in any gaps and place a newly-drawn tile into the first space.",
+            "You cannot build more than one Estate Upgrade with the same name. At the end of the game, each Estate Upgrade on your Estate will be worth 1VP."
+          ]
+        },
+        {
+          "id": "estate-upgrades",
+          "title": "Building Estate Upgrades",
+          "page": 14,
+          "terms": ["Estate Upgrade"],
+          "body": [
+            "Your Estate has plots for eight Estate Upgrades. When you buy an Upgrade it must be placed in the next available plot from left to right. The first three plots require no additional $ to build. However, each subsequent plot lists an amount in $ that must be paid in order to place the tile (in addition to the cost of the Upgrade).",
+            { "image": "estate-plots", "alt": "The plots after the first three cost $1 or $2" },
+            "If your first three plots are full when you gain an Upgrade, you **must** either spend the $ listed on the next available plot to expand your Estate to the next space (always left to right) **OR** discard an Upgrade from your Estate and build the new Upgrade in that plot. This Upgrade tile is discarded to the game box. You must expand from left to right: you cannot choose to build on a more expensive plot first.",
+            "For Estate Upgrades that list penalties in either Insanity or Creepy (with a cracked stone border), the penalty must be suffered **when the tile is purchased and again at the start of each Generation**. Move one space to the right on the appropriate track for each icon depicted.",
+            { "example": ["Annette has decided to purchase a Hedge Maze Estate Upgrade for $2. However, Annette has filled her first three Estate plots with Upgrades. She could discard an existing tile, but since she has the additional $, she pays $3 total and places the Upgrade in the next available plot left-to-right. The Hedge Maze lists a “Creepy” symbol, so she moves her token forward 1 space on the Creepy Track."] }
+          ]
+        },
+        {
+          "id": "church",
+          "title": "Arrows in Church or Town Hall",
+          "page": 15,
+          "terms": ["Church", "Town Hall"],
+          "body": [
+            "Arrows are always good. Locations like the Church or Town Hall generally allow you to speak with the townspeople and convince them how creepy or insane you aren’t. An arrow underneath a symbol means that you move it backwards on a track and away from danger. A symbol displayed without an arrow is always a penalty that presses your marker forward on a track."
+          ]
+        },
+        {
+          "id": "storybook-additions",
+          "title": "Storybook Additions",
+          "page": 17,
+          "body": [
+            "As the game progresses and the Town changes, the Storybook will explain any new Locations. If needed, tap on the appropriate building to read a description of its function. However, once you are familiar with the standard actions and symbols, most of these additions will be easy to understand."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Angry Mob, Creepy, & Insanity Tracks",
+      "sections": [
+        {
+          "id": "angry-mob",
+          "title": "Angry Mob/Creepy Track",
+          "page": 15,
+          "terms": ["Angry Mob", "Creepy", "Suspicion"],
+          "icons": ["AngryMob_Icon", "Creepy_Icon"],
+          "body": [
+            "Sometimes, actions that you take will require you to move tokens along these tracks.",
+            { "image": "angry-mob-track", "alt": "The shared track: Creepy moves right, the Angry Mob moves left" },
+            "This track represents both your level of overall Creepiness in the townsfolk’s view and how riled up the townsfolk have become. As such, these competing forces share the same track.",
+            "The Suspicion marker sets the maximum value for the Angry Mob token. It blocks the track and prevents the Angry Mob token from moving to the right into or past its current space.",
+            { "image": "angry-mob-meets", "alt": "The Angry Mob token on the same space as a Creepy marker" },
+            "However, as you perform actions that anger the townsfolk, the Angry Mob token moves further to the left. As you perform Creepy actions, your marker moves further to the right. And if they ever meet, the Angry Mob chases you out of town with torches and pitchforks held high.",
+            "Anytime your marker is overtaken or surpassed by the Angry Mob marker, **you can no longer take Town actions with any of your pieces.**",
+            "**Exception!:** The **Church** is always an exception to this rule. Even if you have been overtaken by the Angry Mob, you may always send Servants or your Self to the Church (if the Church is available) in an attempt to reduce your Creepiness in the eyes of the townsfolk. Once you are no longer overtaken, you may return to taking actions as normal.",
+            { "example": ["Being overtaken by the Angry Mob can severely limit your ability to take actions as none of your pieces will be able to take actions in Town while your Creepy level is equal to or higher than the Angry Mob marker. However, you can always reduce this Creepiness by visiting the Church."] }
+          ]
+        },
+        {
+          "id": "insanity",
+          "title": "Insanity Track",
+          "page": 16,
+          "terms": ["Insanity"],
+          "icons": ["Insanity_Icon"],
+          "body": [
+            "This track represents your descent into madness, which is good at first but can quickly spiral out of control. Each player’s marker moves individually from left to right along this track. For **each space your marker moves, you will gain the bonus and/or penalty listed above and/or below that space.**",
+            "*You do not gain these bonuses or penalties if an Experiment or action causes you to move backwards on the Insanity Track.*",
+            { "image": "insanity-track", "alt": "The Insanity Track, with bonuses above and penalties below its spaces" },
+            "**Creepy Icons/Lost Servants:**\nSeveral spaces on the Insanity Track are marked with Creepy icons. You gain a Creepy when reaching one of these spaces. If you move to a space with a Servant/Spouse below it, you immediately choose the appropriate piece (it does not matter if it is used, unused, or already in Lost) and place it below that space of the Insanity Track. **At the end of the round,** this piece is placed on Lost.",
+            { "example": ["When regaining sanity (moving left on the track) you do not discard or gain Compulsion cards, nor regain Servants, nor suffer the penalties listed. If you advance again, however, you will receive any bonuses and penalties as normal."] },
+            "**Discard an Estate Upgrade**\nIf you move into a space marked with this symbol, you must discard an Estate Upgrade tile of your choice from your Estate board. This tile is removed from play for the remainder of the game.",
+            "**End of the Insanity Track**\nIf your marker should ever move past the end of the Insanity Track, you immediately lose 3VP and gain the penalties listed for the last space again. If you should move multiple spaces past the end, resolve these penalties for each space."
+          ]
+        },
+        {
+          "id": "compulsions",
+          "title": "Compulsion Cards",
+          "page": 16,
+          "terms": ["Compulsion"],
+          "body": [
+            { "image": "compulsion", "alt": "The back of a Compulsion card" },
+            "As any good mad scientist knows, passion can be a good thing. Each time you move into a space on the Insanity Track with a Compulsion card above it, you must draw a Compulsion card. Keep this card secret from the other players. Compulsion cards are random tasks that you now feel are absolutely integral to your work, and they will award you points when you complete them.",
+            "**On a future turn**, when **any** action or effect causes you to complete the task listed on the card, reveal the card, score the points listed immediately, and discard the Compulsion.",
+            { "example": ["Many Compulsion card requirements can be completed in several ways. For example, if a card states that you must collect an Animal, you may collect this Animal from Town, from an Experiment, or even from a Storybook event."] }
+          ]
+        },
+        {
+          "id": "maladjustments",
+          "title": "Maladjustments",
+          "page": 16,
+          "terms": ["Maladjustment"],
+          "body": [
+            { "image": "maladjustment", "alt": "The back of a Maladjustment card" },
+            "At the end of each Generation, for every two Compulsion cards you still hold, you must draw one Maladjustment. As opposed to Compulsions, which are kept secret, Maladjustments are flipped face-up in view of all players. These are irremovable traits and penalties resulting from poor parenting. Maladjustments remain in effect for the entirety of the **next** Generation and are **always bad**."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Estate Actions",
+      "sections": [
+        {
+          "id": "estate-affairs",
+          "title": "Estate Affairs",
+          "page": 17,
+          "terms": ["Estate Affairs"],
+          "body": [
+            "A true scientific brain requires a laboratory. Estate actions are listed on your player board and rarely change during play. Below is a detailed explanation of each of these actions:",
+            { "image": "estate-affairs", "alt": "Estate Affairs: draw three Experiments and keep one, or gain $1" },
+            "Place a piece here to **draw three Experiment cards, keep one** and discard the rest or **gain $1** instead. You may draw these three total Experiments from any available Experiment decks in any combination you choose. A discarded Experiment is always discarded face-down to the bottom of the appropriate deck.",
+            "*For ease of play, allow the next player to begin their turn while you decide which cards to discard. You have until the start of your next turn to discard two Experiments.*"
+          ]
+        },
+        {
+          "id": "record-knowledge",
+          "title": "Record Knowledge",
+          "page": 17,
+          "terms": ["Record Knowledge", "Journal"],
+          "body": [
+            { "image": "record-knowledge", "alt": "Record Knowledge: pay Knowledge to move a marker, then exchange Experiment cards" },
+            "This action allows you to record Knowledge in your Journal, both to pass it on to the next Generation and to use for Experiments during this Generation. There are four Journal Tracks, representing each of the four types of Knowledge (Engineering, Chemistry, Biology, and Occult). Above these tracks is listed the cost, in Knowledge cubes, that you must spend in order to move a track’s marker forward into that space.",
+            "When you place a piece here, pay the appropriate amount of Knowledge cubes from your supply and move your marker one space forward on the Journal Track. You may only move **one track one space forward** with each Record Knowledge action you take.",
+            "The Knowledge cube(s) you spend must be exactly the same as the track you advance: *Occult Knowledge can only be used to record Occult Knowledge.*",
+            "**Discard To Gain a Card**\nThe symbol below your Journal Track indicates that each time you take a Record Knowledge action you may also discard Experiment cards from your hand equal to your new level on the Journal Track and draw an equal number of cards from the deck(s) of your choice. For example, if you move to the 2nd level of Biology, you may discard exactly two Experiments from your hand and draw two new cards.",
+            {
+              "example": ["Annette decides to take her first Record Knowledge action of the game. She places her Caretaker on the Record Knowledge Location on her Estate board. Annette then pays 1 green Biology cube to the supply as it costs one Biology cube to move her marker onto the first space. She moves her marker forward one space and can choose to discard 1 Experiment from her hand to draw from the deck of her choice. Even though she has 2 more green Biology cubes, she can only take one Record Knowledge action per turn."],
+              "image": "journal-first",
+              "alt": "A Caretaker on Record Knowledge moves the Biology marker to its first space"
+            }
+          ]
+        },
+        {
+          "id": "journal-tracks",
+          "title": "Journal Tracks",
+          "page": 18,
+          "terms": ["Journal"],
+          "body": [
+            "**There are two benefits to moving your markers along the Journal Tracks:**",
+            {
+              "list": [
+                "For each space forward you have moved on a Journal Track, you receive one free Knowledge of that type towards the cost of all future Experiments.",
+                "As you reach the second and third spaces on each track, you **also** receive the permanent abilities listed on that track."
+              ]
+            },
+            "Free Knowledge gained from Journal Tracks can only be used towards Experiment costs and not towards advancing on the Journal Tracks. This is a permanent discount and can be used for every Experiment for the rest of the game. The special abilities listed on the second space of each track are available for you to use at any time they are applicable.",
+            "**A quick explanation of the three special abilities listed on the Journal tracks:**",
+            {
+              "list": [
+                "*Chemistry: Gain 1 Servant from Lost at the start of each Generation.*",
+                "*Biology: Store 2 Resources remaining in your supply at the end of each Generation.*",
+                "*Engineering: When creating an Experiment pyramid, this counts as a completed “B” Experiment.*"
+              ]
+            },
+            "The Occult Track is slightly different in that it lists penalties that you must incur at the Start of each Generation. This is because free Occult Knowledge counts as WILD Knowledge when performing an Experiment (see “Occult is WILD” on pg. 20). You do not gain Insanity when you Record Occult Knowledge."
+          ]
+        },
+        {
+          "id": "vanity",
+          "title": "Vanity Estate Upgrades",
+          "page": 19,
+          "terms": ["Vanity Estate Upgrade", "Vanity Upgrade", "Vanity"],
+          "body": [
+            "When you reach the third level of any Journal Track, you must immediately build a Vanity Estate Upgrade of your choice from those available. You must still pay the $ cost to expand to a new plot or build your tile over an existing Upgrade as normal. You cannot build more than one Vanity Estate Upgrade with the same name.",
+            "Vanity Estate Upgrades provide scoring bonuses at the end of the game. A limited supply of 10 (two copies of each) are available for you to gain during play. Vanity Estate Upgrades cannot be bought, and will only be gained through Journal Tracks, Experiment rewards, and Storybook events.",
+            {
+              "example": ["Later in the game, John wants to Record Knowledge in order to push his Occult Journal Track to the third space. John places 1 Servant on his Record Knowledge Location and pays 3 gray Occult cubes to the supply. He moves his marker one space forward on the track. Not only can John now use 3 Occult Knowledge towards any Experiments, he immediately builds an available Vanity Estate Upgrade. John chooses the Tesla Coils, places them in the next empty plot on his Estate and pays $2."],
+              "image": "journal-third",
+              "alt": "The Occult marker reaches the third space for 3 cubes; the Vanity Estate Upgrade’s plot costs $2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experiments",
+      "sections": [
+        {
+          "id": "perform-experiment",
+          "title": "Perform an Experiment",
+          "page": 20,
+          "terms": ["Experiment", "Perform Experiment", "Perform an Experiment"],
+          "body": [
+            { "image": "perform-experiment", "alt": "The Perform Experiment Location of the Estate" },
+            "Each Experiment card has three important pieces of information: Cost, Reward, and Type. The Cost to perform an Experiment is listed in the upper left corner and is composed of other Experiment Levels, Ingredients, and Knowledge. The Reward for completing an Experiment is listed along the bottom and generally includes victory points, Ingredients, Knowledge, and—for more impressive Experiments—gaining Insanity, Creepy, and attracting the Angry Mob. The Type of an Experiment is sometimes referenced by story events and abilities. It is denoted by a border that shares the same color as the type of Knowledge (Chemistry, Biology, Engineering, Occult).",
+            { "image": "experiment-card", "alt": "An Experiment card: Cost top left, Title at the top, Type as the border, Reward at the bottom" },
+            "**To perform an Experiment**, place your Self, your Caretaker, or 2 Servants on the Perform Experiment Location and pay all the costs in the upper-left corner of the Experiment you want to perform to the supply. Then, place the completed Experiment face-up near your Estate and gain all the rewards and/or penalties listed at the bottom of the card."
+          ]
+        },
+        {
+          "id": "occult",
+          "title": "Occult is “WILD”",
+          "page": 20,
+          "terms": ["Occult Knowledge", "Occult"],
+          "body": [
+            "Occult Knowledge may be used during an Experiment as required Occult Knowledge or as **ANY** other type of Knowledge. But, when you use Occult Knowledge **in any way** to perform an Experiment, you must **move one space forward on the Insanity Track for each Occult Knowledge you used**. *Occult Knowledge only causes Insanity when used in an Experiment. You do not gain Insanity when collecting Occult Knowledge or recording Occult Knowledge.*"
+          ]
+        },
+        {
+          "id": "experiment-pyramid",
+          "title": "Experiment Levels Cost - The Experiment Pyramid",
+          "page": 20,
+          "terms": ["Masterwork Experiment", "Masterwork"],
+          "body": [
+            { "image": "experiment-pyramid", "alt": "Perform Experiment: A allows B, two B allow C, three C allow D" },
+            "Early “A” Experiments require only Ingredients as a Cost, but higher level Experiments also require that you have already completed a certain number of lower-level Experiments as well. “B” Experiments require Ingredients and Knowledge. They also require that you have completed at least 1 “A” Experiment. “C” Experiments require Ingredients and Knowledge. They also require that you have completed at least 1 “A” Experiment and 2 “B” Experiments.",
+            "A Masterwork Experiment (“D” level experiment) requires Ingredients and Knowledge, and also requires 1 “A” Experiment, 2 “B” Experiments, and 3 “C” Experiments. This makes them considerably more difficult to complete.",
+            "During the game, you will be able to store completed Experiments and receive free Experiment levels from your Journal Tracks and Estate Upgrades. Each of these stored Experiments counts towards the requirements of any new Experiments. *For example, if you have stored an “A” Experiment at the end of a Generation, you may immediately begin performing “B” Experiments at the start of the next Generation.*",
+            { "image": "stored-experiments", "alt": "The Estate board with an Experiment stored at its edge" },
+            {
+              "example": ["Annette would like to complete a C - Level Experiment. She places her Caretaker on the Perform Experiment Location. Then she reveals “The Mistake” from her hand. This Experiment is a C - Level Experiment that requires a Gear, an Animal, and 4 Biology Knowledge. First, Annette checks her completed Experiments: she has one stored “B” Experiment and she has completed an “A” and a “B” Experiment already this Generation. She qualifies! Annette then pays a Gear and an Animal to the supply. She also pays 2 green Biology cubes from her Quarters. She has already moved one space on the Biology Journal Track, so she counts the permanent Knowledge as her third Biology Knowledge. And finally, she needs to use one Occult Knowledge from her Quarters as a WILD Knowledge—She moves one space forward on the Insanity Track for doing so. Now she has completed the Experiment! She moves forward one space on the Insanity Track and the Creepy Track. She collects a Body and gains 10VP. Since it is the second Generation, she also receives a bonus of 4VP as shown on the “C” Experiment."],
+              "image": "experiment-example",
+              "alt": "What Annette pays for The Mistake, what she gains, and the Experiments she completed before"
+            }
+          ]
+        },
+        {
+          "id": "a-experiments",
+          "title": "“A” Experiments Provide Knowledge",
+          "page": 22,
+          "body": [
+            "In most scenarios, standard Knowledge will not be available in the Village Chronicle. So, how is the novice scientist supposed to gain this most important resource? By completing Experiments, of course! While all levels of Experiments may sometimes provide Knowledge, **“A” Experiments will always provide Knowledge**. Use them early and often!"
+          ]
+        },
+        {
+          "id": "c-experiments",
+          "title": "“C” Experiment Bonus",
+          "page": 22,
+          "body": [
+            "Listed on all “C” Experiments is a bonus to remind you that, depending on the Generation, you will receive a bonus for completing it:",
+            {
+              "list": [
+                "During the 1st Generation, score an additional 8VP for each “C” Experiment",
+                "During the 2nd Generation, score an additional 4VP for each “C” Experiment"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stored-experiments",
+          "title": "Stored Experiments",
+          "page": 22,
+          "terms": ["Stored Experiment"],
+          "body": [
+            "At the end of each Generation, you will have the opportunity to store one completed Experiment under the Stored Experiment tab of your player Estate. This Experiment will count as **one completed Experiment of that level,** but provides no other bonuses."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ends and scoring",
+      "sections": [
+        {
+          "id": "end-of-round",
+          "title": "End of a Round",
+          "page": 22,
+          "body": [
+            "Once all players have passed, the round ends. At the end of each round, all players must perform these steps (simultaneously) in order:",
+            {
+              "ordered": true,
+              "list": [
+                "Place any Servants on the Insanity Track, Record Knowledge, or Perform Experiment Estate Locations on Lost.",
+                "Collect all your pieces from the Town and your Estate and place them in your Quarters.",
+                "Pass the Start Player token to the next player in clockwise order.",
+                "Consult the Storybook by tapping to continue to the next round and resolving any events that pop up. *This is mainly a reminder that you should always complete the End of Round steps before continuing.*"
+              ]
+            },
+            "Then, **discard the bottom 2 Estate Upgrades** on the game board. Slide the two remaining Upgrades down, then draw and fill in any empty spaces.",
+            "If it is the end of the “Late Years,” continue with the End of a Generation. Otherwise, move on to the start of the next round."
+          ]
+        },
+        {
+          "id": "end-of-generation",
+          "title": "End of a Generation",
+          "page": 22,
+          "screens": ["endOfGeneration"],
+          "body": [
+            "*Consult the Storybook, then:*",
+            { "example": ["It is important for players to first tap to continue in the Storybook **before** performing the End of Generation tasks, as the scenario may have special requirements or give out rewards based on the players’ performances."] },
+            "At the end of each Generation, all players must perform these steps (simultaneously) in order:",
+            {
+              "ordered": true,
+              "list": [
+                "Choose **one** Experiment in your hand to keep and discard all the others to the bottom of the appropriate Experiment deck(s).",
+                "Choose **one** Experiment you completed this Generation and slide it under the Stored Experiments tab next to your Journal Tracks so that the Experiment Letter is visible. Then, discard all the other Experiments you completed this Generation to the bottom of the appropriate Experiment deck(s). *Any Experiment stored under your Stored Experiments tab counts as a completed Experiment of that level and can never be removed or replaced.*",
+                "Discard any Maladjustment cards from the previous Generation.",
+                "Check for new Maladjustments: You gain 1 Maladjustment for every 2 Compulsion cards remaining in your hand. Then, discard all of your Compulsion cards.",
+                "Place your Spouse, one Caretaker, and your Self in your Quarters. Place all your other pieces on Lost.",
+                "Reset all Creepy & Insanity markers to zero.",
+                "**Discard ALL Resources and money to the supply.**"
+              ]
+            },
+            { "image": "stored-experiment-letter", "alt": "A stored Experiment, its letter visible beside the Journal Tracks" },
+            { "example": ["It is important for new players to note that Resources and money do not carry over into the next Generation. Players will only keep their Journals, Stored Experiments, Estate Upgrades, and one Experiment in their hand between Generations. Everything else is discarded."] }
+          ]
+        },
+        {
+          "id": "end-of-generation-2",
+          "title": "End of Generation II",
+          "page": 23,
+          "body": [
+            "**Late Estate Upgrades**",
+            { "image": "upgrades-generation-3", "alt": "The back of a Generation III Estate Upgrade" },
+            "At the end of Generation II, collect all of the Generation I/II Estate Upgrade tiles from the game board and return them to the game box. Retrieve the **Generation III** Estate Upgrade tiles, shuffle them, and place them face-down in a stack, then deal four new tiles into the spaces on the game board. The Generation III Estate Upgrades provide bonuses and abilities that are specific to the end-game.",
+            "**Insanity Track Flips**\nFlip the Insanity Track to the reverse side for Generation III. You will notice that it provides maladjustments that dangerously go into effect immediately upon reaching them.",
+            { "image": "insanity-track-flipped", "alt": "The reverse side of the Insanity Track, marked III" }
+          ]
+        },
+        {
+          "id": "end-of-game",
+          "title": "End of the Game",
+          "page": 24,
+          "body": [
+            "After three Generations, the game is over (the Storybook will remind you and tracks your progress). At the end of the game, tap on the Storybook one more time to resolve any final events. The Storybook will then remind you of the following scoring:",
+            {
+              "list": [
+                "Score points for your Vanity Estate Upgrade abilities.",
+                "Score -3VP for any Maladjustments you gained at the end of the third Generation.",
+                "Score 1VP for each Estate Upgrade added to your Estate."
+              ]
+            },
+            "The Scientist with the most points is the winner. In the case of a tie, the player that completed their Great Grandfather’s Masterwork Experiment is the winner. If still tied, the player with the most Estate Upgrades is the winner. Otherwise, enjoy your family’s legacy of shared infamy.",
+            "**End of an Era**\nOnce the game has been completed, do not clear away all the components into the box just yet: the Storybook will provide the final Epilogue to your shared story. Once an Ending has been unlocked, it will be available to view as a milestone in the app."
+          ]
+        },
+        {
+          "id": "score-tokens",
+          "title": "+50/+100 Tokens",
+          "page": 22,
+          "body": [
+            { "image": "score-tokens", "alt": "The two sides of the token: +50 VP and +100 VP" },
+            "If a player ever crosses the 49 point mark with their scoring token, they begin again at zero and take a +50 marker from the supply and place it in their Quarters to note this. If they ever cross this point again, they flip the token to +100 and begin again at zero."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "FAQ",
+      "sections": [
+        {
+          "id": "faq-secrets",
+          "title": "Can I tell other players what I’ve read when I see a secret message in the Storybook?",
+          "page": 24,
+          "body": [
+            "Yes. Unless the Storybook specifically tells you otherwise, it is entirely up to you if you share what you have read, lie about what you’ve read, or stay silent. However, you can never show the Storybook screen containing a secret message to the other players."
+          ]
+        },
+        {
+          "id": "faq-occult",
+          "title": "If I have the Knowledge I need to complete an Experiment, can I still use Occult Knowledge instead?",
+          "page": 24,
+          "body": [
+            "Yes. Even if you have the Knowledge you need, you may always substitute Occult Knowledge (remember to gain 1 Insanity for each Occult Knowledge used)."
+          ]
+        },
+        {
+          "id": "faq-compulsion",
+          "title": "If I draw a new Compulsion card and have just fulfilled the requirements, can I immediately complete it?",
+          "page": 24,
+          "body": [
+            "No. Any Compulsion cards drawn cannot be completed by the action that caused it to be drawn. They must be completed on a future turn."
+          ]
+        },
+        {
+          "id": "faq-resources",
+          "title": "Are Resources limited?",
+          "page": 24,
+          "body": [
+            "No, they are meant to be infinite. It is impossible to buy all the animals in the world. While we’ve provided a substantial amount, a specific scenario or ambitious player may cause a Resource to run out. If that is the case, use another item as a temporary substitute until the supply is restocked."
+          ]
+        },
+        {
+          "id": "faq-no-room",
+          "title": "What happens if I have no room for an Estate Upgrade but I want to build a new one?",
+          "page": 24,
+          "body": [
+            "You may always discard an Estate Upgrade of your choice and build the new one in the newly opened spot. For example, if you gain a Vanity Upgrade but do not have money to expand to a new plot, you must discard one. You do not have to pay for a plot a second time if you discard an Upgrade from that plot."
+          ]
+        }
+      ]
+    }
+  ]
+}

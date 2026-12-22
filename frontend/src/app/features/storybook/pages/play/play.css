@@ -46,6 +46,49 @@
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
+.below-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.rules-btn {
+  position: relative;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid rgb(233 223 201 / 0.45);
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.35);
+  color: var(--color-on-backdrop);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+/* A larger tap area than the button looks. */
+.rules-btn::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.4rem;
+}
+/* As tall as the dialog may be (its margin, frame and padding off), so it keeps its size. */
+.rules {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100dvh - 7.2rem);
+}
+.rules cr-rulebook {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 0.25rem 0.25rem 1.5rem;
+  margin-bottom: 0.5rem;
+  /* The rules fade out above Close instead of ending in a hard edge. */
+  mask-image: linear-gradient(#000 calc(100% - 1.75rem), transparent);
+}
+.rules-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+}
 .played,
 .paused-time {
   margin: 0 0 0.75rem;
@@ -55,7 +98,8 @@
   font-variant-numeric: tabular-nums;
 }
 /* Focused on every new page, for screen readers; not a control, so no ring. */
-.title:focus {
+.title:focus,
+.rules-title:focus {
   outline: none;
 }
 /* The original's metal lettering: heavy capitals, silver gradient, dark outline. */
@@ -169,6 +213,13 @@
 @media (max-height: 30rem) {
   .pause {
     max-height: none;
+  }
+  .rules {
+    height: auto;
+  }
+  .rules cr-rulebook {
+    overflow: visible;
+    mask-image: none;
   }
 }
 .paused {

@@ -50,6 +50,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/info/pages/help/help').then((m) => m.Help),
     title: 'Chronicle – help',
   },
+  {
+    path: 'rules',
+    loadComponent: () => import('./features/info/pages/rules/rules').then((m) => m.Rules),
+    title: 'Chronicle – rules',
+  },
   // Development only: compare voices and versions on each scenario's introduction.
   ...(isDevMode()
     ? [

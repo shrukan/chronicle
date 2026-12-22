@@ -76,6 +76,22 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
   const button = (name: RegExp | string) => page.getByRole('button', { name });
   const shotOf = (name: string) => shot(page, `${scenario.id}-${name}`);
 
+  /** The rules open over the page, are searchable, and leave the page as it was. */
+  async function checkRules(): Promise<void> {
+    const story = page.locator('article.passage');
+    const before = await story.innerText();
+    await button('Rules').click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.locator('.sections button').first().waitFor();
+    await shotOf('2-rules');
+    await dialog.getByRole('searchbox').fill('occult');
+    await dialog.getByRole('button', { name: /WILD/ }).first().click();
+    await dialog.locator('article').waitFor();
+    await page.mouse.click(3, 3); // a tap outside closes it, like Close
+    await dialog.waitFor({ state: 'hidden' });
+    check((await story.innerText()) === before, 'the rules open, find a section and leave the page as it was');
+  }
+
   try {
     console.log('setup');
     await page.goto(url);
@@ -158,6 +174,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
       const links = page.locator('button.story-link, button.continue-inline, button.setup-continue, button.panel.action, button.round-link');
       const n = await links.count();
       if (!n) break;
+      if (seen.links === 5) await checkRules();
       seen.links++;
       await links.nth(random(n)).click({ timeout: 3000 }).catch(() => undefined);
       // Taps right after a page change count as a double tap and are ignored (Game.tap).

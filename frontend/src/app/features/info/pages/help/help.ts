@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Location, NgTemplateOutlet } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { Install } from '../../../../core/services/install';
 import { Library } from '../../../../core/services/library';
@@ -124,7 +124,7 @@ const TABS = [
 @Component({
   selector: 'cr-help',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, RichText, RoundBar, Tabs],
+  imports: [NgTemplateOutlet, RichText, RoundBar, RouterLink, Tabs],
   templateUrl: './help.html',
   styleUrl: './help.css',
 })

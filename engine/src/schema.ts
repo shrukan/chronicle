@@ -280,6 +280,36 @@ export interface GeneratedVoices {
   intros?: Record<string, string>;
 }
 
+// ---------------------------------------------------------------------------
+// Rules (`rules.en.json`): the board game's rulebook
+// ---------------------------------------------------------------------------
+
+/** The rules of the rulebook, word for word. Texts use the string-table markup. */
+export interface Rules {
+  chapters: { title: string; sections: RuleSection[] }[];
+}
+
+export interface RuleSection {
+  id: string;
+  title: string;
+  /** Page of the printed rulebook. */
+  page: number;
+  /** Words that point to this section when a storybook page uses them (exact case, or plural). */
+  terms?: string[];
+  /** Icons (`{icon:NAME}`) that point to it. */
+  icons?: string[];
+  /** App screens (`UiNode.ui`) that point to it. */
+  screens?: string[];
+  body: RuleBlock[];
+}
+
+/** A paragraph, a list, a framed example or note, or a picture (`assets/rules/<image>.webp`). */
+export type RuleBlock =
+  | string
+  | { list: string[]; ordered?: boolean }
+  | { example: string[]; image?: string; alt?: string }
+  | { image: string; alt: string };
+
 /**
  * Screen texts of the original app: object paths (`UI/MainMenu/…`) → text, and
  * `@Script.field` → text or list (texts the original's scripts assemble). A text with easy or

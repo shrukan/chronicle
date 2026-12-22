@@ -34,10 +34,12 @@
         "files": [
           "/content/*/*.json",
           "/content/ui.en.json",
+          "/content/rules.en.json",
           "/content/changelog.md",
           "/content/assets/manifest.json",
           "/content/assets/voices.json",
           "/content/assets/icons/**",
+          "/content/assets/rules/**",
           "/content/assets/ui/**"
         ]
       }

@@ -52,6 +52,9 @@ content/ (JSON, edited directly) ──engine──▶ story tester
 - **Content** (`content/`): converted once from the original app's C# story scripts, screen
   texts and assets, then frozen; it is edited directly now. The converter that did it is retired
   and can be restored from the git tag `converter-final` (PLAN.md, "Content lifecycle").
+- **Rules** (`content/rules.en.json`, pictures in `content/assets/rules/`): the rulebook's pages
+  9–24, word for word, by section; © Renegade, used with permission, not CC BY-NC. A section's
+  `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page").
 - **Story tester** (`tools/story-tester/`): static checks plus coverage-guided exploration of
   every scenario; spoiler-free summary.
 - **Voice generator** (`tools/voice/`, Python via `uv`): Kokoro voices (Emma, George) for voiced
@@ -74,15 +77,15 @@ app.ts / app.html / app.css      shell: backdrop, update and error notices, foot
 app.routes.ts, app.config.ts
 core/services/                   app-wide singletons: game, library (assets, screen texts,
                                  voices), audio, settings, save-store, saved-games, content,
-                                 whats-new, app-update, app-errors, install
+                                 whats-new, rules-store, app-update, app-errors, install
 core/utils/                      plain helpers: steps the app takes for the players
-                                 (auto-steps), page output, rounds, save migration,
+                                 (auto-steps), page output, rules a page mentions, rounds, save migration,
                                  bug-report links, wake lock
 features/<feature>/pages/<name>/        routed pages
 features/<feature>/components/<name>/   components only that feature uses
 features/<feature>/utils/               plain helpers only that feature uses (storybook:
                                         page layout, play session)
-shared/components/<name>/        reused across features: modal (+ modal-stack), tabs,
+shared/components/<name>/        reused across features: modal (+ modal-stack), tabs, rulebook,
                                  settings-panel, round-bar
 shared/directives/<name>/        e.g. autofocus
 shared/utils/                    e.g. duration formatting
@@ -91,7 +94,7 @@ shared/utils/                    e.g. duration formatting
 Features: `menu` (main menu, title scene), `saves` (the list of saved games), `setup` (player
 count to scenario choice), `storybook` (play page; story output, rich text, box lines, screen
 cards for end of round / votes / scoring hand-off, log book), `scoring`, `endings`, `info`
-(about, help, what's new), `dev` (the `/voices` test page, development builds only). Put a new
+(about, help, rules, what's new), `dev` (the `/voices` test page, development builds only). Put a new
 component in the feature that uses it; move it to `shared/` only once a second feature needs it.
 
 Component conventions: selector prefix `cr-`, `templateUrl`/`styleUrl` (no inline templates),

@@ -1,0 +1,108 @@
+@if (section(); as s) {
+  <button type="button" class="link" (click)="show()">
+    ‹ {{ query().trim() ? 'Search results' : 'All rules' }}
+  </button>
+  <article>
+    <h3 #top class="title" tabindex="-1">{{ s.title }}</h3>
+    @for (b of blocks(); track $index) {
+      @if (b.example; as example) {
+        <aside class="example">
+          @for (text of example; track $index) {
+            <p><cr-rich-text [text]="text" /></p>
+          }
+          @if (b.image) {
+            <img [src]="image(b.image)" [alt]="b.alt" />
+          }
+        </aside>
+      } @else if (b.list && b.ordered) {
+        <ol>
+          @for (item of b.list; track $index) {
+            <li><cr-rich-text [text]="item" /></li>
+          }
+        </ol>
+      } @else if (b.list) {
+        <ul>
+          @for (item of b.list; track $index) {
+            <li><cr-rich-text [text]="item" /></li>
+          }
+        </ul>
+      } @else if (b.image) {
+        <img [src]="image(b.image)" [alt]="b.alt" />
+      } @else if (b.text) {
+        <p><cr-rich-text [text]="b.text" /></p>
+      }
+    }
+    <p class="page">Rulebook, page {{ s.page }} · © Renegade Game Studios</p>
+  </article>
+  <nav class="pager" aria-label="Sections">
+    @if (previous(); as p) {
+      <button type="button" (click)="show(p)"><small>‹ Previous</small>{{ p.title }}</button>
+    }
+    @if (next(); as n) {
+      <button type="button" class="next" (click)="show(n)">
+        <small>Next ›</small>{{ n.title }}
+      </button>
+    }
+  </nav>
+} @else if (store.failed()) {
+  <p class="status" role="alert">The rules could not be loaded.</p>
+  <button type="button" class="btn" (click)="store.retry()">Try again</button>
+} @else {
+  <!-- Takes the focus on the way back; the search field would open the phone's keyboard. -->
+  <div #top class="contents" tabindex="-1">
+    <input
+      type="search"
+      placeholder="Search the rules"
+      aria-label="Search the rules"
+      autocomplete="off"
+      [value]="query()"
+      (input)="query.set(search.value)"
+      #search
+    />
+    @if (query().trim()) {
+      <p class="status" role="status">
+        {{ hits().length === 1 ? '1 section' : hits().length + ' sections' }}
+      </p>
+      <ul class="sections">
+        @for (h of hits(); track h.section.id) {
+          <li>
+            <button type="button" (click)="show(h.section)">
+              {{ h.section.title }}
+              @if (h.match) {
+                <small
+                  >{{ h.before }}<mark>{{ h.match }}</mark
+                  >{{ h.after }}</small
+                >
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      @if (onPage().length) {
+        <section class="on-page">
+          <h3>On this page</h3>
+          <ul class="sections">
+            @for (s of onPage(); track s.id) {
+              <li>
+                <button type="button" (click)="show(s)">{{ s.title }}</button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @for (c of store.chapters(); track c.title) {
+        <h3>{{ c.title }}</h3>
+        <ul class="sections">
+          @for (s of c.sections; track s.id) {
+            <li>
+              <button type="button" (click)="show(s)">{{ s.title }}</button>
+            </li>
+          }
+        </ul>
+      } @empty {
+        <p class="status">Opening the rules…</p>
+      }
+    }
+  </div>
+}

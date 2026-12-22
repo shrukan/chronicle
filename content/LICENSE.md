@@ -17,5 +17,10 @@ rules or app instructions; a few errors of the original were fixed; images were 
 and converted to WebP, audio to MP3. Shortened or simplified texts (if present, marked
 `short`) are adaptations written for this project.
 
+**The rulebook** – `rules.en.json` and `assets/rules/` – is not under that licence: it is the
+text and pictures of the rulebook of *My Father's Work*, © 2021 Renegade Game Studios. All
+rights reserved; used here with permission. To use it elsewhere, ask Renegade Game Studios.
+Left out: components, setup, flavour quotes and credits.
+
 This is an unofficial fan project and is not endorsed by Renegade Game Studios.
 It may not be used commercially.

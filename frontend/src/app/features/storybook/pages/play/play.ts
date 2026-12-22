@@ -26,6 +26,9 @@ import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
 import { RichText } from '../../components/rich-text/rich-text';
 import { StoryOutput } from '../../components/story-output/story-output';
 import { formatDuration } from '../../../../shared/utils/duration';
+import { Rulebook } from '../../../../shared/components/rulebook/rulebook';
+import { RulesStore } from '../../../../core/services/rules-store';
+import { rulesFor } from '../../../../core/utils/rules';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { SettingsPanel } from '../../../../shared/components/settings-panel/settings-panel';
 import { handoverNotice, noticeLink, onlyWay, pageBody } from '../../utils/page-layout';
@@ -47,6 +50,7 @@ import { startPlaySession } from '../../utils/play-session';
     LogBook,
     RoundBar,
     RouterLink,
+    Rulebook,
   ],
   templateUrl: './play.html',
   styleUrl: './play.css',
@@ -61,6 +65,7 @@ export class Play {
   protected readonly game = inject(Game);
   protected readonly library = inject(Library);
   protected readonly settings = inject(Settings);
+  private readonly rules = inject(RulesStore);
   private readonly router = inject(Router);
   private readonly audio = inject(AudioPlayer);
 
@@ -68,6 +73,7 @@ export class Play {
 
   protected readonly logOpen = signal(false);
   protected readonly pauseOpen = signal(false);
+  protected readonly rulesOpen = signal(false);
 
   private readonly answer = signal({ value: '' });
   protected readonly answerForm = form(this.answer, (p) => required(p.value), {
@@ -140,6 +146,13 @@ export class Play {
     const notice = this.handover();
     return notice && noticeLink(notice, this.body(), this.game.view());
   });
+
+  /** Rules the page mentions; none before the page is shown to the player it is meant for. */
+  protected readonly rulesOnPage = computed(() =>
+    this.handover()
+      ? []
+      : rulesFor(this.rules.sections(), this.body(), (key, kind) => this.game.text(key, kind)),
+  );
 
   protected showPage(): void {
     const link = this.handoverLink();

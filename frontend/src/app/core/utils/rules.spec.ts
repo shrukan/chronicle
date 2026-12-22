@@ -1,0 +1,82 @@
+import type { Out, RuleSection } from '@chronicle/engine';
+import { plainText, rulesFor, searchRules } from './rules';
+
+const SECTIONS: RuleSection[] = [
+  {
+    id: 'upgrades',
+    title: 'Upgrades',
+    page: 1,
+    terms: ['Estate Upgrade'],
+    body: ['Build **one**.'],
+  },
+  { id: 'vanity', title: 'Vanity', page: 2, terms: ['Vanity Estate Upgrade'], body: ['Scores.'] },
+  { id: 'lost', title: 'Servants', page: 3, terms: ['Lost'], body: ['Sent to Lost.'] },
+  { id: 'creepy', title: 'Creepy', page: 4, icons: ['Creepy_Icon'], body: ['The mob’s track.'] },
+  {
+    id: 'end',
+    title: 'End',
+    page: 5,
+    screens: ['endOfGeneration'],
+    body: [{ list: ['Store one.'] }],
+  },
+];
+const text = (t: string, kind: 'instruction' | 'narrative' | 'title' = 'instruction') =>
+  ({ t: 'text', key: t, kind, args: [] }) as unknown as Out;
+const ids = (page: Out[]) => rulesFor(SECTIONS, page, (key) => key).map((s) => s.id);
+
+describe('rulesFor', () => {
+  it('finds terms, plurals, icons and screens, in reading order and once', () => {
+    const box = { t: 'block', style: 'setup', children: [text('Gain 1 {icon:Creepy_Icon}.')] };
+    expect(
+      ids([
+        text('Place it on Lost.'),
+        box as unknown as Out,
+        text('Discard two Estate Upgrades. Take it from Lost.'),
+        { t: 'ui', ui: 'endOfGeneration', args: {} } as unknown as Out,
+      ]),
+    ).toEqual(['lost', 'creepy', 'upgrades', 'end']);
+  });
+
+  it('takes the longest term only', () => {
+    expect(ids([text('Build a Vanity Estate Upgrade.')])).toEqual(['vanity']);
+  });
+
+  it('ignores flavour text, titles and everyday words', () => {
+    expect(ids([text('Lost', 'narrative'), text('Lost', 'title'), text('He lost it.')])).toEqual(
+      [],
+    );
+  });
+});
+
+describe('searchRules', () => {
+  const found = (q: string) => searchRules(SECTIONS, q).map((h) => h.section.id);
+
+  it('needs every word, ignores case and the kind of apostrophe', () => {
+    expect(found('SENT lost')).toEqual(['lost']);
+    expect(found("mob's")).toEqual(['creepy']);
+    expect(found('sent mob')).toEqual([]);
+    expect(found('  ')).toEqual([]);
+  });
+
+  it('matches from the start of a word and ignores the filler of a question', () => {
+    expect(found('ervant')).toEqual([]);
+    expect(searchRules([{ id: 'c', title: 'C', page: 1, body: ['Score 8VP.'] }], 'vp').length).toBe(
+      1,
+    );
+    expect(found('What is a servant?')).toEqual(['lost']);
+  });
+
+  it('shows the match in its sentence, without markup', () => {
+    expect(plainText(SECTIONS[0]!)).toBe('Build one.');
+    expect(searchRules(SECTIONS, 'one')[0]).toMatchObject({
+      before: 'Build ',
+      match: 'one',
+      after: '.',
+    });
+  });
+
+  it('lists title matches first', () => {
+    const more = [{ id: 'x', title: 'X', page: 9, body: ['About servants.'] }, ...SECTIONS];
+    expect(searchRules(more, 'servants').map((h) => h.section.id)).toEqual(['lost', 'x']);
+  });
+});

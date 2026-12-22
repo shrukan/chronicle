@@ -40,7 +40,10 @@
           <cr-rich-text [text]="game.title()" />
         }
       </h1>
-      <p class="clock" [attr.aria-label]="'Play time ' + playTime()">⏱ {{ playTime() }}</p>
+      <div class="below-title">
+        <p class="clock" [attr.aria-label]="'Play time ' + playTime()">⏱ {{ playTime() }}</p>
+        <button type="button" class="rules-btn" (click)="rulesOpen.set(true)">Rules</button>
+      </div>
     </div>
     <div class="end">
       @if (game.canUndo()) {
@@ -115,6 +118,18 @@
 
   <cr-modal [open]="logOpen()" [dismissable]="true" (closed)="logOpen.set(false)" label="Log book">
     <cr-log-book (done)="logOpen.set(false)" />
+  </cr-modal>
+
+  <cr-modal [open]="rulesOpen()" [dismissable]="true" (closed)="rulesOpen.set(false)" label="Rules">
+    @if (rulesOpen()) {
+      <!-- Only the rules scroll: the heading and Close stay in place. -->
+      <div class="rules">
+        <!-- Focused instead of the search field, which would open the phone's keyboard. -->
+        <h2 crAutofocus class="heading rules-title" tabindex="-1">Rules</h2>
+        <cr-rulebook [onPage]="rulesOnPage()" />
+        <button type="button" class="btn" (click)="rulesOpen.set(false)">Close</button>
+      </div>
+    }
   </cr-modal>
 
   <!-- Asks first: the page before may be another player's secret. -->

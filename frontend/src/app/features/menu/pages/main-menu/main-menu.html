@@ -48,7 +48,7 @@
     </p>
   }
 
-  <!-- The original's grid of brown plates, two to a row; Help joins them. -->
+  <!-- The original's grid of brown plates, two to a row; Rules and Help join them. -->
   <nav class="buttons">
     @if (toContinue()) {
       <button crAutofocus type="button" class="btn" (click)="resume()">
@@ -67,6 +67,7 @@
     <a class="btn" routerLink="/endings">{{
       t('UI/MainMenu/Viewarea/GridButtons/Endings/Text (TMP)', 'Endings')
     }}</a>
+    <a class="btn" routerLink="/rules">Rules</a>
     <a class="btn" routerLink="/help">Help</a>
   </nav>
 </section>

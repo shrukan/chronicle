@@ -6,6 +6,8 @@
     </aside>
   }
 
+  <a class="btn" routerLink="/rules">Rules of the game</a>
+
   <cr-tabs #tabBar [tabs]="tabs" [(selected)]="active" panelId="help" />
   <div id="help" class="panel" role="tabpanel" [attr.aria-labelledby]="tabBar.tabId(active())">
     @switch (active()) {
