@@ -160,6 +160,17 @@
 .unlocked {
   font-size: 1.15rem;
 }
+/* The settings in it scroll; the rest stays in place (see settings-panel.css). */
+.pause {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 7.2rem);
+}
+@media (max-height: 30rem) {
+  .pause {
+    max-height: none;
+  }
+}
 .paused {
   margin: 0 0 0.25rem;
   text-align: center;

@@ -142,23 +142,25 @@
     (closed)="pauseOpen.set(false)"
     label="Paused"
   >
-    <h2 class="heading paused">
-      {{
-        library.text(
-          'UI/GanrationEnding/Viewarea/PausePopup/Settings Panel/Panel/PausedHeader',
-          'Paused'
-        )
-      }}
-    </h2>
-    <p class="paused-time">Play time {{ playTime() }}</p>
-    <cr-settings-panel [showHeading]="false" doneLabel="Resume" (done)="pauseOpen.set(false)">
-      <button actions type="button" class="btn minor" (click)="toHelp()">Help</button>
-      <button actions type="button" class="btn minor" (click)="toTitle()">Main menu</button>
-    </cr-settings-panel>
-    <p class="report">
-      Something wrong on this page?
-      <a [href]="bugReport()" target="_blank" rel="noopener">Report a bug ↗</a>
-    </p>
+    <div class="pause">
+      <h2 class="heading paused">
+        {{
+          library.text(
+            'UI/GanrationEnding/Viewarea/PausePopup/Settings Panel/Panel/PausedHeader',
+            'Paused'
+          )
+        }}
+      </h2>
+      <p class="paused-time">Play time {{ playTime() }}</p>
+      <cr-settings-panel [showHeading]="false" doneLabel="Resume" (done)="pauseOpen.set(false)">
+        <button actions type="button" class="btn minor" (click)="toHelp()">Help</button>
+        <button actions type="button" class="btn minor" (click)="toTitle()">Main menu</button>
+      </cr-settings-panel>
+      <p class="report">
+        Something wrong on this page?
+        <a [href]="bugReport()" target="_blank" rel="noopener">Report a bug ↗</a>
+      </p>
+    </div>
   </cr-modal>
 } @else if (game.error(); as error) {
   <section class="paper empty">

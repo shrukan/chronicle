@@ -1,3 +1,25 @@
+/* Only the settings scroll: the buttons stay in reach below them, on the same paper. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* The dialog's margin, frame and padding off. */
+  max-height: calc(100dvh - 7.2rem);
+}
+.scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0.25rem 1.25rem;
+  /* Fades out above the buttons instead of ending in a hard edge. */
+  mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent);
+}
+/* Phones held sideways: too little room for that, the whole dialog scrolls. */
+@media (max-height: 30rem) {
+  :host {
+    max-height: none;
+  }
+}
 h2 {
   margin: 0 0 1rem;
   text-align: center;
@@ -28,14 +50,7 @@ h2 {
   display: grid;
   justify-items: center;
   gap: 0.6rem;
-  /* Always in reach: stuck to the bottom of the dialog (out to its edges), the settings
-     scroll under it. */
-  position: sticky;
-  bottom: -1.5rem;
-  z-index: 1;
-  margin: 1.25rem -1.25rem -1.5rem;
-  padding: 1rem 1.25rem 1.5rem;
-  background: linear-gradient(transparent, var(--color-bg) 1rem);
+  padding-top: 0.5rem;
 }
 /* The whole label is the radio button's target: 44 px high, a larger dot. */
 .voice label {
