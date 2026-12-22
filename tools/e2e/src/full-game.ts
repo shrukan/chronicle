@@ -189,6 +189,8 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     await button('To the ending').click();
     await page.waitForURL('**/play');
     await page.locator('footer.ending').waitFor({ timeout: 5000 });
+    // The note follows once the unlock is saved.
+    await page.locator('.unlocked').waitFor({ timeout: 5000 });
     check((await page.locator('.unlocked').count()) === 1, 'the ending is reached and unlocked');
     await shotOf('4-ending');
 
