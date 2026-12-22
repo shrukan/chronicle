@@ -3,12 +3,11 @@
 # Description: Build environment for the TypeScript workspaces (engine, tools,
 # frontend). Runs the same Taskfile tasks as local development.
 # --------------------------------------------------------------------------- #
-ARG NODE_VERSION=24.15.0
-ARG NGINX_VERSION=1.29
-
+# Image versions are written out in FROM: Dependabot does not update versions held in an ARG.
+#
 # Builds run on the build machine's own platform: the output is plain web files, so images for
 # other platforms (e.g. arm64) don't need an emulated build.
-FROM --platform=$BUILDPLATFORM docker.io/library/node:${NODE_VERSION}-trixie AS node-toolchain
+FROM --platform=$BUILDPLATFORM docker.io/library/node:24.15.0-trixie AS node-toolchain
 
 RUN npm install -g @go-task/cli@3.50.0
 
@@ -41,7 +40,7 @@ RUN task frontend:build CI=true OUTPUT_DIR=/out
 # Description: Static files served by unprivileged nginx on port 8080. HTTPS is
 # expected to be terminated by a reverse proxy (needed for the service worker).
 # --------------------------------------------------------------------------- #
-FROM docker.io/nginxinc/nginx-unprivileged:${NGINX_VERSION}-alpine AS runtime
+FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine AS runtime
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build-frontend /out/browser /usr/share/nginx/html

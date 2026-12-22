@@ -1,0 +1,53 @@
+# Weekly dependency updates. Minor and patch updates arrive together in one pull request per
+# ecosystem, major ones separately. The prefix is a scoped type (CONTRIBUTING.md, "Commits"), so
+# updates stay out of the player-facing changelog.
+version: 2
+updates:
+  # The npm workspace: one lock file for the engine, the app and the tools.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Major Angular versions need the migrations of `ng update`: done by hand.
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "angular-eslint"
+        update-types: ["version-update:semver-major"]
+      # Angular decides which TypeScript versions work.
+      - dependency-name: "typescript"
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
+      # Follows the Node version in .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  # Base images in the Containerfile.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      images:
+        update-types: [minor, patch]
+    ignore:
+      # Major Node versions change together with .nvmrc.
+      - dependency-name: "*node"
+        update-types: ["version-update:semver-major"]
