@@ -7,7 +7,7 @@
 #
 # Builds run on the build machine's own platform: the output is plain web files, so images for
 # other platforms (e.g. arm64) don't need an emulated build.
-FROM --platform=$BUILDPLATFORM docker.io/library/node:24.15.0-trixie AS node-toolchain
+FROM --platform=$BUILDPLATFORM docker.io/library/node:24.24.0-trixie AS node-toolchain
 
 RUN npm install -g @go-task/cli@3.50.0
 
@@ -40,7 +40,7 @@ RUN task frontend:build CI=true OUTPUT_DIR=/out
 # Description: Static files served by unprivileged nginx on port 8080. HTTPS is
 # expected to be terminated by a reverse proxy (needed for the service worker).
 # --------------------------------------------------------------------------- #
-FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine AS runtime
+FROM docker.io/nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build-frontend /out/browser /usr/share/nginx/html
