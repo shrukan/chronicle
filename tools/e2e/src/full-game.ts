@@ -172,7 +172,10 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         } else {
           if (seen.dialogs === 1) await shotOf('2-dialog');
           // The main button (Accept, Confirm, Continue …); undo sits below it as a plain link.
+          const shown = fullscreen ? await dialog.elementHandle({ timeout: 2000 }).catch(() => null) : null;
           await dialog.locator('button.btn').last().click({ timeout: 5000 }).catch(() => undefined);
+          // The app closes it a moment later; until then it would count as the same notice again.
+          if (shown) await page.waitForFunction((d) => !d.isConnected || !(d as HTMLDialogElement).open, shown, { timeout: 1000 }).catch(() => undefined);
         }
         continue;
       }
