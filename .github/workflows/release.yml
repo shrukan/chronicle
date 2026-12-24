@@ -95,7 +95,7 @@ jobs:
           CI: "true"
       # GitHub Pages has no SPA fallback: its 404 page boots the app, which then routes.
       - run: cp build/pages/browser/index.html build/pages/browser/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/pages/browser
       - id: deploy
