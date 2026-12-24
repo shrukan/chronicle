@@ -475,6 +475,7 @@
           "id": "end-of-round",
           "title": "End of a Round",
           "page": 22,
+          "screens": ["endOfRound"],
           "body": [
             "Once all players have passed, the round ends. At the end of each round, all players must perform these steps (simultaneously) in order:",
             {

@@ -12,6 +12,7 @@ const ENTRY = 'crModal';
 /**
  * Lets only one dialog be open at a time. A passage can raise several at once (a setup
  * pop-up and the end-of-round screen); they then appear one after another, in page order.
+ * One opened from another (the rules) goes in front of it, and the other returns afterwards.
  *
  * Back (the browser's, Android's back gesture) closes the dialog in front instead of leaving
  * the page: while one is open, a history entry of its own sits on top. A dialog that must be
@@ -42,8 +43,9 @@ export class ModalStack {
     });
   }
 
-  request(owner: StackedModal): void {
-    if (!this.waiting().includes(owner)) this.waiting.update((w) => [...w, owner]);
+  request(owner: StackedModal, inFront = false): void {
+    if (this.waiting().includes(owner)) return;
+    this.waiting.update((w) => (inFront ? [owner, ...w] : [...w, owner]));
   }
 
   release(owner: StackedModal): void {

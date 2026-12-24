@@ -14,6 +14,7 @@ import { toText, type Out } from '@chronicle/engine';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { Game } from '../../../../core/services/game';
 import { Library } from '../../../../core/services/library';
+import { RulesStore } from '../../../../core/services/rules-store';
 import {
   generationNumeral,
   ROUNDS,
@@ -48,6 +49,7 @@ export class ScreenCard implements OnInit, OnDestroy {
   protected readonly game = inject(Game);
   protected readonly library = inject(Library);
   protected readonly router = inject(Router);
+  protected readonly rules = inject(RulesStore);
   private readonly audio = inject(AudioPlayer);
   readonly screen = input.required<Screen>();
 

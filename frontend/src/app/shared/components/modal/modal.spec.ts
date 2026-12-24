@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Modal } from './modal';
+import { ModalStack } from './modal-stack';
 
 async function open(dismissable: boolean) {
   // jsdom has no modal dialogs.
@@ -51,5 +52,21 @@ describe('Modal', () => {
     m.press(50);
     m.release(50);
     expect(m.closed()).toBe(0);
+  });
+});
+
+describe('ModalStack', () => {
+  it('shows a dialog opened in front at once, then the one it covered', () => {
+    const stack = TestBed.inject(ModalStack);
+    const [round, next, rules] = [1, 2, 3].map(() => ({ back: () => true }));
+    stack.request(round!);
+    stack.request(next!);
+    expect(stack.active()).toBe(round);
+    stack.request(rules!, true);
+    expect(stack.active()).toBe(rules);
+    stack.release(rules!);
+    expect(stack.active()).toBe(round);
+    stack.release(round!);
+    expect(stack.active()).toBe(next);
   });
 });

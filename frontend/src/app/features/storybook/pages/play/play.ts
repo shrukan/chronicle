@@ -65,7 +65,7 @@ export class Play {
   protected readonly game = inject(Game);
   protected readonly library = inject(Library);
   protected readonly settings = inject(Settings);
-  private readonly rules = inject(RulesStore);
+  protected readonly rules = inject(RulesStore);
   private readonly router = inject(Router);
   private readonly audio = inject(AudioPlayer);
 
@@ -73,7 +73,6 @@ export class Play {
 
   protected readonly logOpen = signal(false);
   protected readonly pauseOpen = signal(false);
-  protected readonly rulesOpen = signal(false);
 
   private readonly answer = signal({ value: '' });
   protected readonly answerForm = form(this.answer, (p) => required(p.value), {
@@ -217,6 +216,7 @@ export class Play {
     });
 
     inject(DestroyRef).onDestroy(startPlaySession(this.game, this.pauseOpen));
+    inject(DestroyRef).onDestroy(() => this.rules.open.set(false));
   }
 
   private readonly endingTitles = computed(() => {

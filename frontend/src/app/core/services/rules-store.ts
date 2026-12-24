@@ -1,4 +1,4 @@
-import { computed, Injectable, resource } from '@angular/core';
+import { computed, Injectable, resource, signal } from '@angular/core';
 import type { Rules } from '@chronicle/engine';
 
 /** The rulebook's text; loaded when a page first needs it, offline from the app's cache. */
@@ -11,6 +11,9 @@ export class RulesStore {
       return (await res.json()) as Rules;
     },
   });
+
+  /** Whether the rules lie open over the storybook; its windows open them too. */
+  readonly open = signal(false);
 
   readonly chapters = computed(() => (this.file.hasValue() ? this.file.value().chapters : []));
   readonly sections = computed(() => this.chapters().flatMap((c) => c.sections));

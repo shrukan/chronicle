@@ -92,6 +92,19 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     check((await story.innerText()) === before, 'the rules open, find a section and leave the page as it was');
   }
 
+  /** The rules open from the end-of-round window, which is back once they close. */
+  async function checkRulesInWindow(): Promise<void> {
+    const dialog = page.locator('dialog[open]');
+    const before = await dialog.innerText();
+    await dialog.getByRole('button', { name: 'Rules' }).click();
+    await dialog.locator('.on-page button', { hasText: 'End of a Round' }).waitFor();
+    await shotOf('2-round-rules');
+    await page.goBack(); // Back closes the rules only
+    await dialog.locator('.rules-link').waitFor();
+    check((await dialog.count()) === 1 && (await dialog.innerText()) === before, 'the rules open from the end of a round and lead back to it');
+    await shotOf('2-round');
+  }
+
   try {
     console.log('setup');
     await page.goto(url);
@@ -119,6 +132,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     const seen = { dialogs: 0, bidding: 0, prompts: 0, links: 0, handovers: 0 };
     const handoverProblems = new Set<string>();
     let lastNotice = '';
+    let roundRules = false;
     for (let step = 0; step < 4000; step++) {
       await page.waitForTimeout(15);
       const dialog = page.locator('dialog[open]').last();
@@ -142,6 +156,10 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         } else {
           lastNotice = '';
           if (/hand (this|the) storybook( device)? to (?!the player)/i.test(text) && !/Ada|Bram|Cosima/.test(text)) handoverProblems.add(`no name: ${text.slice(0, 60)}`);
+        }
+        if (!roundRules && (await dialog.locator('.rules-link').count()) && (await dialog.getByRole('button', { name: 'Next round' }).count())) {
+          roundRules = true;
+          await checkRulesInWindow();
         }
         if (/Secret (Bid|Vote)/.test(text)) {
           // The dialog may already be past its start (a countdown begun in the last round).
@@ -182,6 +200,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     }
     console.log(`  ${seen.links} links, ${seen.dialogs} dialogs (${seen.bidding} bids, ${seen.handovers} hand-overs), ${seen.prompts} prompts`);
     check(page.url().includes('/score'), 'the story reaches final scoring');
+    check(roundRules, 'the end of a round was seen, with its rules');
     check(seen.handovers > 0 && !handoverProblems.size, `hand-overs are opaque and name the player (${[...handoverProblems].join('; ') || `${seen.handovers} checked`})`);
 
     console.log('scoring');

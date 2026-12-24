@@ -28,6 +28,8 @@ export class Modal implements StackedModal {
   readonly label = input('');
   readonly dismissable = input(false);
   readonly fullscreen = input(false);
+  /** Opens in front of a dialog already shown, which comes back when this one closes. */
+  readonly inFront = input(false);
   protected readonly settings = inject(Settings);
   readonly closed = output<void>();
 
@@ -37,7 +39,7 @@ export class Modal implements StackedModal {
     const stack = inject(ModalStack);
     inject(DestroyRef).onDestroy(() => stack.release(this));
     effect(() => {
-      if (this.open()) stack.request(this);
+      if (this.open()) stack.request(this, this.inFront());
       else stack.release(this);
     });
     // Only the first waiting dialog is shown; the next one opens when it closes.

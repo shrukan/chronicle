@@ -21,6 +21,7 @@
             {{ lastRound() ? 'Done' : 'Next round' }}
           </button>
         </div>
+        <button type="button" class="rules-link" (click)="rules.open.set(true)">Rules</button>
       </cr-modal>
     }
   }
@@ -42,6 +43,7 @@
           </button>
         }
       </div>
+      <button type="button" class="rules-link" (click)="rules.open.set(true)">Rules</button>
     </cr-modal>
   }
   @case ('specialEvent') {

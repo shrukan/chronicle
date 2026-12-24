@@ -14,6 +14,23 @@
 .actions.inline {
   margin: 1rem 0;
 }
+.rules-link {
+  display: block;
+  margin: 0.75rem auto 0;
+  /* 44 px: easy to tap. */
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.rules-link:hover,
+.rules-link:focus-visible {
+  color: var(--color-accent-text);
+}
 .marker {
   display: block;
   height: 3rem;

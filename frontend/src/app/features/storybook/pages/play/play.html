@@ -42,7 +42,7 @@
       </h1>
       <div class="below-title">
         <p class="clock" [attr.aria-label]="'Play time ' + playTime()">⏱ {{ playTime() }}</p>
-        <button type="button" class="rules-btn" (click)="rulesOpen.set(true)">Rules</button>
+        <button type="button" class="rules-btn" (click)="rules.open.set(true)">Rules</button>
       </div>
     </div>
     <div class="end">
@@ -120,14 +120,21 @@
     <cr-log-book (done)="logOpen.set(false)" />
   </cr-modal>
 
-  <cr-modal [open]="rulesOpen()" [dismissable]="true" (closed)="rulesOpen.set(false)" label="Rules">
-    @if (rulesOpen()) {
+  <!-- In front: the windows between rounds and generations open it as well. -->
+  <cr-modal
+    [open]="rules.open()"
+    [inFront]="true"
+    [dismissable]="true"
+    (closed)="rules.open.set(false)"
+    label="Rules"
+  >
+    @if (rules.open()) {
       <!-- Only the rules scroll: the heading and Close stay in place. -->
       <div class="rules">
         <!-- Focused instead of the search field, which would open the phone's keyboard. -->
         <h2 crAutofocus class="heading rules-title" tabindex="-1">Rules</h2>
         <cr-rulebook [onPage]="rulesOnPage()" />
-        <button type="button" class="btn" (click)="rulesOpen.set(false)">Close</button>
+        <button type="button" class="btn" (click)="rules.open.set(false)">Close</button>
       </div>
     }
   </cr-modal>
