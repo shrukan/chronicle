@@ -153,9 +153,9 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
           // Confirming a notice shows its page; the same notice right after costs a second tap.
           if (text === lastNotice) handoverProblems.add(`shown twice: ${text.slice(0, 60)}`);
           lastNotice = text;
+          if (/hand (this|the) storybook( device)? to (?!the player)/i.test(text) && !/Ada|Bram|Cosima/.test(text)) handoverProblems.add(`no name: ${text.slice(0, 60)}`);
         } else {
           lastNotice = '';
-          if (/hand (this|the) storybook( device)? to (?!the player)/i.test(text) && !/Ada|Bram|Cosima/.test(text)) handoverProblems.add(`no name: ${text.slice(0, 60)}`);
         }
         if (!roundRules && (await dialog.locator('.rules-link').count()) && (await dialog.getByRole('button', { name: 'Next round' }).count())) {
           roundRules = true;
