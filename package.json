@@ -18,7 +18,7 @@
     "test": "npm test --workspaces --if-present"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^24.19.5",
     "typescript": "~6.0.0"
   }
 }
