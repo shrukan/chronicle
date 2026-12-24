@@ -2892,22 +2892,7 @@
   "full": "**Each player will now have an opportunity to talk to a person in the Town Hall.**"
  },
  "TownHallS1.1": {
-  "full": "**Carefully hand this Storybook device to Player **"
- },
- "TownHallS1.2": {
-  "full": "**{0}**"
- },
- "TownHallS1.3": {
-  "full": "**{0}**"
- },
- "TownHallS1.4": {
-  "full": "**{0}**"
- },
- "TownHallS1.5": {
-  "full": "**{0}**"
- },
- "TownHallS1.6": {
-  "full": "**{0}**"
+  "full": "**Carefully hand this Storybook device to Player {0}**"
  },
  "TownHallS1.7": {
   "full": "I decided to converse with:"

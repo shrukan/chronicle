@@ -25758,12 +25758,6 @@
      "t": "br"
     },
     {
-     "t": "text",
-     "key": "TownHallS1.1",
-     "kind": "command",
-     "role": "handover"
-    },
-    {
      "t": "set",
      "var": "th",
      "value": {
@@ -25777,122 +25771,35 @@
      }
     },
     {
-     "t": "if",
-     "branches": [
+     "t": "text",
+     "key": "TownHallS1.1",
+     "kind": "command",
+     "role": "handover",
+     "args": [
       {
-       "cond": {
-        "op": "==",
-        "a": {
-         "var": "th"
-        },
-        "b": {
-         "lit": 1
-        }
+       "at": {
+        "fn": "array",
+        "args": [
+         {
+          "var": "nameA"
+         },
+         {
+          "var": "nameB"
+         },
+         {
+          "var": "nameC"
+         },
+         {
+          "var": "nameD"
+         },
+         {
+          "var": "nameE"
+         }
+        ]
        },
-       "body": [
-        {
-         "t": "text",
-         "key": "TownHallS1.2",
-         "kind": "instruction",
-         "args": [
-          {
-           "var": "nameA"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "cond": {
-        "op": "==",
-        "a": {
-         "var": "th"
-        },
-        "b": {
-         "lit": 2
-        }
-       },
-       "body": [
-        {
-         "t": "text",
-         "key": "TownHallS1.3",
-         "kind": "instruction",
-         "args": [
-          {
-           "var": "nameB"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "cond": {
-        "op": "==",
-        "a": {
-         "var": "th"
-        },
-        "b": {
-         "lit": 3
-        }
-       },
-       "body": [
-        {
-         "t": "text",
-         "key": "TownHallS1.4",
-         "kind": "instruction",
-         "args": [
-          {
-           "var": "nameC"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "cond": {
-        "op": "==",
-        "a": {
-         "var": "th"
-        },
-        "b": {
-         "lit": 4
-        }
-       },
-       "body": [
-        {
-         "t": "text",
-         "key": "TownHallS1.5",
-         "kind": "instruction",
-         "args": [
-          {
-           "var": "nameD"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "cond": {
-        "op": "==",
-        "a": {
-         "var": "th"
-        },
-        "b": {
-         "lit": 5
-        }
-       },
-       "body": [
-        {
-         "t": "text",
-         "key": "TownHallS1.6",
-         "kind": "instruction",
-         "args": [
-          {
-           "var": "nameE"
-          }
-         ]
-        }
-       ]
+       "key": {
+        "var": "th"
+       }
       }
      ]
     },
