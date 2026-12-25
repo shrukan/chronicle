@@ -61,7 +61,7 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   pages in every reading mode; settings in `tools/voice/voices.json`. `script.py` writes those
   pages' text as a script for a voice actor (`content/voice-script/`, committed, checked).
 - **App** (`frontend/`): Angular, standalone components, signals, zoneless, `OnPush`, the new
-  control flow, `inject()`, Signal Forms; Tailwind for tokens; Angular CDK where needed. The
+  control flow, `inject()`, Signal Forms; Tailwind for tokens. The
   `Game` service drives the engine, saves after every step (IndexedDB) and keeps undo steps;
   what a page shows (steps taken for the players, layout, hand-overs) is decided by plain
   functions in `utils/` folders, tested without Angular;

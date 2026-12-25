@@ -356,11 +356,11 @@ CHANGELOG; CI runs lint, unit tests and `content:test` on every PR.
 
 ## 7. UI
 
-**Angular CDK + Tailwind CSS**, no full component library.
+**Tailwind CSS**, no component library.
 - The app is mostly styled text: passages, choice buttons, number/name inputs, dialogs, a paged
   log book, a score table. A full library would mostly need overriding to get the gothic look.
-- CDK provides the parts that are hard to get right: dialogs, overlays, focus trapping,
-  keyboard navigation, a11y helpers. No visual style.
+- The browser provides the parts that are hard to get right: the native `<dialog>` brings focus
+  trapping, Esc and the top layer. Angular CDK was planned for this and never needed.
 - ~10 own components (story block, choice button, number input, dialog, log-book pager, score table…).
 - Theme = CSS custom properties taken from the original's colours and fonts, wired into Tailwind.
   Dark variant and reading-mode tweaks are just alternative token sets.
