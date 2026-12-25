@@ -161,6 +161,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
           roundRules = true;
           await checkRulesInWindow();
         }
+        const shown = await dialog.elementHandle({ timeout: 2000 }).catch(() => null);
         if (/Secret (Bid|Vote)/.test(text)) {
           // The dialog may already be past its start (a countdown begun in the last round).
           const start = dialog.getByRole('button', { name: /start/i });
@@ -172,17 +173,18 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         } else {
           if (seen.dialogs === 1) await shotOf('2-dialog');
           // The main button (Accept, Confirm, Continue …); undo sits below it as a plain link.
-          const shown = fullscreen ? await dialog.elementHandle({ timeout: 2000 }).catch(() => null) : null;
           await dialog.locator('button.btn').last().click({ timeout: 5000 }).catch(() => undefined);
-          // The app closes it a moment later; until then it would count as the same notice again.
-          if (shown) await page.waitForFunction((d) => !d.isConnected || !(d as HTMLDialogElement).open, shown, { timeout: 1000 }).catch(() => undefined);
         }
+        // The app closes it a moment later; until then it would count as another dialog.
+        if (shown) await page.waitForFunction((d) => !d.isConnected || !(d as HTMLDialogElement).open, shown, { timeout: 1000 }).catch(() => undefined);
         continue;
       }
       if (await page.locator('form.prompt input').count()) {
         seen.prompts++;
         await page.locator('form.prompt input').fill(String(random(8)));
         await page.locator('form.prompt button[type=submit]').click();
+        // Answered once the form is gone, or empty for the next question.
+        await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('form.prompt input')?.value, undefined, { timeout: 5000 });
         continue;
       }
       if (await button(/score entry/i).count()) {
