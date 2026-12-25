@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.9.0](https://github.com/shrukan/chronicle/compare/v0.8.0...v0.9.0) (2026-12-25)
+
+
+### Features
+
+* a tap outside a window closes it, unless it needs an answer ([8622fba](https://github.com/shrukan/chronicle/commit/8622fbab45bf5a1821c58987ec2f104c0f15d5f0))
+* the rulebook is in the app, with a search and the rules the current page mentions ([04b7b7a](https://github.com/shrukan/chronicle/commit/04b7b7a2641fc0016319895b25e0296ab4e840b8))
+* the rules can be opened from the end of a round and of a generation ([e85f2ba](https://github.com/shrukan/chronicle/commit/e85f2ba2508aab4575613659d443b66a477ee0e1))
+
+
+### Bug Fixes
+
+* a hand-over in a time of war says which player gets the storybook ([60284a2](https://github.com/shrukan/chronicle/commit/60284a2080b8260ba78564412190cb5dc504ac11))
+* the buttons of the menu and the settings lie on the same paper as the rest ([07b087a](https://github.com/shrukan/chronicle/commit/07b087ac6fcff5ee7da6237b131d870aebb67505))
+
 ## [0.8.0](https://github.com/shrukan/chronicle/compare/v0.7.0...v0.8.0) (2026-10-13)
 
 
