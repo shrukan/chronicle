@@ -53,7 +53,7 @@ play on, and nothing is sent anywhere.
 
 | What                                                | Where                                  |
 | --------------------------------------------------- | -------------------------------------- |
-| Game in progress (state, log book, play time, undo) | IndexedDB `chronicle`, store `saves`   |
+| Game in progress (state, log book, play time, undo) | IndexedDB `chronicle`, store `games`   |
 | Unlocked endings                                    | IndexedDB `chronicle`, store `unlocks` |
 | Settings (voice, text version, volumes, paper)      | localStorage `chronicle.settings`      |
 | App, story, images and audio for offline use        | the service worker's Cache Storage     |
