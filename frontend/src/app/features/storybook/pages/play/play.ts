@@ -259,14 +259,13 @@ export class Play {
   }
 
   /** Help, mid-game; its Back returns here. */
+  /** The pause menu stays until the other page is ready: closed first, the story would flash up. */
   protected async toHelp(): Promise<void> {
-    this.pauseOpen.set(false);
     this.audio.stopVoice();
     await this.router.navigate(['/help']);
   }
 
   protected async toTitle(): Promise<void> {
-    this.pauseOpen.set(false);
     this.audio.stopVoice();
     this.audio.playMusic();
     await this.router.navigate(['/']);

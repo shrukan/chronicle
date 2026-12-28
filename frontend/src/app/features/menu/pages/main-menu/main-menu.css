@@ -11,6 +11,16 @@
   gap: 0.75rem;
   text-align: center;
 }
+/* Shown once the saved games are known, so the buttons don't jump – or after a second anyway. */
+.menu.waiting {
+  visibility: hidden;
+  animation: show 0s 1s forwards;
+}
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}
 /* The logo's proportions (2048 × 1983), shrinking on short windows so the menu and footer
    fit without scrolling. */
 .logo {

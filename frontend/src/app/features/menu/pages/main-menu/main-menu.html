@@ -1,6 +1,6 @@
 <cr-title-scene />
 
-<section class="menu">
+<section class="menu" [class.waiting]="waiting()">
   <!-- A fixed box, so the menu stays put whether the logo or its fallback renders first. -->
   <div class="logo">
     @if (library.ui('main-menu/myfathersworklogofinal'); as logo) {
@@ -60,7 +60,7 @@
     <button type="button" class="btn" (click)="newGame()">
       {{ t('UI/MainMenu/Viewarea/GridButtons/NewGame/Text (TMP)', 'New game') }}
     </button>
-    @if (saves.value()?.length) {
+    @if (saved()?.length) {
       <a class="btn" routerLink="/saves" i18n>Saved games</a>
     }
     <button type="button" class="btn" (click)="settingsOpen.set(true)">

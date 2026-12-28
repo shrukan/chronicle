@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   resource,
   signal,
 } from '@angular/core';
@@ -48,7 +49,12 @@ export class SavedGamesPage {
   private readonly appUpdate = inject(AppUpdate);
   private readonly settings = inject(Settings);
 
+  /** From the route: the saved games as they were when the page opened (see `knownSaves`). */
+  readonly knownSaves = input<SaveSummary[]>();
   private readonly saves = resource({ loader: () => this.savedGames.list() });
+  private readonly saved = computed(() =>
+    this.saves.hasValue() ? this.saves.value() : this.knownSaves(),
+  );
   private readonly lastPlayed = computed(
     () =>
       new Intl.DateTimeFormat(this.settings.dateLocale, {
@@ -56,9 +62,9 @@ export class SavedGamesPage {
         timeStyle: 'short',
       }),
   );
-  protected readonly loaded = computed(() => this.saves.hasValue());
+  protected readonly loaded = computed(() => this.saved() !== undefined);
   protected readonly items = computed(() =>
-    (this.saves.value() ?? []).map((save) => ({
+    (this.saved() ?? []).map((save) => ({
       ...save,
       title: SCENARIOS.find((s) => s.id === save.scenario)?.title ?? save.scenario,
       standing: standing(save),

@@ -1,11 +1,13 @@
 import { isDevMode } from '@angular/core';
 import type { Routes } from '@angular/router';
+import { knownSaves } from './features/menu/utils/known-saves';
 
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
       import('./features/menu/pages/main-menu/main-menu').then((m) => m.MainMenu),
+    resolve: { knownSaves },
     title: "Chronicle – My Father's Work",
   },
   {
@@ -27,6 +29,7 @@ export const routes: Routes = [
     path: 'saves',
     loadComponent: () =>
       import('./features/saves/pages/saved-games/saved-games').then((m) => m.SavedGamesPage),
+    resolve: { knownSaves },
     title: 'Chronicle – saved games',
   },
   {

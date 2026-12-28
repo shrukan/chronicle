@@ -4,6 +4,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   resource,
   signal,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { Library } from '../../../../core/services/library';
 import { SavedGames } from '../../../../core/services/saved-games';
 import { Settings } from '../../../../core/services/settings';
 import { WhatsNew } from '../../../../core/services/whats-new';
+import type { SaveSummary } from '../../../../core/utils/save-migration';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { SettingsPanel } from '../../../../shared/components/settings-panel/settings-panel';
 import { TitleScene } from '../../components/title-scene/title-scene';
@@ -39,10 +41,19 @@ export class MainMenu {
   private readonly audio = inject(AudioPlayer);
   private readonly savedGames = inject(SavedGames);
 
-  protected readonly saves = resource({ loader: () => this.savedGames.list() });
+  /** From the route: the saved games as they were when the menu opened (see `knownSaves`). */
+  readonly knownSaves = input<SaveSummary[]>();
+  private readonly saves = resource({ loader: () => this.savedGames.list() });
+  protected readonly saved = computed(() =>
+    this.saves.hasValue() ? this.saves.value() : this.knownSaves(),
+  );
+  /** When the app starts: "Continue" may still come and move everything. */
+  protected readonly waiting = computed(
+    () => this.saved() === undefined && this.saves.status() !== 'error',
+  );
   /** Continue picks up the game played last that isn't over and still fits the story. */
   protected readonly toContinue = computed(() =>
-    this.saves.value()?.find((s) => s.status === 'ok' && !s.finished),
+    this.saved()?.find((s) => s.status === 'ok' && !s.finished),
   );
   /** Stays open when changing the language there starts the app again. */
   protected readonly settingsOpen = signal(inject(Settings).takeLanguageSwitched());
