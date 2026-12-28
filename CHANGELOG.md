@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/shrukan/chronicle/compare/v0.9.0...v0.9.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* fear of the unknown no longer hands the storybook to a player who isn't there ([e865275](https://github.com/shrukan/chronicle/commit/e86527530f6d7307da7f9832c022a502caaacc29))
+* the about page says what was made with ai ([08dc9e5](https://github.com/shrukan/chronicle/commit/08dc9e5ef21a319bb5f7683985b9b757d1d7060e))
+
 ## [0.9.0](https://github.com/shrukan/chronicle/compare/v0.8.0...v0.9.0) (2026-12-28)
 
 
