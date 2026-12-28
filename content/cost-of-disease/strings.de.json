@@ -704,7 +704,7 @@
   }
  },
  "S5SpecialSetup1.8": {
-  "full": "Bei jedem Besuch der Bibliothek **erhältst du ein Wissen nach Wahl** *(kein okkultes).*",
+  "full": "Bei jedem Besuch der Bibliothek **erhältst du ein Wissen nach Wahl** *(kein Okkultes).*",
   "from": {
    "full": "ab0c8095"
   }
@@ -1756,7 +1756,7 @@
   }
  },
  "Fever3.10": {
-  "full": "In der Stadt wurde eine neue Bibliothek (Library) gebaut. Bei jedem Besuch der Bibliothek **erhältst du ein Wissen nach Wahl** *(kein okkultes).* Außerdem erhältst du 1 {icon:Creepy_Icon}.",
+  "full": "In der Stadt wurde eine neue Bibliothek (Library) gebaut. Bei jedem Besuch der Bibliothek **erhältst du ein Wissen nach Wahl** *(kein Okkultes).* Außerdem erhältst du 1 {icon:Creepy_Icon}.",
   "from": {
    "full": "1ae86b23"
   }
@@ -5698,7 +5698,7 @@
   }
  },
  "Prosperity3.13": {
-  "full": "Wenn ihr einen Prunkbau (Vanity Estate Upgrade) erhaltet, gehören alle übrigen **Master's Study**-Plättchen zur verfügbaren Auswahl und können wie gewohnt gebaut werden *(außer dem okkulten)*.",
+  "full": "Wenn ihr einen Prunkbau (Vanity Estate Upgrade) erhaltet, gehören alle übrigen **Master's Study**-Plättchen zur verfügbaren Auswahl und können wie gewohnt gebaut werden *(außer dem Okkulten)*.",
   "from": {
    "full": "a41be4d4"
   }
@@ -5722,7 +5722,7 @@
   }
  },
  "Prosperity3.17": {
-  "full": "Wenn ihr einen Prunkbau (Vanity Estate Upgrade) erhaltet, gehören alle übrigen **Master's Study**-Plättchen zur verfügbaren Auswahl und können wie gewohnt gebaut werden *(außer dem okkulten)*.",
+  "full": "Wenn ihr einen Prunkbau (Vanity Estate Upgrade) erhaltet, gehören alle übrigen **Master's Study**-Plättchen zur verfügbaren Auswahl und können wie gewohnt gebaut werden *(außer dem Okkulten)*.",
   "from": {
    "full": "a41be4d4"
   }
