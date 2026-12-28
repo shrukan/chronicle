@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { parseMarkup } from '@chronicle/engine';
-
-type Span = ReturnType<typeof parseMarkup>[number];
 import { Library } from '../../../../core/services/library';
+import type { TermLink } from '../../../../core/utils/rule-terms';
+
+/** A span, with the punctuation an icon keeps or the rule a term opens. */
+type Part = ReturnType<typeof parseMarkup>[number] & { tail?: string; rule?: string };
 
 /** Renders string-table markup: **bold**, *italic*, {icon:NAME}, {0} placeholders. */
 @Component({
@@ -16,9 +18,33 @@ export class RichText {
   readonly text = input.required<string>();
   readonly args = input<string[]>([]);
 
+  /** Terms in the text that open their rule. */
+  readonly terms = input<readonly TermLink[]>();
+  /** A term was tapped: the rule's section. */
+  readonly follow = output<string>();
+
+  /** The text's spans, with each term as a span of its own. */
+  private readonly parts = computed(() => {
+    const spans = parseMarkup(this.text(), this.args());
+    const terms = this.terms();
+    if (!terms?.length) return spans;
+    return spans.flatMap((span, i): Part[] => {
+      if (span.t !== 'text') return [span];
+      const parts: Part[] = [];
+      let at = 0;
+      for (const { start, end, rule } of terms.filter((t) => t.span === i)) {
+        if (start > at) parts.push({ ...span, text: span.text.slice(at, start) });
+        parts.push({ ...span, text: span.text.slice(start, end), rule });
+        at = end;
+      }
+      if (at < span.text.length) parts.push({ ...span, text: span.text.slice(at) });
+      return parts;
+    });
+  });
+
   /** Punctuation right after an icon moves into the icon's span (`tail`), so it can't wrap away. */
   protected readonly spans = computed(() => {
-    const spans: (Span & { tail?: string })[] = parseMarkup(this.text(), this.args());
+    const spans: Part[] = [...this.parts()];
     return spans.map((span, i) => {
       const next = spans[i + 1];
       if (span.t !== 'icon' || next?.t !== 'text') return span;
@@ -28,6 +54,11 @@ export class RichText {
       return { ...span, tail };
     });
   });
+
+  protected open(event: Event, rule: string): void {
+    event.preventDefault();
+    this.follow.emit(rule);
+  }
 
   protected iconLabel(name: string): string {
     return name

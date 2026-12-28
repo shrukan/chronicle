@@ -61,7 +61,9 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   (`rules.<lang>.json`), block by block, and are marked as unofficial.
 - **Glossary** (`content/glossary.en.json`): the game's terms explained in our own words, the
   last chapter of the rules. It is the list a translation starts from (`glossary.<lang>.json`),
-  before any story text; how to write German is in `content/TRANSLATING.de.md`.
+  before any story text. The first mention of a term in a page's instructions opens its rule
+  (`core/utils/rule-terms.ts`); a term's `forms` list its plurals and cases, `names` the tiles
+  that only contain one; how to write German is in `content/TRANSLATING.de.md`.
 - **Story tester** (`tools/story-tester/`): static checks plus coverage-guided exploration of
   every scenario; spoiler-free summary.
 - **Voice generator** (`tools/voice/`, Python via `uv`): Kokoro voices (Emma, George) for voiced
@@ -91,7 +93,7 @@ core/utils/                      plain helpers: steps the app takes for the play
 features/<feature>/pages/<name>/        routed pages
 features/<feature>/components/<name>/   components only that feature uses
 features/<feature>/utils/               plain helpers only that feature uses (storybook:
-                                        page layout, play session)
+                                        page layout, panels, play session)
 shared/components/<name>/        reused across features: modal (+ modal-stack), tabs, rulebook,
                                  settings-panel, round-bar
 shared/directives/<name>/        e.g. autofocus

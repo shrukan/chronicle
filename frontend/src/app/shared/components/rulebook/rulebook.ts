@@ -8,6 +8,7 @@ import {
   inject,
   Injector,
   input,
+  linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
@@ -42,12 +43,14 @@ export class Rulebook {
 
   /** Sections the current storybook page mentions, listed first. */
   readonly onPage = input<RuleSection[]>([]);
+  /** The section to open at. */
+  readonly start = input<string>();
 
   protected readonly query = signal('');
   protected readonly hits = computed(() => searchRules(this.store.sections(), this.query()));
 
   /** The section being read; the contents when unset. */
-  protected readonly section = signal<RuleSection | undefined>(undefined);
+  protected readonly section = linkedSignal(() => this.rule(this.start()));
   /** The part of the glossary it was opened from: the way back leads there. */
   protected readonly from = signal<RuleSection | undefined>(undefined);
   protected readonly blocks = computed(

@@ -1,13 +1,27 @@
 @if (numbered()) {
   <ol class="steps">
     @for (line of lines(); track $index) {
-      <li><cr-rich-text [text]="game.text(line.key, line.kind)" [args]="game.args(line)" /></li>
+      <li>
+        <cr-rich-text
+          [text]="game.text(line.key, line.kind)"
+          [args]="game.args(line)"
+          [terms]="terms().get(line)"
+          (follow)="rules.show($event)"
+        />
+      </li>
     }
   </ol>
 } @else {
   <ul class="items">
     @for (line of lines(); track $index) {
-      <li><cr-rich-text [text]="game.text(line.key, line.kind)" [args]="game.args(line)" /></li>
+      <li>
+        <cr-rich-text
+          [text]="game.text(line.key, line.kind)"
+          [args]="game.args(line)"
+          [terms]="terms().get(line)"
+          (follow)="rules.show($event)"
+        />
+      </li>
     }
   </ul>
 }

@@ -5,7 +5,8 @@ Rules for every German text: `strings.de.json`, `phrases.de.json`, `rules.de.jso
 
 **The terms are in [`glossary.de.json`](glossary.de.json)**, which players see in the rules; the
 English ones are in `glossary.en.json` under the same ids. This file holds what that list cannot
-say. A new term goes there first, then into the texts.
+say. A new term goes there first, then into the texts. List its plurals, cases and compounds under
+`forms`: the app makes these words tappable, and finds only the forms listed.
 
 ## Terms and printed names
 
@@ -33,7 +34,8 @@ a place, a card or an action space**: „wenn jemand die Kirche (Church) besucht
 - der Ausbau, die Ausbauten; der Prunkbau, die Prunkbauten; die Obsession, die Obsessionskarte;
   der Makel, die Makelkarte; das Lebenswerk, das Lebenswerk-Experiment.
 - „Verschollen“ has no article: „auf Verschollen“, „aus Verschollen“.
-- 1 Wissen in Chemie, Chemie-Wissen, okkultes Wissen; Experimentkarte, Experimentstapel.
+- 1 Wissen in Chemie, Chemie-Wissen, okkultes Wissen, but „kein Okkultes“ with no noun after it;
+  Experimentkarte, Experimentstapel.
 - Tracks: Wahnsinnsleiste, Unheimlichkeitsleiste, Mob-Leiste, Tagebuchleiste (Journal),
   Forschungsleiste. They carry markers, not figures: Mob-Marker, Verdachtsmarker.
 - Action names used as a name stand in quotation marks, the bracket inside: „Experiment durchführen

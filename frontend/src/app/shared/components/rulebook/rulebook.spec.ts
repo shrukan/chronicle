@@ -93,4 +93,13 @@ describe('Rulebook', () => {
     await tap('Search results');
     expect(el.querySelector('input')?.value).toBe('lost');
   });
+
+  it('opens at a section, with the contents one step back', async () => {
+    const { fixture, el, tap } = await open();
+    fixture.componentRef.setInput('start', 'lost');
+    await fixture.whenStable();
+    expect(el.querySelector('article h3')?.textContent).toBe('Servants');
+    await tap('All rules');
+    expect(el.querySelector('input[type=search]')).not.toBeNull();
+  });
 });

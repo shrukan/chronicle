@@ -6,25 +6,10 @@ import { Library } from '../../../../core/services/library';
 import { RichText } from '../rich-text/rich-text';
 import { ScreenCard } from '../screen-card/screen-card';
 import type { TextOut } from '../../../../core/utils/story-output';
+import { RulesStore } from '../../../../core/services/rules-store';
+import type { TermLink } from '../../../../core/utils/rule-terms';
+import { panels, type Panel } from '../../utils/panels';
 import { BoxLines } from '../box-lines/box-lines';
-
-type Block = Extract<Out, { t: 'block' }>;
-type Link = Extract<Out, { t: 'link' }>;
-interface Panel {
-  t: 'panel';
-  title: Block;
-  details: Block;
-  /** The single, still open link: the whole panel is it. */
-  action: Link | undefined;
-  /** Every link already followed. */
-  done: boolean;
-}
-
-function links(out: Out[]): Link[] {
-  return out.flatMap((o) =>
-    o.t === 'link' ? [o] : o.t === 'group' || o.t === 'block' ? links(o.children) : [],
-  );
-}
 
 /** Renders the engine's output tree. Recursive for blocks and revealed fragments. */
 @Component({
@@ -37,43 +22,17 @@ function links(out: Out[]): Link[] {
 export class StoryOutput {
   protected readonly game = inject(Game);
   protected readonly library = inject(Library);
+  protected readonly rules = inject(RulesStore);
   readonly items = input.required<Out[]>();
+  /** The game's terms on the page that open their rule, by the text they stand in. */
+  readonly terms = input<ReadonlyMap<Out, TermLink[]>>(new Map());
   /** The page's only way forward: shown as a button instead of a text link. */
   readonly primaryLink = input<number | undefined>(undefined);
   /** A link drawn by the panel around it: its label stays in the sentence, as plain text. */
   readonly hideLink = input<number | undefined>(undefined);
   protected readonly setupContinue = SETUP_CONTINUE_KEY;
 
-  /**
-   * Hub pages list their actions as a heading block followed by a details block: each pair
-   * becomes one panel.
-   */
-  protected panels(out: Out[]): (Out | Panel)[] {
-    const result: (Out | Panel)[] = [];
-    for (let k = 0; k < out.length; k++) {
-      const title = out[k]!;
-      let next = k + 1;
-      while (out[next]?.t === 'br') next++;
-      const details = out[next];
-      if (
-        title.t === 'block' &&
-        title.style === 'hubTitle' &&
-        details?.t === 'block' &&
-        details.style === 'hubDetails'
-      ) {
-        const all = links(details.children);
-        result.push({
-          t: 'panel',
-          title,
-          details,
-          action: all.length === 1 && !all[0]!.disabled ? all[0] : undefined,
-          done: all.length > 0 && all.every((l) => l.disabled),
-        });
-        k = next;
-      } else result.push(title);
-    }
-    return result;
-  }
+  protected readonly panels = panels;
 
   /** Whether the item follows a location's action panels (line breaks aside). */
   protected afterPanels(list: (Out | Panel)[], i: number): boolean {

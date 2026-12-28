@@ -16,7 +16,8 @@
           "id": "estate",
           "term": "Estate",
           "text": "Your player board with your own action spaces and the plots for Estate Upgrades. You may take one Estate action per turn.",
-          "rule": "estate-affairs"
+          "rule": "estate-affairs",
+          "forms": ["Estates"]
         },
         {
           "id": "quarters",
@@ -100,7 +101,8 @@
           "id": "perform-experiment",
           "term": "Perform Experiment",
           "text": "Pay the costs of an Experiment from your hand and complete it. Takes your Self, your Caretaker or 2 Servants.",
-          "rule": "perform-experiment"
+          "rule": "perform-experiment",
+          "forms": ["Perform an Experiment"]
         },
         {
           "id": "record-knowledge",
@@ -130,19 +132,22 @@
           "id": "servant",
           "term": "Servant",
           "text": "A round piece, mainly for Town. Used for Record Knowledge or Perform Experiment, it goes to Lost at the end of the round.",
-          "rule": "servants"
+          "rule": "servants",
+          "forms": ["Servants"]
         },
         {
           "id": "spouse",
           "term": "Spouse",
           "text": "The round piece with spikes. Works like a Servant, but the story may mean it specifically.",
-          "rule": "servants"
+          "rule": "servants",
+          "forms": ["Spouses"]
         },
         {
           "id": "caretaker",
           "term": "Caretaker",
           "text": "A square piece. Only takes Estate actions, without penalties.",
-          "rule": "caretaker"
+          "rule": "caretaker",
+          "forms": ["Caretakers"]
         }
       ]
     },
@@ -154,55 +159,72 @@
           "id": "estate-upgrade",
           "term": "Estate Upgrade",
           "text": "A tile for your Estate with an ability and sometimes a penalty. Worth 1VP at the end of the game.",
-          "rule": "estate-upgrades"
+          "rule": "estate-upgrades",
+          "forms": ["Estate Upgrades"]
         },
         {
           "id": "vanity",
           "term": "Vanity Estate Upgrade",
           "text": "An Estate Upgrade that scores a bonus at the end of the game. It cannot be bought.",
-          "rule": "vanity"
+          "rule": "vanity",
+          "forms": [
+            "Vanity Estate Upgrades",
+            "Vanity Upgrade",
+            "Vanity Upgrades"
+          ]
         },
         {
           "id": "storage-shed",
           "term": "Storage Shed",
           "text": "The Estate Upgrade everyone begins with: a Resource of your choice at the start of each Generation.",
-          "rule": "start-of-generation"
+          "rule": "start-of-generation",
+          "forms": ["Storage Sheds"]
         },
         {
           "id": "experiment",
           "term": "Experiment",
           "text": "A card with costs, a reward and a type. Levels A to D build on each other.",
-          "rule": "perform-experiment"
+          "rule": "perform-experiment",
+          "forms": ["Experiments"]
         },
         {
           "id": "masterwork",
           "term": "Masterwork",
           "text": "A level D Experiment, the hardest to complete.",
-          "rule": "experiment-pyramid"
+          "rule": "experiment-pyramid",
+          "forms": [
+            "Masterworks",
+            "Masterwork Experiment",
+            "Masterwork Experiments"
+          ]
         },
         {
           "id": "stored-experiment",
           "term": "Stored Experiment",
           "text": "A completed Experiment you keep at the end of a Generation. It still counts as completed.",
-          "rule": "stored-experiments"
+          "rule": "stored-experiments",
+          "forms": ["Stored Experiments"]
         },
         {
           "id": "compulsion",
           "term": "Compulsion",
           "text": "A secret task that scores points when you complete it on a later turn.",
-          "rule": "compulsions"
+          "rule": "compulsions",
+          "forms": ["Compulsions"]
         },
         {
           "id": "maladjustment",
           "term": "Maladjustment",
           "text": "A penalty for the next Generation: one for every two Compulsions you still hold.",
-          "rule": "maladjustments"
+          "rule": "maladjustments",
+          "forms": ["Maladjustments"]
         },
         {
           "id": "journal",
           "term": "Journal, Journal Track",
           "text": "Four tracks for your recorded Knowledge. They make Experiments cheaper in every later Generation too.",
-          "rule": "journal-tracks"
+          "rule": "journal-tracks",
+          "forms": ["Journals", "Journal Tracks"]
         },
         {
           "id": "village-chronicle",
@@ -226,7 +248,8 @@
           "id": "resource",
           "term": "Resource",
           "text": "Knowledge, an Ingredient or money.",
-          "rule": "resources"
+          "rule": "resources",
+          "forms": ["Resources"]
         },
         {
           "id": "knowledge",
@@ -256,37 +279,43 @@
           "id": "occult",
           "term": "Occult",
           "text": "The gray Knowledge. It replaces any other type in an Experiment, but each one you use moves you forward on the Insanity Track.",
-          "rule": "occult"
+          "rule": "occult",
+          "forms": ["Occult Knowledge"]
         },
         {
           "id": "ingredient",
           "term": "Ingredient",
           "text": "Chemical, Animal, Gear and Body: what Experiments cost besides Knowledge.",
-          "rule": "ingredients"
+          "rule": "ingredients",
+          "forms": ["Ingredients"]
         },
         {
           "id": "chemical",
           "term": "Chemical",
           "text": "An Ingredient.",
-          "rule": "ingredients"
+          "rule": "ingredients",
+          "forms": ["Chemicals"]
         },
         {
           "id": "animal",
           "term": "Animal",
           "text": "An Ingredient.",
-          "rule": "ingredients"
+          "rule": "ingredients",
+          "forms": ["Animals"]
         },
         {
           "id": "gear",
           "term": "Gear",
           "text": "An Ingredient.",
-          "rule": "ingredients"
+          "rule": "ingredients",
+          "forms": ["Gears"]
         },
         {
           "id": "body",
           "term": "Body",
           "text": "An Ingredient.",
-          "rule": "ingredients"
+          "rule": "ingredients",
+          "forms": ["Bodies"]
         }
       ]
     },
@@ -331,5 +360,11 @@
         }
       ]
     }
+  ],
+  "names": [
+    "Biology Master’s",
+    "Chemistry Master’s",
+    "Engineering Master’s",
+    "Personal Library"
   ]
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { AssetManifest, Glossary, Rules } from '@chronicle/engine';
+import type { AssetManifest, Glossary, GlossaryTranslation, Rules } from '@chronicle/engine';
 
 const content = new URL('../../../content/', import.meta.url);
 const read = <T>(file: string) => JSON.parse(readFileSync(new URL(file, content), 'utf8')) as T;
@@ -33,4 +33,13 @@ test('glossary terms are unique and lead to rules that exist', () => {
   const terms = read<Glossary>('glossary.en.json').groups.flatMap((g) => g.terms);
   assert.equal(new Set(terms.map((t) => t.id)).size, terms.length);
   assert.deepEqual(terms.filter((t) => t.rule && !sections.some((s) => s.id === t.rule)).map((t) => t.id), []);
+});
+
+test('every form of a glossary term belongs to one term only', () => {
+  const english = read<Glossary>('glossary.en.json').groups.flatMap((g) => g.terms);
+  const german = Object.values(read<GlossaryTranslation>('glossary.de.json').terms);
+  for (const terms of [english, german]) {
+    const forms = terms.flatMap((t) => [...t.term.split(', '), ...(t.forms ?? [])]);
+    assert.deepEqual(forms.filter((f, i) => forms.indexOf(f) !== i), []);
+  }
 });

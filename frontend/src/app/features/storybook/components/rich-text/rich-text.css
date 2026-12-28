@@ -19,3 +19,16 @@
   font-variant: small-caps;
   color: var(--color-accent-text);
 }
+/* A word with a rule behind it: quieter than the story's own links. */
+.term {
+  color: inherit;
+  text-decoration: underline dotted var(--color-accent);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.term:hover,
+.term:focus-visible {
+  color: var(--color-link-hover);
+  text-decoration-style: solid;
+}

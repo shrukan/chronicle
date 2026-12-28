@@ -1,7 +1,19 @@
 @for (span of spans(); track $index) {
   @switch (span.t) {
     @case ('text') {
-      <span [class.font-semibold]="span.bold" [class.italic]="span.italic">{{ span.text }}</span>
+      @if (span.rule; as rule) {
+        <!-- A link rather than a button: only its text wraps like the words around it. -->
+        <a
+          class="term"
+          href="rules"
+          [class.font-semibold]="span.bold"
+          [class.italic]="span.italic"
+          (click)="open($event, rule)"
+          >{{ span.text }}</a
+        >
+      } @else {
+        <span [class.font-semibold]="span.bold" [class.italic]="span.italic">{{ span.text }}</span>
+      }
     }
     @case ('icon') {
       <!-- An icon keeps the punctuation after it on its line (no whitespace in between). -->

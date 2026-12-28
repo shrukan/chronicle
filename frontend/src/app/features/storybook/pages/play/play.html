@@ -48,7 +48,7 @@
       </h1>
       <div class="below-title">
         <p class="clock" [attr.aria-label]="playTimeLabel()">⏱ {{ playTime() }}</p>
-        <button type="button" class="rules-btn" (click)="rules.open.set(true)" i18n>Rules</button>
+        <button type="button" class="rules-btn" (click)="rules.show()" i18n>Rules</button>
       </div>
     </div>
     <div class="end">
@@ -84,6 +84,7 @@
   <article class="paper passage" [class.hub]="game.isHub()">
     <cr-story-output
       [items]="body()"
+      [terms]="terms()"
       [primaryLink]="onlyWay()?.plain ? onlyWay()?.id : undefined"
     />
 
@@ -156,7 +157,7 @@
       <div class="rules">
         <!-- Focused instead of the search field, which would open the phone's keyboard. -->
         <h2 crAutofocus class="heading rules-title" tabindex="-1" i18n>Rules</h2>
-        <cr-rulebook [onPage]="rulesOnPage()" />
+        <cr-rulebook [onPage]="rulesOnPage()" [start]="rules.start()" />
         <button type="button" class="btn" (click)="rules.open.set(false)" i18n>Close</button>
       </div>
     }

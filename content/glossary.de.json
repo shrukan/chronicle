@@ -18,11 +18,13 @@
     "estate": {
       "term": "Anwesen",
       "text": "Dein Spielertableau mit deinen eigenen Aktionen und den Bauplätzen für Ausbauten. Du darfst pro Zug eine Aktion auf dem Anwesen ausführen.",
+      "forms": ["Anwesens"],
       "from": "5787d47a"
     },
     "quarters": {
       "term": "Gemächer",
       "text": "Hier liegen deine verfügbaren Figuren und alles, was du erhalten hast.",
+      "forms": ["Gemächern"],
       "from": "7025062c"
     },
     "lost": {
@@ -38,6 +40,7 @@
     "town-hall": {
       "term": "Rathaus",
       "text": "Wie in der Kirche kannst du dich hier meist auf einer Leiste zurückbewegen.",
+      "forms": ["Rathauses"],
       "from": "3c14af4e"
     },
     "blacksmith": {
@@ -48,11 +51,13 @@
     "cemetery": {
       "term": "Friedhof",
       "text": "Bringt Zutaten, meist Leichen, aber auch Strafen.",
+      "forms": ["Friedhofs"],
       "from": "d554a15c"
     },
     "farmers-market": {
       "term": "Bauernmarkt",
       "text": "Bringt die dort angegebene Zutat.",
+      "forms": ["Bauernmarkts", "Bauernmarktes"],
       "from": "f7d6fe07"
     },
     "park": {
@@ -68,6 +73,7 @@
     "traveling-caravan": {
       "term": "Fahrende Karawane",
       "text": "Bringt das dort angegebene Wissen.",
+      "forms": ["Fahrenden Karawane"],
       "from": "bfbf8cb7"
     },
     "laborers-union": {
@@ -78,6 +84,7 @@
     "builders-office": {
       "term": "Baubüro",
       "text": "Kaufe einen der vier ausliegenden Ausbauten.",
+      "forms": ["Baubüros"],
       "from": "015a8804"
     },
     "perform-experiment": {
@@ -98,66 +105,121 @@
     "self": {
       "term": "Eigene Figur",
       "text": "Die Figur, die dich darstellt. In der Stadt führt sie die Aktion zweimal aus, außer der Ort zeigt ×1.",
+      "forms": ["eigene Figur", "eigenen Figur"],
       "from": "eba9029b"
     },
     "servant": {
       "term": "Diener",
       "text": "Eine runde Figur, vor allem für die Stadt. Setzt du sie für „Wissen festhalten“ oder „Experiment durchführen“ ein, kommt sie am Ende der Runde auf Verschollen.",
+      "forms": ["Dieners", "Dienern", "Dienerfigur", "Dienerfiguren"],
       "from": "6f039d9d"
     },
     "spouse": {
       "term": "Ehepartner",
       "text": "Die runde Figur mit Zacken. Funktioniert wie ein Diener, die Geschichte kann aber ausdrücklich sie meinen.",
+      "forms": [
+        "Ehepartners",
+        "Ehepartnern",
+        "Ehepartnerfigur",
+        "Ehepartnerfiguren"
+      ],
       "from": "8a3c4163"
     },
     "caretaker": {
       "term": "Handlanger",
       "text": "Eine quadratische Figur. Führt nur Aktionen auf dem Anwesen aus, dafür ohne Strafen.",
+      "forms": [
+        "Handlangers",
+        "Handlangern",
+        "Handlangerfigur",
+        "Handlangerfiguren"
+      ],
       "from": "010e9cf3"
     },
     "estate-upgrade": {
       "term": "Ausbau",
       "text": "Ein Plättchen für dein Anwesen mit einer Fähigkeit und manchmal einer Strafe. Am Ende des Spiels 1 VP wert.",
+      "forms": ["Ausbaus", "Ausbauten", "Ausbau-Plättchen"],
       "from": "95361024"
     },
     "vanity": {
       "term": "Prunkbau",
       "text": "Ein Ausbau, der am Ende des Spiels Bonuspunkte bringt. Er kann nicht gekauft werden.",
+      "forms": ["Prunkbaus", "Prunkbauten"],
       "from": "0edfc236"
     },
     "storage-shed": {
       "term": "Lagerschuppen",
       "text": "Der Ausbau, mit dem alle beginnen: zu Beginn jeder Generation eine Ressource deiner Wahl.",
+      "forms": ["Lagerschuppens"],
       "from": "edd90cf2"
     },
     "experiment": {
       "term": "Experiment",
       "text": "Eine Karte mit Kosten, Belohnung und Art. Die Stufen A bis D bauen aufeinander auf.",
+      "forms": [
+        "Experimente",
+        "Experimenten",
+        "Experiments",
+        "Experimentkarte",
+        "Experimentkarten"
+      ],
       "from": "161520ce"
     },
     "masterwork": {
       "term": "Lebenswerk",
       "text": "Ein Experiment der Stufe D, das am schwersten abzuschließen ist.",
+      "forms": [
+        "Lebenswerks",
+        "Lebenswerke",
+        "Lebenswerken",
+        "Lebenswerk-Experiment",
+        "Lebenswerk-Experiments",
+        "Lebenswerk-Experimente",
+        "Lebenswerk-Experimenten",
+        "Lebenswerk-Karte",
+        "Lebenswerk-Karten",
+        "Lebenswerk-Rezept"
+      ],
       "from": "c1e9a12e"
     },
     "stored-experiment": {
       "term": "Bewahrtes Experiment",
       "text": "Ein abgeschlossenes Experiment, das du am Ende einer Generation behältst. Es zählt weiter als abgeschlossen.",
+      "forms": [
+        "bewahrtes Experiment",
+        "bewahrte Experiment",
+        "bewahrten Experiment",
+        "bewahrten Experiments",
+        "bewahrte Experimente",
+        "bewahrten Experimente",
+        "bewahrten Experimenten"
+      ],
       "from": "848d9a87"
     },
     "compulsion": {
       "term": "Obsession, Obsessionskarte",
       "text": "Eine geheime Aufgabe, die Punkte bringt, wenn du sie in einem späteren Zug erfüllst.",
+      "forms": ["Obsessionen", "Obsessionskarten"],
       "from": "9ce780bb"
     },
     "maladjustment": {
       "term": "Makel",
       "text": "Eine Strafe für die nächste Generation: einer für je zwei Obsessionskarten, die du noch hast.",
+      "forms": ["Makels", "Makeln", "Makelkarte", "Makelkarten"],
       "from": "ce688a23"
     },
     "journal": {
       "term": "Tagebuch, Tagebuchleiste",
       "text": "Vier Leisten für dein festgehaltenes Wissen. Sie machen Experimente auch in allen späteren Generationen günstiger.",
+      "forms": [
+        "Tagebuchs",
+        "Tagebücher",
+        "Tagebüchern",
+        "Tagebuchleisten",
+        "Tagebucheintrag",
+        "Tagebucheinträge"
+      ],
       "from": "c8fe1918"
     },
     "village-chronicle": {
@@ -168,86 +230,124 @@
     "storybook": {
       "term": "Geschichtenbuch",
       "text": "Diese App. Ihre Regeln haben Vorrang vor denen im Regelbuch.",
+      "forms": [
+        "Geschichtenbuchs",
+        "Geschichtenbuches",
+        "Geschichtenbuch-Marker"
+      ],
       "from": "7d09e4ba"
     },
     "resource": {
       "term": "Ressource",
       "text": "Wissen, eine Zutat oder Geld.",
+      "forms": ["Ressourcen"],
       "from": "edee3002"
     },
     "knowledge": {
       "term": "Wissen",
       "text": "Würfel in vier Farben: Biologie, Chemie, Technik und Okkultes.",
+      "forms": ["Wissens", "Wissenswürfel", "Wissenswürfeln"],
       "from": "a350d41f"
     },
     "biology": {
       "term": "Biologie",
       "text": "Das grüne Wissen.",
+      "forms": ["Biologie-Wissen"],
       "from": "31bd2942"
     },
     "chemistry": {
       "term": "Chemie",
       "text": "Das blaue Wissen.",
+      "forms": ["Chemie-Wissen"],
       "from": "b7ddea2a"
     },
     "engineering": {
       "term": "Technik",
       "text": "Das gelbe Wissen.",
+      "forms": ["Technik-Wissen"],
       "from": "383723af"
     },
     "occult": {
       "term": "Okkultes, okkultes Wissen",
       "text": "Das graue Wissen. Es ersetzt in einem Experiment jede andere Art, aber jedes verwendete rückt dich auf der Wahnsinnsleiste vor.",
+      "forms": [
+        "okkulte Wissen",
+        "okkulten Wissens",
+        "okkultem Wissen",
+        "Okkulten",
+        "okkultes Experiment",
+        "okkulte Experimente",
+        "okkulten Experiment",
+        "okkulten Experimenten",
+        "okkulten"
+      ],
       "from": "8398897c"
     },
     "ingredient": {
       "term": "Zutat",
       "text": "Chemikalie, Tier, Zahnrad und Leiche: was Experimente neben Wissen kosten.",
+      "forms": ["Zutaten"],
       "from": "cb6c37e8"
     },
     "chemical": {
       "term": "Chemikalie",
       "text": "Eine Zutat.",
+      "forms": ["Chemikalien"],
       "from": "e7c29ea5"
     },
     "animal": {
       "term": "Tier",
       "text": "Eine Zutat.",
+      "forms": ["Tiere", "Tieren", "Tieres", "Tiers"],
       "from": "4f5dd2cd"
     },
     "gear": {
       "term": "Zahnrad",
       "text": "Eine Zutat.",
+      "forms": ["Zahnrads", "Zahnräder", "Zahnrädern"],
       "from": "20139978"
     },
     "body": {
       "term": "Leiche",
       "text": "Eine Zutat.",
+      "forms": ["Leichen"],
       "from": "d01ce509"
     },
     "angry-mob": {
       "term": "Wütender Mob",
       "text": "Der Zorn der Stadtbewohner. Holt sein Marker deinen Marker für Unheimlichkeit ein, darfst du in der Stadt nichts mehr tun.",
+      "forms": [
+        "Wütenden Mob",
+        "Wütenden Mobs",
+        "wütende Mob",
+        "wütenden Mob",
+        "Mob-Marker",
+        "Mob-Leiste"
+      ],
       "from": "69980c49"
     },
     "creepy": {
       "term": "Unheimlichkeit",
       "text": "Wie verdächtig dich die Stadtbewohner finden. Teilt sich die Leiste mit dem Wütenden Mob.",
+      "forms": ["Unheimlichkeitsleiste"],
       "from": "7f6028fb"
     },
     "suspicion": {
       "term": "Verdacht",
       "text": "Der Marker, der begrenzt, wie weit sich der Mob-Marker zurückbewegen kann.",
+      "forms": ["Verdachts", "Verdachtsmarker", "Verdachtsmarkers"],
       "from": "f0f61950"
     },
     "insanity": {
       "term": "Wahnsinn",
       "text": "Dein Abstieg in den Wahnsinn: Jedes Feld, das du vorrückst, bringt seinen Bonus und seine Strafe.",
+      "forms": ["Wahnsinns", "Wahnsinnsleiste"],
       "from": "655179d5"
     },
     "start-player": {
       "term": "Startspieler",
       "text": "Hat den ersten Zug der Runde. Der Marker wandert am Ende jeder Runde im Uhrzeigersinn weiter.",
+      "forms": ["Startspielers", "Startspielermarker"],
       "from": "aab058e2"
     },
     "yay-nay": {

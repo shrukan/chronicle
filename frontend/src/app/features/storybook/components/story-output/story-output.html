@@ -21,7 +21,13 @@
       }
     }
     @case ('text') {
-      <cr-rich-text [text]="game.text(o.key, o.kind)" [args]="game.args(o)" [class]="o.kind" />
+      <cr-rich-text
+        [text]="game.text(o.key, o.kind)"
+        [args]="game.args(o)"
+        [terms]="terms().get(o)"
+        (follow)="rules.show($event)"
+        [class]="o.kind"
+      />
     }
     @case ('br') {
       <br />
@@ -56,7 +62,7 @@
       }
     }
     @case ('group') {
-      <cr-story-output [items]="o.children" [primaryLink]="primaryLink()" />
+      <cr-story-output [items]="o.children" [terms]="terms()" [primaryLink]="primaryLink()" />
     }
     @case ('block') {
       @if (o.style === 'setupEvent') {
@@ -90,18 +96,30 @@
 <!-- A box's content; lines the content marks as a list (items or steps) become one. -->
 <ng-template #boxBody let-box>
   @if (box.list) {
-    <cr-box-lines [lines]="lines(box.children)" [numbered]="box.list === 'steps'" />
-    <cr-story-output [items]="besideLines(box.children)" [primaryLink]="primaryLink()" />
+    <cr-box-lines
+      [terms]="terms()"
+      [lines]="lines(box.children)"
+      [numbered]="box.list === 'steps'"
+    />
+    <cr-story-output
+      [items]="besideLines(box.children)"
+      [terms]="terms()"
+      [primaryLink]="primaryLink()"
+    />
   } @else {
-    <cr-story-output [items]="trim(box.children)" [primaryLink]="primaryLink()" />
+    <cr-story-output [items]="trim(box.children)" [terms]="terms()" [primaryLink]="primaryLink()" />
   }
 </ng-template>
 <ng-template #panelBody let-p>
   <div class="panel-title">
-    <cr-story-output [items]="trim(p.title.children)" />
+    <cr-story-output [items]="trim(p.title.children)" [terms]="terms()" />
   </div>
   <div class="panel-details">
-    <cr-story-output [items]="trim(p.details.children)" [hideLink]="p.action?.id" />
+    <cr-story-output
+      [items]="trim(p.details.children)"
+      [terms]="terms()"
+      [hideLink]="p.action?.id"
+    />
   </div>
   @if (p.done) {
     <span class="mark" i18n>✓ Done</span>

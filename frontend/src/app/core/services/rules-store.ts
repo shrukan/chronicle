@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, resource, signal } from '@angular/core';
 import type { Glossary, GlossaryTranslation, Rules, RulesTranslation } from '@chronicle/engine';
+import { termIndex } from '../utils/rule-terms';
 import { glossaryChapter, translateRules } from '../utils/rules';
 import { Settings } from './settings';
 
@@ -31,6 +32,7 @@ export class RulesStore {
       const { chapters } = rules ? translateRules(english, rules) : english;
       return {
         translated: !!rules,
+        terms: glossary && termIndex(glossary, terms),
         chapters: glossary ? [...chapters, glossaryChapter(glossary, terms)] : chapters,
       };
     },
@@ -38,9 +40,18 @@ export class RulesStore {
 
   /** Whether the rules lie open over the storybook; its windows open them too. */
   readonly open = signal(false);
+  /** The section they open at; the contents when unset. */
+  readonly start = signal<string | undefined>(undefined);
+
+  show(section?: string): void {
+    this.start.set(section);
+    this.open.set(true);
+  }
 
   readonly chapters = computed(() => (this.file.hasValue() ? this.file.value().chapters : []));
   readonly sections = computed(() => this.chapters().flatMap((c) => c.sections));
+  /** The game's terms as the pages write them. */
+  readonly terms = computed(() => (this.file.hasValue() ? this.file.value().terms : undefined));
   readonly translated = computed(() => this.file.hasValue() && this.file.value().translated);
   readonly failed = computed(() => this.file.status() === 'error');
 

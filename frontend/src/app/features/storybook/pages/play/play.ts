@@ -13,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import type { Out } from '@chronicle/engine';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { Game, NOT_RESUMED, type ResumeResult } from '../../../../core/services/game';
@@ -29,9 +30,11 @@ import { formatDuration } from '../../../../shared/utils/duration';
 import { Rulebook } from '../../../../shared/components/rulebook/rulebook';
 import { RulesStore } from '../../../../core/services/rules-store';
 import { rulesFor } from '../../../../core/utils/rules';
+import { termLinks, type TermLink } from '../../../../core/utils/rule-terms';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { SettingsPanel } from '../../../../shared/components/settings-panel/settings-panel';
 import { handoverNotice, noticeLink, onlyWay, pageBody } from '../../utils/page-layout';
+import { linkable } from '../../utils/panels';
 import { startPlaySession } from '../../utils/play-session';
 
 /** The storybook: current passage, log book, pause menu, prompts and endings. */
@@ -158,6 +161,20 @@ export class Play {
       ? []
       : rulesFor(this.rules.sections(), this.body(), (key, kind) => this.game.english(key, kind)),
   );
+
+  /** The first mention of each of the game's terms on the page opens its rule. */
+  protected readonly terms = computed(() => {
+    const index = this.rules.terms();
+    return index
+      ? termLinks(
+          index,
+          this.body(),
+          (key, kind) => this.game.text(key, kind),
+          (o) => this.game.args(o),
+          linkable,
+        )
+      : new Map<Out, TermLink[]>();
+  });
 
   protected showPage(): void {
     const link = this.handoverLink();

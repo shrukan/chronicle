@@ -337,6 +337,8 @@ export interface GlossaryTerm {
   text: string;
   /** The rule behind it (a section's id). */
   rule?: string;
+  /** Its other forms (plural, cases): a page's words are looked up with them too. */
+  forms?: string[];
   /** In a translation: the name on the components, which are in English. */
   printed?: string;
 }
@@ -346,6 +348,8 @@ export interface Glossary {
   title: string;
   intro: string;
   groups: { id: string; title: string; terms: (GlossaryTerm & { id: string })[] }[];
+  /** Names on tiles that contain a term but do not mean it ("Personal Library"). */
+  names?: string[];
 }
 
 /**
@@ -363,7 +367,7 @@ export interface GlossaryTranslation {
   title: string;
   intro: string;
   groups: Record<string, string>;
-  terms: Record<string, { term: string; text: string; from: string }>;
+  terms: Record<string, { term: string; text: string; forms?: string[]; from: string }>;
 }
 
 /**
