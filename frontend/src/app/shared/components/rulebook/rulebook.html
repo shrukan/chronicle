@@ -71,11 +71,13 @@
   </article>
   <nav class="pager" aria-label="Sections" i18n-aria-label>
     @if (previous(); as p) {
-      <button type="button" (click)="show(p)"><small i18n>‹ Previous</small>{{ p.title }}</button>
+      <button type="button" (click)="show(p)">
+        <small i18n>‹ Previous section</small>{{ p.title }}
+      </button>
     }
     @if (next(); as n) {
       <button type="button" class="next" (click)="show(n)">
-        <small i18n>Next ›</small>{{ n.title }}
+        <small i18n>Next section ›</small>{{ n.title }}
       </button>
     }
   </nav>
@@ -84,7 +86,7 @@
   <button type="button" class="btn" (click)="store.retry()" i18n>Try again</button>
 } @else {
   <!-- Takes the focus on the way back; the search field would open the phone's keyboard. -->
-  <div #top class="contents" tabindex="-1">
+  <div #top class="toc" tabindex="-1">
     <input
       type="search"
       placeholder="Search the rules"

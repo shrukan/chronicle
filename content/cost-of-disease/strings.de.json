@@ -642,7 +642,7 @@
   }
  },
  "S5Special1.2": {
-  "full": "Bevor ihr dieses Ereignis abhandelt, solltet ihr alle sämtliche Aktionen zum Rundenbeginn abschließen.",
+  "full": "Bevor ihr dieses Ereignis abhandelt, solltet ihr sämtliche Aktionen zum Rundenbeginn abschließen.",
   "from": {
    "full": "6c33f469"
   }
@@ -3952,7 +3952,7 @@
   }
  },
  "S5Special1a.3": {
-  "full": "Nehmt alle euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten.",
+  "full": "Nehmt euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten.",
   "from": {
    "full": "2ffd1ecf"
   }
@@ -15888,7 +15888,7 @@
   }
  },
  "2p-FrenzyALT.5": {
-  "full": "Nehmt alle euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um darauf zu bieten, das Ergebnis zu wählen.",
+  "full": "Nehmt euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um darauf zu bieten, das Ergebnis zu wählen.",
   "from": {
    "full": "07e29843"
   }
@@ -15982,7 +15982,7 @@
   }
  },
  "2p-S5SpecialVoteALT.2": {
-  "full": "Nehmt alle euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um darauf zu bieten, das Ergebnis zu wählen.",
+  "full": "Nehmt euer gesamtes Geld in die Hände. Legt dann geheim einen beliebigen Betrag in die rechte Hand, um darauf zu bieten, das Ergebnis zu wählen.",
   "from": {
    "full": "462339ac"
   }
@@ -17174,7 +17174,7 @@
   }
  },
  "log.S5Special1a.summary": {
-  "full": "Nehmt alle euer gesamtes Geld in die Hände und legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten.",
+  "full": "Nehmt euer gesamtes Geld in die Hände und legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten.",
   "from": {
    "full": "f53b1b28"
   }

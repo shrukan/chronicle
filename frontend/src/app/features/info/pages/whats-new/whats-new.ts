@@ -27,7 +27,7 @@ import { compareVersions, WhatsNew as Notes } from '../../../../core/services/wh
 export class WhatsNew {
   protected readonly notes = inject(Notes);
   protected readonly update = inject(AppUpdate);
-  private readonly settings = inject(Settings);
+  protected readonly settings = inject(Settings);
   /** Asked for each time the page opens; nothing when offline. */
   protected readonly upcoming = resource({ loader: () => this.notes.upcoming() });
   protected readonly newForYou = $localize`New for you`;

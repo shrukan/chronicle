@@ -9,6 +9,7 @@ import {
   Injector,
   input,
   linkedSignal,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -45,6 +46,8 @@ export class Rulebook {
   readonly onPage = input<RuleSection[]>([]);
   /** The section to open at. */
   readonly start = input<string>();
+  /** A section was opened, or the contents (undefined). */
+  readonly opened = output<string | undefined>();
 
   protected readonly query = signal('');
   protected readonly hits = computed(() => searchRules(this.store.sections(), this.query()));
@@ -52,7 +55,11 @@ export class Rulebook {
   /** The section being read; the contents when unset. */
   protected readonly section = linkedSignal(() => this.rule(this.start()));
   /** The part of the glossary it was opened from: the way back leads there. */
-  protected readonly from = signal<RuleSection | undefined>(undefined);
+  protected readonly from = computed(() => {
+    const origin = this.origin();
+    return origin?.of === this.section()?.id ? origin?.from : undefined;
+  });
+  private readonly origin = signal<{ of?: string; from?: RuleSection } | undefined>(undefined);
   protected readonly blocks = computed(
     () => this.section()?.body.map((b): Block => (typeof b === 'string' ? { text: b } : b)) ?? [],
   );
@@ -70,7 +77,8 @@ export class Rulebook {
   /** Opens a section (or the contents), read from its top. */
   protected show(section?: RuleSection, from?: RuleSection): void {
     this.section.set(section);
-    this.from.set(from);
+    this.origin.set({ of: section?.id, from });
+    this.opened.emit(section?.id);
     afterNextRender(
       () => {
         // In a game the rules scroll by themselves, on their own page the page does.

@@ -1,6 +1,9 @@
 <section class="paper sheet">
   <h1 class="heading" i18n>What's new</h1>
   <p class="current" i18n>You are using Chronicle {{ notes.version }}.</p>
+  @if (settings.language() !== 'en') {
+    <p class="current" i18n>The notes are in English.</p>
+  }
 
   @if (upcoming.value()?.length) {
     <section class="upcoming" aria-labelledby="upcoming-title">

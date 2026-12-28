@@ -181,8 +181,6 @@
     "5366802272885553129": "Regelbuch, Seite {$INTERPOLATION}",
     "8736260010050209611": "inoffizielle Übersetzung",
     "2471229163174544608": "Abschnitte",
-    "8830138427285006624": "‹ Zurück",
-    "16050904082471369": "Weiter ›",
     "3108187076398943798": "Die Regeln konnten nicht geladen werden.",
     "6650633628037596693": "Erneut versuchen",
     "1394951262867668969": "Regeln durchsuchen",
@@ -195,6 +193,12 @@
     "810888510148304696": "Automatisch",
     "413116577994876478": "Hell",
     "3892161059518616136": "Dunkel",
-    "4388890267754860864": "Soundeffekte"
+    "4388890267754860864": "Soundeffekte",
+    "5280218112746407598": "Neu",
+    "4108478337308251505": "Behoben",
+    "8404741759116860293": "Die Einträge sind auf Englisch.",
+    "7322701589692334326": "Schritte noch einmal zeigen",
+    "3724258510041363929": "‹ Vorheriger Abschnitt",
+    "1623816697209968765": "Nächster Abschnitt ›"
   }
 }
