@@ -10652,7 +10652,7 @@
  "ConfrontationFail.5": {
   "full": "Wer das Experiment mit den meisten VP beigesteuert hat, erhält **{0} VP**. *Bei Gleichstand erhalten alle Beteiligten diese VP.*",
   "from": {
-   "full": "ddd4fe07"
+   "full": "6d64ed8d"
   }
  },
  "ConfrontationFail.6": {
@@ -12178,9 +12178,9 @@
   }
  },
  "PanaceaUnleashCons1.3": {
-  "full": "Alle, die einen Diener in der Spielschachtel haben, nehmen ihn aus der Schachtel und setzen ihn auf Verschollen (Lost).",
+  "full": "Alle, die einen Diener in der Spielschachtel haben, dürfen ihn aus der Schachtel nehmen und auf Verschollen (Lost) setzen.",
   "from": {
-   "full": "13a7a93d"
+   "full": "27f26d13"
   }
  },
  "PanaceaUnleashCons2.1": {
@@ -13290,9 +13290,9 @@
   }
  },
  "CannotParticipate.5": {
-  "full": "Wer eine **BEWAHRTE Hereditary-Disease-Experiment-Karte** hat, kann für dieses Ereignis kein Experiment spenden. Alle Betroffenen **verlieren sofort 1 {icon:Creepy_Icon}** und legen das bewahrte **Hereditary-Disease-Experiment** in die Szenario-Schachtel zurück.",
+  "full": "Wer eine **BEWAHRTE Hereditary-Disease-Experiment-Karte** hat, kann für dieses Ereignis kein Experiment spenden. Alle Betroffenen legen das bewahrte **Hereditary-Disease-Experiment** sofort in die Szenario-Schachtel zurück. Dafür **verlieren sie 1 {icon:Creepy_Icon}**.",
   "from": {
-   "full": "2994c6f2"
+   "full": "996910fc"
   }
  },
  "HuntNorth.1": {

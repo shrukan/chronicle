@@ -5710,7 +5710,7 @@
   "full": "**Experimental Bonus**"
  },
  "ConfrontationFail.5": {
-  "full": "The player(s) who contributed the Experiment worth the highest VP gains **{0}**. *All tied players gain this VP.*"
+  "full": "The player(s) who contributed the Experiment worth the highest VP gains **{0}VP**. *All tied players gain this VP.*"
  },
  "ConfrontationFail.6": {
   "full": "All contributed Experiments are discarded."
@@ -6567,7 +6567,7 @@
   "short": "With the generation's passing, the well-founded rumors of the servants' grisly fates faded, and the lure of steady work drew new applicants."
  },
  "PanaceaUnleashCons1.3": {
-  "full": "Any players with a Servant in the game box retrieves it from the box and adds it to Lost."
+  "full": "Any player with a Servant in the game box may retrieve it from the box and add it to Lost."
  },
  "PanaceaUnleashCons2.1": {
   "full": "**Whispers Abate**"
@@ -7167,7 +7167,7 @@
   "short": "How could their parents have known the **cure** they accepted long ago carried a curse?"
  },
  "CannotParticipate.5": {
-  "full": "Any player with a **STORED Hereditary Disease Experiment** card cannot donate an Experiment to this Event. They immediately **Lose 1 {icon:Creepy_Icon}** and return the stored **Hereditary Disease Experiment** to the scenario box."
+  "full": "Any player with a **STORED Hereditary Disease Experiment** card cannot donate an Experiment to this Event. They immediately return the stored **Hereditary Disease Experiment** to the scenario box. In return, they **lose 1 {icon:Creepy_Icon}**."
  },
  "HuntNorth.1": {
   "full": "The Hunting party explored the foggy Moors to the North.",
