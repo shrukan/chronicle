@@ -21,6 +21,8 @@ export interface TermLink {
 export interface TermIndex {
   pattern: RegExp;
   byForm: ReadonlyMap<string, { id: string; rule: string }>;
+  /** "Chemistry and Engineering Master's": the first word is part of a tile's name, too. */
+  joined: RegExp;
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -50,7 +52,9 @@ export function termIndex(english: Glossary, translation?: GlossaryTranslation):
   const pattern = byForm.size
     ? `(?<![\\p{L}\\p{N}])(${any([...byForm.keys(), ...(english.names ?? []).map(plain)])})(?![\\p{L}\\p{N}]|-\\p{L})${bracket}`
     : '(?!)';
-  return { pattern: new RegExp(pattern, 'gu'), byForm };
+  const tiles = (english.names ?? []).map(plain);
+  const joined = tiles.length ? new RegExp(`^ and (?:${any(tiles)})`, 'u') : /(?!)/;
+  return { pattern: new RegExp(pattern, 'gu'), byForm, joined };
 }
 
 /**
@@ -72,11 +76,22 @@ export function termLinks(
       if (o.t === 'block' || o.t === 'group') visit(o.children);
       if (o.t !== 'text' || o.kind !== 'instruction') continue;
       const found: TermLink[] = [];
-      parseMarkup(text(o.key, o.kind), args(o)).forEach((s, span) => {
+      const spans = parseMarkup(text(o.key, o.kind), args(o));
+      /** The text from a place on, across bold and italics. */
+      const from = (span: number, at: number) =>
+        plain(
+          spans
+            .slice(span)
+            .map((s) => (s.t === 'text' ? s.text : ' '))
+            .join('')
+            .slice(at),
+        );
+      spans.forEach((s, span) => {
         if (s.t !== 'text') return;
         for (const m of plain(s.text).matchAll(index.pattern)) {
           const term = index.byForm.get(m[1]!);
           if (!term || seen.has(term.id)) continue;
+          if (index.joined.test(from(span, m.index + m[0].length))) continue;
           seen.add(term.id);
           found.push({ span, start: m.index, end: m.index + m[0].length, rule: term.rule });
         }

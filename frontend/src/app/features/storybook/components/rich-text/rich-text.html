@@ -24,12 +24,12 @@
             [src]="src"
             [alt]="iconLabel(span.name)"
             [title]="iconLabel(span.name)"
-          />{{ span.tail }}</span
+          /><span [class.font-semibold]="span.tailBold">{{ span.tail }}</span></span
         >
       } @else {
         <span class="glue"
           ><span class="icon-label" [title]="span.name">{{ iconLabel(span.name) }}</span
-          >{{ span.tail }}</span
+          ><span [class.font-semibold]="span.tailBold">{{ span.tail }}</span></span
         >
       }
     }

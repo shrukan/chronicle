@@ -55,6 +55,19 @@ describe('termLinks', () => {
     ).toEqual(['Servant > servants', 'Church > places']);
   });
 
+  it('leaves a word that is part of a tile’s name alone', () => {
+    const sentence = 'Take the Church and Personal Church tiles, then visit the Church.';
+    const links = termLinks(
+      termIndex(glossary),
+      [text(sentence)],
+      (key) => key,
+      () => [],
+    );
+    expect([...links.values()].flat().map((l) => l.start)).toEqual([
+      sentence.lastIndexOf('Church'),
+    ]);
+  });
+
   it('takes the longest term, whole words, and either apostrophe', () => {
     expect(linked([text('Build a Vanity Estate Upgrade.')])).toEqual([
       'Vanity Estate Upgrade > vanity',

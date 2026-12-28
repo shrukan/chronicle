@@ -22,10 +22,12 @@
 /* A word with a rule behind it: quieter than the story's own links. */
 .term {
   color: inherit;
-  text-decoration: underline dotted var(--color-accent);
+  text-decoration: underline dotted var(--color-accent-text);
   text-decoration-thickness: 0.1em;
   text-underline-offset: 0.2em;
   cursor: pointer;
+  /* A larger tap area; the lines keep their distance. */
+  padding-block: 0.35em;
 }
 .term:hover,
 .term:focus-visible {

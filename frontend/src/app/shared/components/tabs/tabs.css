@@ -1,20 +1,14 @@
 :host {
   display: flex;
+  /* On narrow screens a second row, so no tab is hidden. */
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.35rem;
-  /* One row; on narrow screens it scrolls sideways instead of wrapping. */
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-/* Centred while it fits (auto margins don't push it off the left edge when it scrolls). */
-button:first-child {
-  margin-left: auto;
-}
-button:last-child {
-  margin-right: auto;
 }
 button {
   flex: none;
+  /* 44 px: easy to tap. */
+  min-height: 2.75rem;
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--color-rule);
   border-radius: 0.4rem;

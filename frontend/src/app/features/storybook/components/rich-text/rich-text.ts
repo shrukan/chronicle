@@ -4,7 +4,11 @@ import { Library } from '../../../../core/services/library';
 import type { TermLink } from '../../../../core/utils/rule-terms';
 
 /** A span, with the punctuation an icon keeps or the rule a term opens. */
-type Part = ReturnType<typeof parseMarkup>[number] & { tail?: string; rule?: string };
+type Part = ReturnType<typeof parseMarkup>[number] & {
+  tail?: string;
+  tailBold?: boolean;
+  rule?: string;
+};
 
 /** Renders string-table markup: **bold**, *italic*, {icon:NAME}, {0} placeholders. */
 @Component({
@@ -42,16 +46,19 @@ export class RichText {
     });
   });
 
-  /** Punctuation right after an icon moves into the icon's span (`tail`), so it can't wrap away. */
+  /**
+   * Punctuation right after an icon moves into the icon's span (`tail`), so it can't wrap away,
+   * as does a word joined to it by a hyphen (German "[icon]-Marker").
+   */
   protected readonly spans = computed(() => {
     const spans: Part[] = [...this.parts()];
     return spans.map((span, i) => {
       const next = spans[i + 1];
       if (span.t !== 'icon' || next?.t !== 'text') return span;
-      const tail = /^[.,;:!?)\]…]+/.exec(next.text)?.[0];
+      const tail = /^(?:-\p{L}+)?[.,;:!?)\]…]*/u.exec(next.text)?.[0];
       if (!tail) return span;
       spans[i + 1] = { ...next, text: next.text.slice(tail.length) };
-      return { ...span, tail };
+      return { ...span, tail, tailBold: next.bold };
     });
   });
 
