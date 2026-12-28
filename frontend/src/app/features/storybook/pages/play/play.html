@@ -82,6 +82,9 @@
   }
 
   <article class="paper passage" [class.hub]="game.isHub()">
+    @if (game.stepsBefore(); as screen) {
+      <cr-screen-card [screen]="screen" [again]="true" />
+    }
     <cr-story-output
       [items]="body()"
       [terms]="terms()"
@@ -98,6 +101,7 @@
             id="answer"
             [type]="prompt.input === 'number' ? 'number' : 'text'"
             [class.number]="prompt.input === 'number'"
+            [attr.inputmode]="prompt.input === 'number' ? 'numeric' : null"
             [formField]="answerForm.value"
             autocomplete="off"
           />

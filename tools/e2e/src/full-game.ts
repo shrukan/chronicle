@@ -171,7 +171,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
             seen.bidding++;
             await start.click();
           }
-          await dialog.getByRole('button', { name: /accept/i }).click({ timeout: 6000 });
+          await dialog.getByRole('button', { name: /continue/i }).click({ timeout: 6000 });
         } else {
           if (seen.dialogs === 1) await shotOf('2-dialog');
           // The main button (Accept, Confirm, Continue …); undo sits below it as a plain link.

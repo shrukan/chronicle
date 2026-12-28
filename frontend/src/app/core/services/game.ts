@@ -107,6 +107,11 @@ export class Game {
    * another box is taken at once, and both show on one page (see `takeBoxesTogether`).
    */
   private carried: Out[] = [];
+  /**
+   * A window with steps to do at the table that led to this page (a special setup): the page
+   * offers to show them again.
+   */
+  readonly stepsBefore = signal<Extract<Out, { t: 'ui' }> | undefined>(undefined);
   /** Last state without an open prompt – what a reload resumes from. */
   private lastSafe?: StorySnapshot;
   /** States before the last choices, newest last. */
@@ -179,6 +184,7 @@ export class Game {
   /** Leaves the game being played (it stays saved), e.g. before starting another one. */
   close(): void {
     this.story = undefined;
+    this.stepsBefore.set(undefined);
     this.saveId.set(undefined);
     this.setup.set(undefined);
     this.lastSafe = undefined;
@@ -281,6 +287,7 @@ export class Game {
   }
 
   private step(action: () => StoryView, entering = true, carried: Out[] = []): void {
+    this.stepsBefore.set(undefined);
     const before = this.story?.history.length ?? 0;
     try {
       const story = this.story!;

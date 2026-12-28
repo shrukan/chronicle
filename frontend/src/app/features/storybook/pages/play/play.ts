@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { Out } from '@chronicle/engine';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { form, FormField, FormRoot, pattern, required } from '@angular/forms/signals';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { Game, NOT_RESUMED, type ResumeResult } from '../../../../core/services/game';
 import { SavedGames } from '../../../../core/services/saved-games';
@@ -25,6 +25,7 @@ import { Settings } from '../../../../core/services/settings';
 import { LogBook } from '../../components/log-book/log-book';
 import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
 import { RichText } from '../../components/rich-text/rich-text';
+import { ScreenCard } from '../../components/screen-card/screen-card';
 import { StoryOutput } from '../../components/story-output/story-output';
 import { formatDuration } from '../../../../shared/utils/duration';
 import { Rulebook } from '../../../../shared/components/rulebook/rulebook';
@@ -44,6 +45,7 @@ import { startPlaySession } from '../../utils/play-session';
   host: { '(document:keydown)': 'onKey($event)' },
   imports: [
     Autofocus,
+    ScreenCard,
     StoryOutput,
     RichText,
     FormField,
@@ -85,15 +87,23 @@ export class Play {
   protected readonly pauseOpen = signal(this.settings.takeLanguageSwitched());
 
   private readonly answer = signal({ value: '' });
-  protected readonly answerForm = form(this.answer, (p) => required(p.value), {
-    submission: {
-      action: async (f) => {
-        this.game.answer(f.value().value());
-        this.answer.set({ value: '' });
-        return undefined;
+  protected readonly answerForm = form(
+    this.answer,
+    (p) => {
+      required(p.value);
+      // The story only asks for amounts: whole numbers from 0.
+      pattern(p.value, () => (this.game.view()?.prompt?.input === 'number' ? /^\d+$/ : undefined));
+    },
+    {
+      submission: {
+        action: async (f) => {
+          this.game.answer(f.value().value());
+          this.answer.set({ value: '' });
+          return undefined;
+        },
       },
     },
-  });
+  );
 
   /** The page without the title the header shows (see `pageBody`). */
   protected readonly body = computed(() =>
@@ -258,8 +268,10 @@ export class Play {
     return this.endingTitles()[passage] ?? '';
   }
 
-  /** Help, mid-game; its Back returns here. */
-  /** The pause menu stays until the other page is ready: closed first, the story would flash up. */
+  /**
+   * Help, mid-game; its Back returns here. The pause menu stays until the other page is ready:
+   * closed first, the story would flash up.
+   */
   protected async toHelp(): Promise<void> {
     this.audio.stopVoice();
     await this.router.navigate(['/help']);

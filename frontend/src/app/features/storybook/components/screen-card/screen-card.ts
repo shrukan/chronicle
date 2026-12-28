@@ -6,6 +6,7 @@ import {
   inject,
   input,
   type OnDestroy,
+  linkedSignal,
   type OnInit,
   signal,
 } from '@angular/core';
@@ -56,7 +57,9 @@ export class ScreenCard implements OnInit, OnDestroy {
   protected readonly voteLabel = $localize`Secret vote`;
   protected readonly bidLabel = $localize`Secret bid`;
   protected readonly startVoting = $localize`Start Voting`;
-  protected readonly dismissed = signal(false);
+  /** On the page after its window: only offers to show the steps again. */
+  readonly again = input(false);
+  protected readonly dismissed = linkedSignal(() => this.again());
   protected readonly phase = signal<'ready' | 'countdown' | 'reveal'>('ready');
   protected readonly count = signal(3);
   private timer?: ReturnType<typeof setInterval>;
@@ -107,6 +110,7 @@ export class ScreenCard implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (this.again()) return;
     const sound = {
       endOfRound: 'endOfRound',
       endOfGeneration: 'endOfRound',
@@ -146,5 +150,13 @@ export class ScreenCard implements OnInit, OnDestroy {
   protected continue(): void {
     const link = this.screen().link;
     if (link) this.game.click(link, undefined, false);
+  }
+
+  /** The steps are done: a special setup goes on with a page of its own, the others close. */
+  protected stepsDone(): void {
+    const screen = this.screen();
+    if (screen.link === undefined || this.again()) return this.dismissed.set(true);
+    this.continue();
+    this.game.stepsBefore.set(screen);
   }
 }

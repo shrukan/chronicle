@@ -38,35 +38,27 @@
         }
       </ol>
       <div class="actions">
-        <!-- A special setup continues with a passage of its own; the others close. -->
-        @if (screen().link !== undefined) {
-          <button crAutofocus type="button" class="btn confirm" (click)="continue()" i18n>
-            Done
-          </button>
-        } @else {
-          <button crAutofocus type="button" class="btn confirm" (click)="dismissed.set(true)" i18n>
-            Done
-          </button>
-        }
+        <button crAutofocus type="button" class="btn confirm" (click)="stepsDone()" i18n>
+          Done
+        </button>
       </div>
       <button type="button" class="rules-link" (click)="rules.show()" i18n>Rules</button>
     </cr-modal>
+    @if (dismissed()) {
+      <button type="button" class="rules-link" (click)="dismissed.set(false)" i18n>
+        Show the steps again
+      </button>
+    }
   }
   @case ('specialEvent') {
-    <cr-modal [open]="!dismissed()" label="Special event" i18n-label>
-      <div class="special">
-        @if (library.lettering('popup-panels/special-event-assets/special-event-text'); as src) {
-          <img class="special-title" [src]="src" alt="Special event" i18n-alt />
-        } @else {
-          <h2 class="special-title lettering" i18n>Special Event</h2>
-        }
-      </div>
-      <div class="actions">
-        <button crAutofocus type="button" class="btn confirm" (click)="dismissed.set(true)">
-          {{ text('UI/SpecialEvent/ViewArea/Acceptbtn/Text (TMP)', 'Accept') }}
-        </button>
-      </div>
-    </cr-modal>
+    <!-- A window with only this lettering in the original; here it heads the page. -->
+    <div class="special">
+      @if (library.lettering('popup-panels/special-event-assets/special-event-text'); as src) {
+        <img class="special-title" [src]="src" alt="Special event" i18n-alt />
+      } @else {
+        <p class="special-title lettering" i18n>Special Event</p>
+      }
+    </div>
   }
   @case ('bidding') {
     <cr-modal [label]="voting() ? voteLabel : bidLabel">
@@ -114,7 +106,7 @@
             </div>
             <div class="actions">
               <button crAutofocus type="button" class="btn confirm" (click)="continue()">
-                {{ text('UI/BidingSystem/ViewArea/Acceptbtn/Text (TMP)', 'Accept') }}
+                <ng-container i18n>Continue</ng-container>
               </button>
             </div>
           }

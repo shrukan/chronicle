@@ -40,10 +40,10 @@
 .special {
   display: flex;
   justify-content: center;
-  padding: 1rem 0;
+  padding: 0.25rem 0 0.75rem;
 }
 .special-title {
-  max-width: 100%;
+  max-width: min(100%, 20rem);
   animation: emerge 1.2s ease-out;
 }
 /* The original's gold lettering, for languages its picture does not have. */
@@ -96,6 +96,16 @@
   text-transform: uppercase;
   color: var(--color-accent-text);
   animation: emerge 0.6s ease-out;
+}
+/* Phones held sideways: the button stays in view while the window scrolls. */
+@media (max-height: 30rem) {
+  .phases {
+    min-height: 0;
+  }
+  cr-modal .actions {
+    position: sticky;
+    bottom: 0;
+  }
 }
 /* Which round ended, then what to do at the table – numbered, one step a line. */
 .ended {
