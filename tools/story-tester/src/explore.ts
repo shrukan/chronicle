@@ -12,7 +12,7 @@
  * Exhaustive search is not an option: around 185 variables decide the path.
  */
 import { createHash } from 'node:crypto';
-import { Story, type IfNode, type Scenario, type StorySnapshot, type StoryView, type Value } from '@chronicle/engine';
+import { Story, type IfNode, type Out, type Scenario, type StorySnapshot, type StoryView, type Value } from '@chronicle/engine';
 
 export interface ExploreOptions {
   /** Variables the app's setup screens fill in (players, names, …). */
@@ -94,6 +94,14 @@ function nextForced(forced: number[], arities: number[]): number[] | undefined {
   while (j >= 0 && (forced[j] ?? 0) + 1 >= arities[j]!) j--;
   if (j < 0) return undefined;
   return [...arities.slice(0, j).map((_, k) => forced[k] ?? 0), (forced[j] ?? 0) + 1];
+}
+
+/** Hand-overs on a page whose text has a gap where the player's name belongs. */
+function unnamedHandovers(output: Out[]): string[] {
+  return output.flatMap((o) => {
+    if (o.t === 'block' || o.t === 'group') return unnamedHandovers(o.children);
+    return o.t === 'text' && o.role === 'handover' && o.args.some((a) => !a.trim()) ? [o.key] : [];
+  });
 }
 
 export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult {
@@ -194,6 +202,12 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
       return undefined;
     }
     const view = o.view!;
+    for (const key of unnamedHandovers(view.output)) {
+      const message = `Hand-over without a name: ${key}`;
+      const f = result.errors.get(message);
+      if (f) f.count++;
+      else result.errors.set(message, { count: 1, trail: steps, message });
+    }
     if (!view.links.length) {
       if (scenario.passages[view.passage]?.tags.includes('ending')) {
         result.endings.set(view.passage, (result.endings.get(view.passage) ?? 0) + 1);

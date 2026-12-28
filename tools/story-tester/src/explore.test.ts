@@ -66,6 +66,25 @@ describe('story tester', () => {
     assert.deepEqual([...r.visited].sort(), ['Ask', 'Broken', 'End', 'Start', 'Stuck']);
   });
 
+  it('finds a hand-over to a player who is not there', () => {
+    const page = (name: string, to: string): Pick<Passage, 'body'> => ({
+      body: [
+        { t: 'text', key: `to-${name}`, kind: 'command', role: 'handover', args: [{ var: name }] },
+        { t: 'link', key: 'go', to: { lit: to } },
+      ],
+    });
+    const s = scenario(
+      { Start: page('nameB', 'Next'), Next: page('nameC', 'End'), End: { body: [], tags: ['ending'] } },
+      { nameB: '', nameC: '' },
+    );
+    const r = explore(s, {
+      setup: { nameB: 'Bram', nameC: '' }, setupChoices: new Map(), candidates: new Map(), control: controlVariables(s),
+      branches: new Map(), timeLimitMs: 5000, plateauMs: 200, maxOutcomesPerAction: 100, sampleRangeAbove: 6, maxStepsPerWalk: 50, seed: 1,
+    });
+    assert.deepEqual([...r.errors.values()].map((e) => e.message), ['Hand-over without a name: to-nameC']);
+    assert.deepEqual([...r.endings.keys()], ['End']);
+  });
+
   it('recognises impossible fall-throughs', () => {
     const ladder: IfNode = {
       t: 'if',
