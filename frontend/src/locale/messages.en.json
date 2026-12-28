@@ -29,6 +29,8 @@
     "5091067135165034070": "{$START_TAG_STRONG}Changes:{$CLOSE_TAG_STRONG} the story scripts were converted into a new data format, a few errors of the original were fixed, texts are classified as story, rules or app instructions, images were cropped and converted to WebP, and audio to MP3. Shortened, simplified or translated texts, where offered, are adaptations written for this project. ",
     "2933741838209321505": "This content may not be used commercially.",
     "5662818409782898536": " The rules are the text and pictures of the game’s rulebook, © 2021 Renegade Game Studios. All rights reserved; used with permission. ",
+    "257524447994810757": "Made with AI",
+    "7249337438761305060": " Most of the code, the Easy and Short versions and the German translation were written with the help of Claude, an AI assistant by Anthropic. The original story, art, music and recordings are Renegade's; Emma and George are computer-generated voices. Not every text has been reviewed by a person yet. ",
     "7774904225325576134": "App code",
     "4338630280771718652": " The code of this app is released under the {$START_LINK}MIT licence ↗{$CLOSE_LINK}. Fonts: EB Garamond, IM Fell English SC and Cinzel (SIL Open Font License). ",
     "7911416166208830577": "Help",
