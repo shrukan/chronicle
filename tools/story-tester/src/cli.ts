@@ -3,8 +3,10 @@
  * Output is spoiler-free (counts, anonymous ending labels); details go to the report file
  * or are printed with --spoilers.
  *
- * Usage: node tools/story-tester/src/cli.ts [id] [--content content] [--players 2,3,4,5]
+ * Usage: node tools/story-tester/src/cli.ts [id] [--content content] [--players 2,3,4]
  *          [--max-states N] [--seconds N] [--spoilers] [--reports build/reports]
+ *
+ * The story also has paths for five players, which the app doesn't offer: --players 5 plays them.
  *
  * Known, accepted issues live in content/<id>/known-issues.json:
  *   { "deadEnds": { "<passage>": "reason" }, "errors": { "<message>": "reason" }, "unvisited": { "<passage>": "reason" } }
@@ -28,7 +30,7 @@ const { values, positionals } = parseArgs({
   options: {
     content: { type: 'string', default: 'content' },
     reports: { type: 'string', default: 'build/reports' },
-    players: { type: 'string', default: '2,3,4,5' },
+    players: { type: 'string', default: '2,3,4' },
     seconds: { type: 'string', default: '240' },
     plateau: { type: 'string', default: '30' },
     seed: { type: 'string', default: '1' },
@@ -71,7 +73,7 @@ for (const players of playerCounts) {
     maxOutcomesPerAction: 5000, sampleRangeAbove: 6, maxStepsPerWalk: 3000, seed: Number(values.seed) * 10 + players,
   });
   runs.push({ players, r });
-  console.log(`  players ${players}: ${r.corpus} interesting states, ${r.walks} walks, ${r.actions} actions, ${r.plateaued ? 'coverage stopped growing' : 'time budget used'} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  console.log(`  ${id}, ${players} players: ${r.corpus} interesting states, ${r.walks} walks, ${r.actions} actions, ${r.plateaued ? 'coverage stopped growing' : 'time budget used'} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }
 
 // --- merge -----------------------------------------------------------------

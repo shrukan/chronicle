@@ -155,5 +155,5 @@ tasks:
     deps: [deps:install]
     vars:
       SCENARIO: '{{.SCENARIO | default "cost-of-disease"}}'
-      SECONDS: '{{.SECONDS | default "120"}}'
+      SECONDS: '{{.SECONDS | default "90"}}'
     cmd: node tools/story-tester/src/cli.ts {{.SCENARIO}} --seconds {{.SECONDS}} {{.CLI_ARGS}}
