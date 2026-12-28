@@ -1,14 +1,15 @@
 # AGENTS.md
 
 Guidance for coding agents (and humans) working on Chronicle: what it is, how it is built, the
-rules to follow, and where the plan stands. The detailed plan, with decisions and their reasons,
-is [PLAN.md](PLAN.md); contributor rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+rules to follow, and where the plan stands. Contributor rules are in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What Chronicle is
 
 An unofficial, free companion app for the board game _My Father's Work_ (Renegade Game Studios),
-replacing the original Unity app. It plays the original story (Twine, compiled to C#, released to
-the community in June 2026) from converted data, as an installable, offline web app (PWA). No
+replacing the original Unity app. It plays the original story (Twine, compiled to C#, [released to
+the community](https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/)
+in June 2026) from converted data, as an installable, offline web app (PWA). No
 backend, no accounts: everything stays in the player's browser. Status: beta, _The Cost of
 Disease_ playable from setup to the endings; expect breaking changes.
 
@@ -53,7 +54,8 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   the tester. Shared by the app and the tools, so what is tested is what is played.
 - **Content** (`content/`): converted once from the original app's C# story scripts, screen
   texts and assets, then frozen; it is edited directly now. The converter that did it is retired
-  and can be restored from the git tag `converter-final` (PLAN.md, "Content lifecycle").
+  and can be restored from a git tag:
+  `git checkout converter-final -- tools/converter sources`.
 - **Rules** (`content/rules.en.json`, pictures in `content/assets/rules/`): the rulebook's pages
   9–24, word for word, by section; © Renegade, used with permission, not CC BY-NC. A section's
   `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page";
@@ -151,29 +153,57 @@ Development builds only: `/play?passage=<name>` jumps to a passage (starts a tes
 needed), and `/voices` compares voices on each scenario's introduction. Neither exists in
 production builds.
 
-## Plan and status
+## Decisions and their reasons
 
-Full detail in [PLAN.md](PLAN.md). As of October 2026:
+- **Own story format and engine, not Ink:** the original's Harlowe behaviour (text swapped in
+  after a click, one-shot links) is interpreted directly, and the tester plays what players play.
+- **Text apart from logic:** reading modes and translations are string tables, so neither can
+  change the game.
+- **Tailwind for tokens, no component library:** the app is mostly styled text; the browser's
+  `<dialog>` brings focus trapping, Esc and the top layer.
+- **One build for all languages:** with one build per language, an installed app would be two
+  apps with two offline caches.
+- **Generated voices from Kokoro:** Piper sounded too flat.
+- **Unused variables stay:** the story sets a few that nothing reads; saved games hold them.
 
-| Milestone                               | Status                                                                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------- |
-| M0 Repo and spike (own format + engine) | done                                                                                   |
-| M1 Converter (_The Cost of Disease_)    | done                                                                                   |
-| M2 Story tester                         | done                                                                                   |
-| M3 App skeleton (PWA, saves, offline)   | done                                                                                   |
-| M4 Full game flow                       | done; exit criterion open: one real session at the table                               |
-| M5 Release v1                           | releases to ghcr.io and GitHub Pages run; BGG beta post after the session, then v1.0.0 |
-| M6 Reading modes Easy and Short         | beta for all three scenarios; review at the table open                                 |
-| M7 Voice-over                           | 28 voiced pages with original and generated voices; every new story text planned       |
+## Status and what is next
+
+As of December 2026: all three scenarios are playable from setup to the endings; every release
+goes to ghcr.io and GitHub Pages. Easy and Short are in beta. German (beta) covers the app, the
+rulebook, the glossary and _The Cost of Disease_ in Full and Short. 28 pages have voice-over.
 
 Next, roughly in order:
 
-1. Play a session at the table; fix what comes up; post the BGG announcement; release v1.0.0.
-2. _Fear of the Unknown_ and _A Time of War_ are converted and playable (8/8 endings each in the
-   tester); check both at the table.
-3. Review Easy and Short at the table.
-4. Voice-over for every new story text (M7): voice packs outside git, names generated in the
-   browser.
-5. German: app and screen texts, _The Cost of Disease_ (Full and Short); next its review at the
-   table, then the other two scenarios. The rulebook and a glossary are translated too.
-   App-store builds (Capacitor) later, if needed.
+1. Play a session at the table; fix what comes up; post the beta announcement on BoardGameGeek;
+   release v1.0.0.
+2. Check _Fear of the Unknown_ and _A Time of War_ at the table.
+3. Review Easy and Short at the table; drop "(beta)" when done. The `…Reviewed` flags track what
+   a person has checked.
+4. Review German at the table, then translate the other two scenarios.
+5. Voice-over for every new story text (below).
+6. App-store builds (Capacitor) later, if needed.
+
+Small open points:
+
+- **Boxes with several lines:** `list` on a block shows them as `items` (separate points) or
+  `steps` (numbered, in order); without it they run as text. Someone has to read each box in all
+  scenarios and decide; a paragraph broken over lines must not become a list.
+- **Log book:** the original's summaries fit only part of the pages of _Fear of the Unknown_ and
+  _A Time of War_; are the titles worded differently there?
+
+### Voice-over for every new story text
+
+When story text appears (a page, or a section opened by "continue"), its flavour text is read:
+only the new part, never rules, and nothing on pages behind the hand-over screen.
+
+- **Size:** for _The Cost of Disease_ 221 clips, about 6 hours and 125 MB per voice (48 kbps).
+  Too big for git, and three scenarios come close to GitHub Pages' limit of about 1 GB.
+- **Voice packs outside git:** one per scenario and voice, e.g. as a release asset. One task
+  generates and uploads it; the release workflow puts it into the Pages site and the image. Until
+  then the voiced pages stay in git. Opus at about 24 kbps would halve the size; test it on iOS
+  Safari first.
+- **Offline:** a "Download voices for offline use" button per scenario and voice.
+- **Names typed in at the table** are in 27% of these texts and can't be recorded beforehand. Run
+  the same Kokoro voices in the browser (kokoro-js, a model of about 90 MB, downloaded once) for
+  these texts or only the names. The sibilance filter and loudness then need a Web Audio
+  equivalent; the browser's own voice is the fallback.

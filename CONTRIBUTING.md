@@ -70,3 +70,19 @@ npm install -D -w tools/e2e <package>    # a dev dependency of one tool
 
 Everything in `content/` is derived from Renegade Game Studios' material and licensed
 CC BY-NC 4.0. Don't add material from other sources.
+
+### Translations
+
+- **English is always the source.** _Full_ and _Short_ are each translated from their English
+  version: the cuts in the English Short are reviewed, so no rule gets lost again. _Easy_ is plain
+  English for non-native speakers; other languages can do without and show Full.
+- **French too** is translated from English. The original French scripts were edited separately and
+  may play differently; they only help with wording.
+- **Start with the glossary** (`glossary.<lang>.json`), then the rulebook, then the stories: the
+  terms are settled before thousands of texts use them. For German, follow
+  [`content/TRANSLATING.de.md`](content/TRANSLATING.de.md).
+- **Outdated texts are found by hash:** each entry keeps one of the English it came from (`from`),
+  and the story tester counts translations that are missing or no longer match.
+- **The logic never reads the wording.** `kind` and `role` say what a text is for. Words the logic
+  compares and shows stay English in `scenario.json`; `phrases.<lang>.json` translates them on
+  the page.

@@ -14,7 +14,8 @@ installable web app that also works offline.
 >
 > **Status:** playable. All three scenarios – _The Cost of Disease_, _Fear of the Unknown_ and
 > _A Time of War_ – work from setup to the endings; the last two are not yet tested at the
-> table. See [PLAN.md](PLAN.md) and the [changelog](CHANGELOG.md).
+> table. See [what is next](AGENTS.md#status-and-what-is-next) and the
+> [changelog](CHANGELOG.md).
 
 ## Features
 
