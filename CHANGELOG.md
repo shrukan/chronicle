@@ -32,10 +32,6 @@
 * three rules in the cost of disease are worded more clearly ([b35336e](https://github.com/shrukan/chronicle/commit/b35336e28b25392ba04c3d18562999aec734391f))
 
 
-### Performance Improvements
-
-* **content:** drop interface pictures the app never shows ([f271a63](https://github.com/shrukan/chronicle/commit/f271a6311b9f5cacb8b000cac2dfc782e12dc601))
-
 ## [0.8.0](https://github.com/shrukan/chronicle/compare/v0.7.0...v0.8.0) (2026-10-13)
 
 
