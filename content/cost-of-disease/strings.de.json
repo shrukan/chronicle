@@ -10909,10 +10909,10 @@
  },
  "UniEquity1.2": {
   "full": "Die Universität bestand darauf, die Laboratorien und Versuchsapparate, an denen die aus der Studentenschaft zugeteilten Praktikanten arbeiteten, regelmäßig zu inspizieren. Während dieser Prüfungen trugen alle Wissenschaftler ein liebenswürdiges Wesen zur Schau und achteten darauf, ihr finstereres Treiben zu verbergen; ihren Ärger danach zu verbergen, versuchten sie hingegen nicht.",
-  "short": "Die Universität inspizierte die Laboratorien der Praktikanten. Bei den Besuchen verbargen die Wissenschaftler ihr finsteres Treiben und ihren Charme, nicht aber ihren Ärger danach.",
+  "short": "Die Universität inspizierte die Laboratorien der Praktikanten. Bei den Besuchen gaben sich die Wissenschaftler liebenswürdig und verbargen ihr finsteres Treiben, nicht aber ihren Ärger danach.",
   "from": {
    "full": "def9ae58",
-   "short": "35735c06"
+   "short": "7126c8b7"
   }
  },
  "UniEquity1.3": {
@@ -17030,9 +17030,9 @@
   }
  },
  "log.FeverServe1.summary": {
-  "full": "Zwei junge Aristokraten und ihre Angetrauten zogen in ein kleines Dorf in Frankreich.",
+  "full": "Groß war die Freude der Familie über einen Brief von einigen ihrer vertrautesten Kollegen. Er schilderte die Gelegenheit, bedauernswerte junge Leute, die in ihren Studien zu scheitern drohten, in Obhut und Lehre zu nehmen.",
   "from": {
-   "full": "062d5827"
+   "full": "a6d83976"
   }
  },
  "log.FeverServe2.title": {
@@ -17156,9 +17156,9 @@
   }
  },
  "log.BuildingsEnd.summary": {
-  "full": "Die Stadt begann, neues Interesse bei Menschen mit ehrlichen wie mit ruchlosen Beweggründen zu wecken",
+  "full": "Die Stadt begann, neues Interesse bei Menschen mit ehrlichen wie mit ruchlosen Beweggründen zu wecken.",
   "from": {
-   "full": "e2e5f74e"
+   "full": "90046c20"
   }
  },
  "log.S5Special1a.title": {
@@ -17174,9 +17174,9 @@
   }
  },
  "log.S5Special1a.summary": {
-  "full": "Nehmt alle euer gesamtes Geld in die Hände und legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten",
+  "full": "Nehmt alle euer gesamtes Geld in die Hände und legt dann geheim einen beliebigen Betrag in die rechte Hand, um auf das Bürgermeisteramt zu bieten.",
   "from": {
-   "full": "02601116"
+   "full": "f53b1b28"
   }
  },
  "log.DiseaseConsequence.title": {
@@ -17372,9 +17372,9 @@
   }
  },
  "log.LycanEvil.summary": {
-  "full": "Ließ sich nun der Auslöser dieser wahrhaft mächtigen",
+  "full": "Ließ sich der Auslöser dieser wahrhaft mächtigen Verwandlung nachbilden? Und wie konnte man sie noch weiter verstärken?",
   "from": {
-   "full": "3e6f5bff"
+   "full": "2348d71f"
   }
  },
  "log.HospitalVisitCheck.title": {
@@ -17552,9 +17552,9 @@
   }
  },
  "log.Gen1-SanityTrack.summary": {
-  "full": "Die wissenschaftlichen Mühen der Geschwister ließen ihre Gedanken abschweifen und nach Linderung lechzen",
+  "full": "Die wissenschaftlichen Mühen der Geschwister ließen ihre Gedanken abschweifen und nach Linderung lechzen.",
   "from": {
-   "full": "ad899aec"
+   "full": "f19e9f66"
   }
  },
  "log.Gen1-CreepyTrackRes.title": {
@@ -17570,9 +17570,9 @@
   }
  },
  "log.Gen1-CreepyTrackRes.summary": {
-  "full": "Ein Spieler empfing unbekannte Besucher auf dem eigenen Anwesen",
+  "full": "Ein Spieler empfing unbekannte Besucher auf dem eigenen Anwesen.",
   "from": {
-   "full": "a20c612f"
+   "full": "1a7cb493"
   }
  },
  "log.Gen1-SanityTrackRes.title": {
@@ -17606,9 +17606,9 @@
   }
  },
  "log.LycanGood.summary": {
-  "full": "Ließ sich nun der Auslöser dieser wahrhaft mächtigen",
+  "full": "Ließ sich der Auslöser dieser wahrhaft mächtigen Verwandlung nachbilden? Und wie konnte man sie noch weiter verstärken?",
   "from": {
-   "full": "3e6f5bff"
+   "full": "2348d71f"
   }
  },
  "log.GoodConsequences.title": {
@@ -17642,9 +17642,9 @@
   }
  },
  "log.WolvesEvil1.summary": {
-  "full": "Die versammelten klauenbewehrten Ungeheuer feierten mit schrillem Geheul, als das Lebenswerk in all seiner Pracht vollendet war. Einige kritzelten eifrig Notizen und schrieben die Formeln und Schaubilder ab, so gut sie konnten.",
+  "full": "Punkt zwölf Uhr mittags traf unangekündigt ein Bote in einer Kutsche ein, der offenkundig einschüchtern sollte; sein grauer Anzug war voller Blut. Er kam, um das Wissen um das Experimentieren einzufordern, das die Familie zu bieten hatte.",
   "from": {
-   "full": "38db1fea"
+   "full": "e738c1ed"
   }
  },
  "log.TaxesEventStart.title": {
@@ -17768,9 +17768,9 @@
   }
  },
  "log.UniEvent2-UltimateDisease.summary": {
-  "full": "Die Erben versammeln sich, um ihre Schöpfung zu vollenden",
+  "full": "Die Erben versammeln sich, um ihre Schöpfung zu vollenden.",
   "from": {
-   "full": "6b71e1ec"
+   "full": "e6466466"
   }
  },
  "log.UniEvent2-Success.title": {
@@ -18236,9 +18236,9 @@
   }
  },
  "log.TheVialUse.summary": {
-  "full": "Charity III kehrte mit Entschlossenheit in der Brust nach Hause zurück und holte das Kristallfläschchen hervor",
+  "full": "Jemand aus der Familie kehrte mit Entschlossenheit in der Brust nach Hause zurück und holte das Kristallfläschchen hervor, das über dem heimischen Kamin prangte.",
   "from": {
-   "full": "219037aa"
+   "full": "3f5c7c19"
   }
  },
  "log.VialSold.title": {
@@ -18308,9 +18308,9 @@
   }
  },
  "log.Gen1SanityNo.summary": {
-  "full": "Die Erben, überzeugt, dass ihre Besessenheit wichtiger war als die Selbsterhaltung",
+  "full": "In der Familie war man überzeugt, dass die eigene Besessenheit wichtiger war als die Selbsterhaltung.",
   "from": {
-   "full": "cd853e21"
+   "full": "35d669d0"
   }
  },
  "log.GloomyPenalty1.title": {

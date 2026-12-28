@@ -5852,7 +5852,7 @@
  "UniEquity1.2": {
   "full": "The University insisted upon periodic inspections of the laboratories and experimental apparatus being used by interns apportioned from the student body. While each scientist affected a congenial appearance and made sure to conceal their more sinister workings during these assessments, they made no similar attempts to conceal their agitation afterwards.",
   "easy": "The University insisted on checking the laboratories and the equipment used by student interns from time to time. During these checks, each scientist acted friendly and made sure to hide their darker work. But afterwards they did not try to hide how annoyed they were.",
-  "short": "The University inspected the interns' laboratories. The scientists hid their sinister work and their charm during the visits, but not their irritation afterwards."
+  "short": "The University inspected the interns' laboratories. During the visits the scientists were all charm and hid their sinister work, but afterwards they did not hide their irritation."
  },
  "UniEquity1.3": {
   "full": "However, the pitiable honorariums provided to those family members with lesser reputations continued.",
@@ -9210,7 +9210,7 @@
   "full": "Village House"
  },
  "log.FeverServe1.summary": {
-  "full": "Two young aristocrats and their spouses moved to a small village in France."
+  "full": "The family was overjoyed to receive a letter from some of their most trusted colleagues, detailing an opportunity to offer wardship and tutelage to unfortunate youths failing in their studies."
  },
  "log.FeverServe2.title": {
   "full": "Daughters Entrusted"
@@ -9273,7 +9273,7 @@
   "full": "Town Center"
  },
  "log.BuildingsEnd.summary": {
-  "full": "The town began to attract new interest from those with both genuine and nefarious motivations"
+  "full": "The town began to attract new interest from those with both genuine and nefarious motivations."
  },
  "log.S5Special1a.title": {
   "full": "A Bid for Mayor"
@@ -9282,7 +9282,7 @@
   "full": "Town Hall"
  },
  "log.S5Special1a.summary": {
-  "full": "All players take all their money into their hands and they then secretly choose any amount to place into their right hand to bid on becoming Mayor"
+  "full": "All players take all their money into their hands and they then secretly choose any amount to place into their right hand to bid on becoming Mayor."
  },
  "log.DiseaseConsequence.title": {
   "full": "Inescapable Plague"
@@ -9381,7 +9381,7 @@
   "full": "Stone Room"
  },
  "log.LycanEvil.summary": {
-  "full": "Could the catalyst of this truly powerful"
+  "full": "Could the catalyst for this truly powerful transformation be replicated? And how could it be further strengthened?"
  },
  "log.HospitalVisitCheck.title": {
   "full": "A Compulsory Visitation"
@@ -9471,7 +9471,7 @@
   "full": "Laboratory"
  },
  "log.Gen1-SanityTrack.summary": {
-  "full": "The siblings' scientific labors caused their brains to wander and ache for relief"
+  "full": "The siblings' scientific labors caused their brains to wander and ache for relief."
  },
  "log.Gen1-CreepyTrackRes.title": {
   "full": "A Seedy Arrangement"
@@ -9480,7 +9480,7 @@
   "full": "Dining Room"
  },
  "log.Gen1-CreepyTrackRes.summary": {
-  "full": "Player entertained unknown visitors to his estate"
+  "full": "Player entertained unknown visitors to his estate."
  },
  "log.Gen1-SanityTrackRes.title": {
   "full": "A Letter From an Old Friend"
@@ -9498,7 +9498,7 @@
   "full": "Stone Room"
  },
  "log.LycanGood.summary": {
-  "full": "Could the catalyst of this truly powerful"
+  "full": "Could the catalyst for this truly powerful transformation be replicated? And how could it be further strengthened?"
  },
  "log.GoodConsequences.title": {
   "full": "The Consequences of Being Good"
@@ -9516,7 +9516,7 @@
   "full": "Estate Entrance"
  },
  "log.WolvesEvil1.summary": {
-  "full": "The gathering of clawed monstrosities celebrated with keening wails as the Masterwork was completed in all of its glory. Some scribbled away at notes copying the formulas and schematics as best they could."
+  "full": "A messenger, obviously meant to intimidate, arrived by carriage unannounced precisely at noon, dressed in a gray suit stained with blood. He had come to collect the knowledge of experimentation that the family could provide."
  },
  "log.TaxesEventStart.title": {
   "full": "The Hunt Begins"
@@ -9579,7 +9579,7 @@
   "full": "Laboratory"
  },
  "log.UniEvent2-UltimateDisease.summary": {
-  "full": "The cousins assemble to finalize their creation"
+  "full": "The cousins assemble to finalize their creation."
  },
  "log.UniEvent2-Success.title": {
   "full": "A Wondrous Success"
@@ -9813,7 +9813,7 @@
   "full": "Dirt Path"
  },
  "log.TheVialUse.summary": {
-  "full": "Charity III returned to their home with determination in their chest and retrieved the crystal"
+  "full": "One of the cousins returned to their home with determination in their chest and retrieved the crystal vial displayed above their hearth."
  },
  "log.VialSold.title": {
   "full": "The Unconscionable Choice"
@@ -9849,7 +9849,7 @@
   "full": "Estate"
  },
  "log.Gen1SanityNo.summary": {
-  "full": "The cousins convinced that their obsession was more important than self-preservation"
+  "full": "The cousins were convinced that their obsession was more important than self-preservation."
  },
  "log.GloomyPenalty1.title": {
   "full": "The Hunter's Tax"
