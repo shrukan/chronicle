@@ -13,9 +13,25 @@ const end: RuleSection = {
   ],
 };
 
+const glossary = {
+  title: 'Terms',
+  intro: 'In short.',
+  groups: [
+    {
+      id: 'p',
+      title: 'Pieces',
+      terms: [{ id: 's', term: 'Servant', text: 'A helper.', rule: 'lost' }],
+    },
+  ],
+};
+
 async function open(onPage: RuleSection[] = []) {
-  vi.stubGlobal('fetch', () =>
-    Promise.resolve(Response.json({ chapters: [{ title: 'Rules', sections: [lost, end] }] })),
+  const files: Record<string, unknown> = {
+    'content/rules.en.json': { chapters: [{ title: 'Rules', sections: [lost, end] }] },
+    'content/glossary.en.json': glossary,
+  };
+  vi.stubGlobal('fetch', (url: string) =>
+    Promise.resolve(url in files ? Response.json(files[url]) : new Response('', { status: 404 })),
   );
   const fixture = TestBed.createComponent(Rulebook);
   fixture.componentRef.setInput('onPage', onPage);
@@ -36,6 +52,7 @@ describe('Rulebook', () => {
     expect([...el.querySelectorAll('h3')].map((h) => h.textContent)).toEqual([
       'On this page',
       'Rules',
+      'Terms',
     ]);
     expect(el.querySelector('.on-page button')?.textContent).toContain('End of a Round');
   });
@@ -50,6 +67,18 @@ describe('Rulebook', () => {
     expect(el.querySelector('img')?.getAttribute('alt')).toBe('A picture');
     await tap('All rules');
     expect(el.querySelector('input')).not.toBeNull();
+  });
+
+  it('explains the terms and leads to their rules', async () => {
+    const { el, tap } = await open();
+    await tap('Pieces');
+    expect(el.querySelector('.terms strong')?.textContent).toContain('Servant');
+    // The glossary is not a page of the rulebook.
+    expect(el.querySelector('.page')).toBeNull();
+    await tap('A helper.');
+    expect(el.querySelector('article')?.textContent).toContain('page 11');
+    await tap('‹');
+    expect(el.querySelector('.terms')).not.toBeNull();
   });
 
   it('searches as you type and keeps the results on the way back', async () => {

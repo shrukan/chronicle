@@ -281,7 +281,7 @@ export interface GeneratedVoices {
 }
 
 // ---------------------------------------------------------------------------
-// Rules (`rules.en.json`): the board game's rulebook
+// Rules (`rules.en.json`): the board game's rulebook; `glossary.en.json`: its terms in short
 // ---------------------------------------------------------------------------
 
 /** The rules of the rulebook, word for word. Texts use the string-table markup. */
@@ -292,8 +292,8 @@ export interface Rules {
 export interface RuleSection {
   id: string;
   title: string;
-  /** Page of the printed rulebook. */
-  page: number;
+  /** Page of the printed rulebook; none for the glossary, which is the app's own. */
+  page?: number;
   /** Words that point to this section when a storybook page uses them (exact case, or plural). */
   terms?: string[];
   /** Icons (`{icon:NAME}`) that point to it. */
@@ -303,12 +303,30 @@ export interface RuleSection {
   body: RuleBlock[];
 }
 
-/** A paragraph, a list, a framed example or note, or a picture (`assets/rules/<image>.webp`). */
+/**
+ * A paragraph, a list, a framed example or note, a picture (`assets/rules/<image>.webp`), or
+ * terms with their explanations (the glossary).
+ */
 export type RuleBlock =
   | string
   | { list: string[]; ordered?: boolean }
   | { example: string[]; image?: string; alt?: string }
-  | { image: string; alt: string };
+  | { image: string; alt: string }
+  | { terms: GlossaryTerm[] };
+
+export interface GlossaryTerm {
+  term: string;
+  text: string;
+  /** The rule behind it (a section's id). */
+  rule?: string;
+}
+
+/** The game's terms, explained in the app's own words (`glossary.en.json`). */
+export interface Glossary {
+  title: string;
+  intro: string;
+  groups: { id: string; title: string; terms: (GlossaryTerm & { id: string })[] }[];
+}
 
 /**
  * Screen texts of the original app: object paths (`UI/MainMenu/…`) → text, and

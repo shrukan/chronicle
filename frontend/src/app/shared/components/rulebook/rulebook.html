@@ -1,6 +1,6 @@
 @if (section(); as s) {
-  <button type="button" class="link" (click)="show()">
-    ‹ {{ query().trim() ? 'Search results' : 'All rules' }}
+  <button type="button" class="link" (click)="show(from())">
+    ‹ {{ from()?.title ?? (query().trim() ? 'Search results' : 'All rules') }}
   </button>
   <article>
     <h3 #top class="title" tabindex="-1">{{ s.title }}</h3>
@@ -28,11 +28,31 @@
         </ul>
       } @else if (b.image) {
         <img [src]="image(b.image)" [alt]="b.alt" />
+      } @else if (b.terms) {
+        <ul class="sections terms">
+          @for (t of b.terms; track t.term) {
+            <li>
+              <ng-template #entry>
+                <strong>{{ t.term }}</strong>
+                <small>{{ t.text }}</small>
+              </ng-template>
+              @if (rule(t.rule); as r) {
+                <button type="button" (click)="show(r, s)">
+                  <ng-container [ngTemplateOutlet]="entry" />
+                </button>
+              } @else {
+                <div><ng-container [ngTemplateOutlet]="entry" /></div>
+              }
+            </li>
+          }
+        </ul>
       } @else if (b.text) {
         <p><cr-rich-text [text]="b.text" /></p>
       }
     }
-    <p class="page">Rulebook, page {{ s.page }} · © Renegade Game Studios</p>
+    @if (s.page) {
+      <p class="page">Rulebook, page {{ s.page }} · © Renegade Game Studios</p>
+    }
   </article>
   <nav class="pager" aria-label="Sections">
     @if (previous(); as p) {

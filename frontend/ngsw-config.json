@@ -35,6 +35,7 @@
           "/content/*/*.json",
           "/content/ui.en.json",
           "/content/rules.en.json",
+          "/content/glossary.en.json",
           "/content/changelog.md",
           "/content/assets/manifest.json",
           "/content/assets/voices.json",

@@ -1,7 +1,19 @@
-import type { Out, RuleSection, TextKind } from '@chronicle/engine';
+import type { Glossary, Out, Rules, RuleSection, TextKind } from '@chronicle/engine';
 import { eachOut } from './story-output';
 
 /** Finding rules: by the words of a storybook page, and by searching. Plain functions. */
+
+/** The glossary as a chapter of the rules. */
+export function glossaryChapter({ title, intro, groups }: Glossary): Rules['chapters'][number] {
+  return {
+    title,
+    sections: groups.map((g) => ({
+      id: `glossary-${g.id}`,
+      title: g.title,
+      body: [intro, { terms: g.terms }],
+    })),
+  };
+}
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -43,7 +55,15 @@ export function rulesFor(
 export function plainText(section: RuleSection): string {
   return section.body
     .flatMap((b) =>
-      typeof b === 'string' ? [b] : 'list' in b ? b.list : 'example' in b ? b.example : [],
+      typeof b === 'string'
+        ? [b]
+        : 'list' in b
+          ? b.list
+          : 'example' in b
+            ? b.example
+            : 'terms' in b
+              ? b.terms.map((t) => `${t.term} – ${t.text}`)
+              : [],
     )
     .join(' ')
     .replace(/\{icon:\w+\}|\*/g, '')

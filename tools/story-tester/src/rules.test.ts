@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { AssetManifest, Rules } from '@chronicle/engine';
+import type { AssetManifest, Glossary, Rules } from '@chronicle/engine';
 
 const content = new URL('../../../content/', import.meta.url);
 const read = <T>(file: string) => JSON.parse(readFileSync(new URL(file, content), 'utf8')) as T;
@@ -27,4 +27,10 @@ test('icons that point to a rule, or stand in its text, are in the manifest', ()
   const inText = [...JSON.stringify(rules).matchAll(/\{icon:(\w+)\}/g)].map((m) => m[1]!);
   const named = [...sections.flatMap((s) => s.icons ?? []), ...inText];
   assert.deepEqual(named.filter((i) => !(i in icons)), []);
+});
+
+test('glossary terms are unique and lead to rules that exist', () => {
+  const terms = read<Glossary>('glossary.en.json').groups.flatMap((g) => g.terms);
+  assert.equal(new Set(terms.map((t) => t.id)).size, terms.length);
+  assert.deepEqual(terms.filter((t) => t.rule && !sections.some((s) => s.id === t.rule)).map((t) => t.id), []);
 });

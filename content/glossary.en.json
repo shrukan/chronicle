@@ -1,0 +1,335 @@
+{
+  "title": "Glossary",
+  "intro": "The names on the game’s components, in short.",
+  "groups": [
+    {
+      "id": "places",
+      "title": "Places and areas",
+      "terms": [
+        {
+          "id": "town",
+          "term": "Town",
+          "text": "The shared Locations on the game board. If a Location already holds pieces, you pay $1 more; your Self never does.",
+          "rule": "your-turn"
+        },
+        {
+          "id": "estate",
+          "term": "Estate",
+          "text": "Your player board with your own action spaces and the plots for Estate Upgrades. You may take one Estate action per turn.",
+          "rule": "estate-affairs"
+        },
+        {
+          "id": "quarters",
+          "term": "Quarters",
+          "text": "Where you keep your available pieces and what you have gained.",
+          "rule": "your-turn"
+        },
+        {
+          "id": "lost",
+          "term": "Lost",
+          "text": "The space for pieces you do not have at the moment. You can buy Servants back from here.",
+          "rule": "servants"
+        },
+        {
+          "id": "church",
+          "term": "Church",
+          "text": "Usually lets you move back on a track. You may go there even if the Angry Mob has overtaken you.",
+          "rule": "church"
+        },
+        {
+          "id": "town-hall",
+          "term": "Town Hall",
+          "text": "Like the Church, usually lets you move back on a track.",
+          "rule": "church"
+        },
+        {
+          "id": "blacksmith",
+          "term": "Blacksmith",
+          "text": "Gives Ingredients, usually Gears.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "cemetery",
+          "term": "Cemetery",
+          "text": "Gives Ingredients, usually Bodies, but with penalties.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "farmers-market",
+          "term": "Farmer’s Market",
+          "text": "Gives the Ingredient shown there.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "park",
+          "term": "Park",
+          "text": "Gives Ingredients, usually Chemicals.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "library",
+          "term": "Library",
+          "text": "Gives Knowledge: choose one of the types shown.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "traveling-caravan",
+          "term": "Traveling Caravan",
+          "text": "Gives the Knowledge shown there.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "laborers-union",
+          "term": "Laborer’s Union",
+          "text": "Pay to take a Servant of your color from Lost.",
+          "rule": "laborers-union"
+        },
+        {
+          "id": "builders-office",
+          "term": "Builder’s Office",
+          "text": "Buy one of the four Estate Upgrades on display.",
+          "rule": "builders-office"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Actions on your Estate",
+      "terms": [
+        {
+          "id": "perform-experiment",
+          "term": "Perform Experiment",
+          "text": "Pay the costs of an Experiment from your hand and complete it. Takes your Self, your Caretaker or 2 Servants.",
+          "rule": "perform-experiment"
+        },
+        {
+          "id": "record-knowledge",
+          "term": "Record Knowledge",
+          "text": "Pay Knowledge to move one space forward on a Journal Track.",
+          "rule": "record-knowledge"
+        },
+        {
+          "id": "estate-affairs",
+          "term": "Estate Affairs",
+          "text": "Draw three Experiments and keep one, or gain $1.",
+          "rule": "estate-affairs"
+        }
+      ]
+    },
+    {
+      "id": "pieces",
+      "title": "Pieces",
+      "terms": [
+        {
+          "id": "self",
+          "term": "Self",
+          "text": "The piece that is you. In Town it performs the action twice, unless the Location shows ×1.",
+          "rule": "self"
+        },
+        {
+          "id": "servant",
+          "term": "Servant",
+          "text": "A round piece, mainly for Town. Used for Record Knowledge or Perform Experiment, it goes to Lost at the end of the round.",
+          "rule": "servants"
+        },
+        {
+          "id": "spouse",
+          "term": "Spouse",
+          "text": "The round piece with spikes. Works like a Servant, but the story may mean it specifically.",
+          "rule": "servants"
+        },
+        {
+          "id": "caretaker",
+          "term": "Caretaker",
+          "text": "A square piece. Only takes Estate actions, without penalties.",
+          "rule": "caretaker"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Cards, tiles and books",
+      "terms": [
+        {
+          "id": "estate-upgrade",
+          "term": "Estate Upgrade",
+          "text": "A tile for your Estate with an ability and sometimes a penalty. Worth 1VP at the end of the game.",
+          "rule": "estate-upgrades"
+        },
+        {
+          "id": "vanity",
+          "term": "Vanity Estate Upgrade",
+          "text": "An Estate Upgrade that scores a bonus at the end of the game. It cannot be bought.",
+          "rule": "vanity"
+        },
+        {
+          "id": "storage-shed",
+          "term": "Storage Shed",
+          "text": "The Estate Upgrade everyone begins with: a Resource of your choice at the start of each Generation.",
+          "rule": "start-of-generation"
+        },
+        {
+          "id": "experiment",
+          "term": "Experiment",
+          "text": "A card with costs, a reward and a type. Levels A to D build on each other.",
+          "rule": "perform-experiment"
+        },
+        {
+          "id": "masterwork",
+          "term": "Masterwork",
+          "text": "A level D Experiment, the hardest to complete.",
+          "rule": "experiment-pyramid"
+        },
+        {
+          "id": "stored-experiment",
+          "term": "Stored Experiment",
+          "text": "A completed Experiment you keep at the end of a Generation. It still counts as completed.",
+          "rule": "stored-experiments"
+        },
+        {
+          "id": "compulsion",
+          "term": "Compulsion",
+          "text": "A secret task that scores points when you complete it on a later turn.",
+          "rule": "compulsions"
+        },
+        {
+          "id": "maladjustment",
+          "term": "Maladjustment",
+          "text": "A penalty for the next Generation: one for every two Compulsions you still hold.",
+          "rule": "maladjustments"
+        },
+        {
+          "id": "journal",
+          "term": "Journal, Journal Track",
+          "text": "Four tracks for your recorded Knowledge. They make Experiments cheaper in every later Generation too.",
+          "rule": "journal-tracks"
+        },
+        {
+          "id": "village-chronicle",
+          "term": "Village Chronicle",
+          "text": "The book with the Town’s Locations. The Storybook says which page to use.",
+          "rule": "a-experiments"
+        },
+        {
+          "id": "storybook",
+          "term": "Storybook",
+          "text": "This app. Its rules come before those in the rulebook.",
+          "rule": "storybook"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "terms": [
+        {
+          "id": "resource",
+          "term": "Resource",
+          "text": "Knowledge, an Ingredient or money.",
+          "rule": "resources"
+        },
+        {
+          "id": "knowledge",
+          "term": "Knowledge",
+          "text": "Cubes in four colors: Biology, Chemistry, Engineering and Occult.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "biology",
+          "term": "Biology",
+          "text": "The green Knowledge.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "chemistry",
+          "term": "Chemistry",
+          "text": "The blue Knowledge.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "engineering",
+          "term": "Engineering",
+          "text": "The yellow Knowledge.",
+          "rule": "knowledge"
+        },
+        {
+          "id": "occult",
+          "term": "Occult",
+          "text": "The gray Knowledge. It replaces any other type in an Experiment, but each one you use moves you forward on the Insanity Track.",
+          "rule": "occult"
+        },
+        {
+          "id": "ingredient",
+          "term": "Ingredient",
+          "text": "Chemical, Animal, Gear and Body: what Experiments cost besides Knowledge.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "chemical",
+          "term": "Chemical",
+          "text": "An Ingredient.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "animal",
+          "term": "Animal",
+          "text": "An Ingredient.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "gear",
+          "term": "Gear",
+          "text": "An Ingredient.",
+          "rule": "ingredients"
+        },
+        {
+          "id": "body",
+          "term": "Body",
+          "text": "An Ingredient.",
+          "rule": "ingredients"
+        }
+      ]
+    },
+    {
+      "id": "tracks",
+      "title": "Tracks and tokens",
+      "terms": [
+        {
+          "id": "angry-mob",
+          "term": "Angry Mob",
+          "text": "The townsfolk’s anger. Once its token overtakes your Creepy marker, you may no longer act in Town.",
+          "rule": "angry-mob"
+        },
+        {
+          "id": "creepy",
+          "term": "Creepy",
+          "text": "How suspicious the townsfolk find you. Shares its track with the Angry Mob.",
+          "rule": "angry-mob"
+        },
+        {
+          "id": "suspicion",
+          "term": "Suspicion",
+          "text": "The marker that limits how far the Angry Mob token can move back.",
+          "rule": "angry-mob"
+        },
+        {
+          "id": "insanity",
+          "term": "Insanity",
+          "text": "Your descent into madness: each space you move brings its bonus and its penalty.",
+          "rule": "insanity"
+        },
+        {
+          "id": "start-player",
+          "term": "Start Player",
+          "text": "Takes the first turn of the round. The token moves on clockwise at the end of each round.",
+          "rule": "round-structure"
+        },
+        {
+          "id": "yay-nay",
+          "term": "Yay, Nay",
+          "text": "The two sides of a vote the Storybook calls for."
+        }
+      ]
+    }
+  ]
+}

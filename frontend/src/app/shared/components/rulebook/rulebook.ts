@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -10,7 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { RuleSection } from '@chronicle/engine';
+import type { GlossaryTerm, RuleSection } from '@chronicle/engine';
 import { RulesStore } from '../../../core/services/rules-store';
 import { searchRules } from '../../../core/utils/rules';
 import { RichText } from '../../../features/storybook/components/rich-text/rich-text';
@@ -23,13 +24,14 @@ interface Block {
   example?: string[];
   image?: string;
   alt?: string;
+  terms?: GlossaryTerm[];
 }
 
 /** The rules of the game: contents with a search, or one section to read. */
 @Component({
   selector: 'cr-rulebook',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RichText],
+  imports: [NgTemplateOutlet, RichText],
   templateUrl: './rulebook.html',
   styleUrl: './rulebook.css',
 })
@@ -46,6 +48,8 @@ export class Rulebook {
 
   /** The section being read; the contents when unset. */
   protected readonly section = signal<RuleSection | undefined>(undefined);
+  /** The part of the glossary it was opened from: the way back leads there. */
+  protected readonly from = signal<RuleSection | undefined>(undefined);
   protected readonly blocks = computed(
     () => this.section()?.body.map((b): Block => (typeof b === 'string' ? { text: b } : b)) ?? [],
   );
@@ -61,8 +65,9 @@ export class Rulebook {
   private readonly top = viewChild<ElementRef<HTMLElement>>('top');
 
   /** Opens a section (or the contents), read from its top. */
-  protected show(section?: RuleSection): void {
+  protected show(section?: RuleSection, from?: RuleSection): void {
     this.section.set(section);
+    this.from.set(from);
     afterNextRender(
       () => {
         // In a game the rules scroll by themselves, on their own page the page does.
@@ -72,6 +77,11 @@ export class Rulebook {
       },
       { injector: this.injector },
     );
+  }
+
+  /** The section a term of the glossary points to. */
+  protected rule(id?: string): RuleSection | undefined {
+    return this.store.sections().find((s) => s.id === id);
   }
 
   protected image(name: string): string {

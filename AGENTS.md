@@ -55,6 +55,8 @@ content/ (JSON, edited directly) ──engine──▶ story tester
 - **Rules** (`content/rules.en.json`, pictures in `content/assets/rules/`): the rulebook's pages
   9–24, word for word, by section; © Renegade, used with permission, not CC BY-NC. A section's
   `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page").
+- **Glossary** (`content/glossary.en.json`): the game's terms explained in our own words, the
+  last chapter of the rules.
 - **Story tester** (`tools/story-tester/`): static checks plus coverage-guided exploration of
   every scenario; spoiler-free summary.
 - **Voice generator** (`tools/voice/`, Python via `uv`): Kokoro voices (Emma, George) for voiced
