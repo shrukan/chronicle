@@ -87,6 +87,13 @@ reverse proxy with HTTPS if you want those.
 
 Please keep story spoilers out of issues and pull requests.
 
+## Made with AI
+
+Chronicle is developed with the help of Claude, an AI assistant by Anthropic: most of the code, the
+Easy and Short versions and the German translation were written with it. The original story, art,
+music and recordings are Renegade's; Emma and George are computer-generated voices. Every change is
+tested automatically, but not every text has been reviewed by a person yet.
+
 ## Licence
 
 - **Code:** [MIT](LICENSE)
