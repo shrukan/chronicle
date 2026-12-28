@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Guidance for coding agents (and humans) working on Chronicle: what it is, how it is built, the
-rules to follow, and where the plan stands. Contributor rules are in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+rules to follow, and why it is the way it is. Setup, commits in detail, packages and translations
+are in [CONTRIBUTING.md](CONTRIBUTING.md); what players see is in [README.md](README.md).
 
 ## What Chronicle is
 
@@ -10,8 +10,7 @@ An unofficial, free companion app for the board game _My Father's Work_ (Renegad
 replacing the original Unity app. It plays the original story (Twine, compiled to C#, [released to
 the community](https://renegadegamestudios.com/blog/my-fathers-work-app-update-community-resources/)
 in June 2026) from converted data, as an installable, offline web app (PWA). No
-backend, no accounts: everything stays in the player's browser. Status: beta, _The Cost of
-Disease_ playable from setup to the endings; expect breaking changes.
+backend, no accounts: everything stays in the player's browser. Status: beta.
 
 ## Rules that always apply
 
@@ -44,7 +43,8 @@ content/ (JSON, edited directly) ──engine──▶ story tester
 - **Content model** (`engine/src/schema.ts`): a scenario is variables plus passages; a passage is
   a tree of nodes (text, links, conditions, variable updates, prompts, app screens, blocks). All
   text lives in string tables by key (`strings.en.json`), each entry `{ full, easy?, short? }`
-  with review flags. A translation (`strings.<lang>.json`) has the same keys and keeps a hash of
+  with review flags (`…Reviewed`: checked by a person). `list` on a block shows its lines as `items`
+  (separate points) or numbered `steps`; without it they run as text. A translation (`strings.<lang>.json`) has the same keys and keeps a hash of
   the English it came from; words the logic holds and shows are in `phrases.<lang>.json`. Text
   kinds: `narrative` (flavour text), `instruction`, `command` (about the
   app, e.g. hand-overs), `title`. A language or reading mode is a text-only change; game state
@@ -88,7 +88,8 @@ app.ts / app.html / app.css      shell: backdrop, update and error notices, foot
 app.routes.ts, app.config.ts
 core/services/                   app-wide singletons: game, library (assets, screen texts,
                                  voices), audio, settings, save-store, saved-games, content,
-                                 whats-new, rules-store, app-update, app-errors, install
+                                 whats-new, rules-store, tap-guard, app-update, app-errors,
+                                 install
 core/utils/                      plain helpers: steps the app takes for the players
                                  (auto-steps), page output, rules a page mentions, rounds, save migration,
                                  bug-report links, wake lock
@@ -104,7 +105,7 @@ shared/utils/                    e.g. duration formatting
 
 Features: `menu` (main menu, title scene), `saves` (the list of saved games), `setup` (player
 count to scenario choice), `storybook` (play page; story output, rich text, box lines, screen
-cards for end of round / votes / scoring hand-off, log book), `scoring`, `endings`, `info`
+cards for end of round / votes / special events / scoring hand-off, log book), `scoring`, `endings`, `info`
 (about, help, rules, what's new), `dev` (the `/voices` test page, development builds only). Put a new
 component in the feature that uses it; move it to `shared/` only once a second feature needs it.
 
@@ -129,9 +130,8 @@ from the CSS tokens in `src/styles.css` (light and dark paper).
 | `tools/voice/`        | Generated voice-over (Kokoro)                                           |
 | `content/`            | Converted story data and assets (© Renegade Game Studios, CC BY-NC 4.0) |
 
-The root `package.json` is an npm workspace over `engine`, `frontend` and `tools/*`: one install
-and lock file, the engine linked as `@chronicle/engine`. Add dependencies to the package that
-uses them (`npm install -w frontend <package>`), never to the root (see CONTRIBUTING.md).
+The root `package.json` is an npm workspace over `engine`, `frontend` and `tools/*`. Add a dependency
+to the package that uses it, never to the root (CONTRIBUTING.md, "Packages").
 
 ## Commands
 
@@ -143,7 +143,7 @@ task project:check:quick      # the same without the story tester
 task frontend:lint FIX=true   # fix lint and formatting in the app
 task frontend:i18n            # extract the app's own texts (after changing one; then translate it)
 task frontend:e2e             # a full game of each scenario in headless Chrome
-task content:test             # story tester (spoiler-free; details in build/reports/)
+task content:test             # story tester for SCENARIO=<id> (spoiler-free; details in build/reports/)
 task content:voices           # generated voices; -- --try "text" to hear any text
 task content:voices:script    # voice actor's script of the voiced pages (content/voice-script/)
 task project:up:prod          # production container (Podman; CONTAINER_ENGINE=docker)
@@ -163,47 +163,10 @@ production builds.
   `<dialog>` brings focus trapping, Esc and the top layer.
 - **One build for all languages:** with one build per language, an installed app would be two
   apps with two offline caches.
+- **Special events head the page** instead of opening a window as in the original: there was
+  nothing to accept, so it only cost a tap.
+- **One clock against double taps** (`TapGuard`) for pages and windows: the second tap must never
+  confirm a hand-over nobody has read.
+- **Story tests with 2 to 4 players:** the story also has paths for five, which the app doesn't offer.
 - **Generated voices from Kokoro:** Piper sounded too flat.
 - **Unused variables stay:** the story sets a few that nothing reads; saved games hold them.
-
-## Status and what is next
-
-As of December 2026: all three scenarios are playable from setup to the endings; every release
-goes to ghcr.io and GitHub Pages. Easy and Short are in beta. German (beta) covers the app, the
-rulebook, the glossary and _The Cost of Disease_ in Full and Short. 28 pages have voice-over.
-
-Next, roughly in order:
-
-1. Play a session at the table; fix what comes up; post the beta announcement on BoardGameGeek;
-   release v1.0.0.
-2. Check _Fear of the Unknown_ and _A Time of War_ at the table.
-3. Review Easy and Short at the table; drop "(beta)" when done. The `…Reviewed` flags track what
-   a person has checked.
-4. Review German at the table, then translate the other two scenarios.
-5. Voice-over for every new story text (below).
-6. App-store builds (Capacitor) later, if needed.
-
-Small open points:
-
-- **Boxes with several lines:** `list` on a block shows them as `items` (separate points) or
-  `steps` (numbered, in order); without it they run as text. Someone has to read each box in all
-  scenarios and decide; a paragraph broken over lines must not become a list.
-- **Log book:** the original's summaries fit only part of the pages of _Fear of the Unknown_ and
-  _A Time of War_; are the titles worded differently there?
-
-### Voice-over for every new story text
-
-When story text appears (a page, or a section opened by "continue"), its flavour text is read:
-only the new part, never rules, and nothing on pages behind the hand-over screen.
-
-- **Size:** for _The Cost of Disease_ 221 clips, about 6 hours and 125 MB per voice (48 kbps).
-  Too big for git, and three scenarios come close to GitHub Pages' limit of about 1 GB.
-- **Voice packs outside git:** one per scenario and voice, e.g. as a release asset. One task
-  generates and uploads it; the release workflow puts it into the Pages site and the image. Until
-  then the voiced pages stay in git. Opus at about 24 kbps would halve the size; test it on iOS
-  Safari first.
-- **Offline:** a "Download voices for offline use" button per scenario and voice.
-- **Names typed in at the table** are in 27% of these texts and can't be recorded beforehand. Run
-  the same Kokoro voices in the browser (kokoro-js, a model of about 90 MB, downloaded once) for
-  these texts or only the names. The sibilance filter and loudness then need a Web Audio
-  equivalent; the browser's own voice is the fallback.

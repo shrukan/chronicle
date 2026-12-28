@@ -3,12 +3,24 @@
 Pull requests are very welcome. For anything bigger than a small fix, open an issue first so
 we can agree on the approach. Keep story spoilers out of issues, commits and pull requests.
 
+How Chronicle is built, where things are and all commands: [AGENTS.md](AGENTS.md).
+
 ## Setup
+
+You need Node.js 24+ and [Task](https://taskfile.dev), and for the git hooks
+[prek](https://github.com/j178/prek).
 
 ```bash
 task deps:install
-prek install        # git hooks: commit message lint + basic file checks
-task project:check
+prek install                # git hooks: commit message lint + basic file checks
+task frontend:serve         # the app at http://localhost:4200
+```
+
+Before a commit:
+
+```bash
+task project:check          # types, lint, unit tests, build, story tester (about 2 minutes)
+task frontend:e2e           # after UI changes: a full game of each scenario in headless Chrome
 ```
 
 ## Commits
@@ -24,10 +36,10 @@ to – from `feat` and `fix` commits only. So:
   feat: undo your last choice from the pause menu
   fix: sound effects stop when you mute
   ```
-- Everything else – converter, story tester, engine internals, CI, tooling – uses `build`,
+- Everything else – story tester, engine internals, CI, tooling – uses `build`,
   `chore`, `ci`, `refactor`, `test`, `perf` or `docs`, with a scope:
   ```
-  build(converter): extract the log book from the original CSV
+  build(task): shorter and consistent task names
   test(tester): explore prompts with values from comparisons
   ```
 - The release PR is the last chance to polish the wording: edit its changelog text before
@@ -66,10 +78,21 @@ npm install -w frontend <package>        # a dependency of the app
 npm install -D -w tools/e2e <package>    # a dev dependency of one tool
 ```
 
+## The container
+
+`task project:up:prod` builds the production image and runs it at <http://localhost:8080>;
+`task project:down:prod` stops it. Both use Podman; with Docker, prefix them with
+`CONTAINER_ENGINE=docker`. `podman compose` needs Podman's API socket, which the task starts when
+needed (`systemctl --user enable --now podman.socket` starts it with every login).
+
 ## Content
 
 Everything in `content/` is derived from Renegade Game Studios' material and licensed
-CC BY-NC 4.0. Don't add material from other sources.
+CC BY-NC 4.0; the rulebook is used with permission ([content/LICENSE.md](content/LICENSE.md)). Don't
+add material from other sources.
+
+The files are edited directly. Keep their formatting, so that a change shows only what changed, and
+run `task content:test SCENARIO=<id>` afterwards.
 
 ### Translations
 
