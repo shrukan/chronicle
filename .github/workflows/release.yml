@@ -1,7 +1,7 @@
 name: Release
 
 # release-please keeps a release PR up to date; merging it creates the tag and GitHub release.
-# A new release is then published as a container image on ghcr.io and on GitHub Pages.
+# Once all checks pass, a new release is published as a container image on ghcr.io and on GitHub Pages.
 # Run the workflow by hand to publish the current main again (e.g. after the first setup).
 on:
   push:
@@ -27,8 +27,14 @@ jobs:
           manifest-file: .release-please-manifest.json
           token: ${{ secrets.GITHUB_TOKEN }}
 
-  image:
+  # Nothing is published unless every check passes.
+  checks:
     needs: release-please
+    if: needs.release-please.outputs.created == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    needs: [release-please, checks]
     if: needs.release-please.outputs.created == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
@@ -66,7 +72,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   pages:
-    needs: release-please
+    needs: [release-please, checks]
     if: needs.release-please.outputs.created == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
