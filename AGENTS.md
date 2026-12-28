@@ -61,7 +61,7 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   (`rules.<lang>.json`), block by block, and are marked as unofficial.
 - **Glossary** (`content/glossary.en.json`): the game's terms explained in our own words, the
   last chapter of the rules. It is the list a translation starts from (`glossary.<lang>.json`),
-  before any story text; wording rules for German are in `content/GLOSSARY.de.md`.
+  before any story text; how to write German is in `content/TRANSLATING.de.md`.
 - **Story tester** (`tools/story-tester/`): static checks plus coverage-guided exploration of
   every scenario; spoiler-free summary.
 - **Voice generator** (`tools/voice/`, Python via `uv`): Kokoro voices (Emma, George) for voiced
@@ -107,7 +107,7 @@ component in the feature that uses it; move it to `shared/` only once a second f
 The app's own texts use Angular's i18n: `i18n` attributes in templates, `$localize` in code,
 translations in `src/locale/messages.<lang>.json` by message id. One build serves all languages:
 `main.ts` loads the messages before the app's code, so switching the language reloads the app.
-German follows `content/GLOSSARY.de.md`; English is always the source.
+German follows `content/TRANSLATING.de.md`; English is always the source.
 
 Component conventions: selector prefix `cr-`, `templateUrl`/`styleUrl` (no inline templates),
 signals and `computed` over manual state, `input()`/`output()`, no `NgModule`s. Component styles

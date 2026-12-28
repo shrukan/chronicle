@@ -81,12 +81,11 @@ The same engine powers the app and the story tester.
 
 | Path                  | What                                                                      |
 | --------------------- | ------------------------------------------------------------------------- |
-| `frontend/`           | Angular PWA (signals, zoneless, Signal Forms, Tailwind, CDK)              |
+| `frontend/`           | Angular PWA (signals, zoneless, Signal Forms, Tailwind)                   |
 | `engine/`             | Story format (`schema.ts`), runtime, value semantics, text markup         |
 | `tools/story-tester/` | Static checks and coverage-guided exploration of every scenario           |
 | `tools/e2e/`          | Plays a full game of each scenario in headless Chrome (production build)  |
 | `content/`            | Story data, edited directly (© Renegade Game Studios, CC BY-NC 4.0 terms) |
-| `docs/`               | Notes, e.g. [M0 findings](docs/m0-findings.md)                            |
 
 ## Getting started
 
