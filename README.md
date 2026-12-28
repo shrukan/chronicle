@@ -98,8 +98,8 @@ when needed (`systemctl --user enable --now podman.socket` starts it with every 
 ```bash
 task deps:install
 task project:check          # types, lint, unit tests, build, story tester
-task content:test            # story tester: dead ends, errors, coverage (ID=<scenario>)
-task frontend:serve:dev      # the app at http://localhost:4200
+task content:test            # story tester: dead ends, errors, coverage (SCENARIO=<id>)
+task frontend:serve         # the app at http://localhost:4200
 task frontend:e2e            # a full game of each scenario in headless Chrome
 task project:up:prod         # the production container at http://localhost:8080
 ```

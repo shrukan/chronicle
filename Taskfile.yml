@@ -23,8 +23,8 @@ tasks:
     cmds:
       - '{{if .CI}}npm ci{{else}}npm install{{end}}'
 
-  # Docker
-  project:build:docker:
+  # Container
+  build:image:
     desc: Build the production image.
     vars:
       IMAGE_NAME: '{{.IMAGE_NAME | default .DEFAULT_IMAGE_NAME}}'
@@ -38,7 +38,7 @@ tasks:
   project:up:prod:
     desc: "Run the production image locally with Podman, or CONTAINER_ENGINE=docker (vars: PORT, default 8080)."
     deps:
-      - task: project:build:docker
+      - task: build:image
     cmd: '{{.COMPOSE_SOCKET}}IMAGE_NAME="{{.DEFAULT_IMAGE_NAME}}" PORT="{{.PORT | default "8080"}}" {{.CONTAINER_ENGINE}} compose up -d'
 
   project:down:prod:
@@ -52,16 +52,17 @@ tasks:
     cmds:
       - npx tsc -b
       - task: frontend:lint
-      - npm test
+      - task: engine:test
+      - task: tools:test
       - task: frontend:test
       - task: frontend:i18n
         vars: { CHECK: 'true' }
       - task: frontend:build
       - task: content:voices:script
-        vars: { CLI_ARGS: --check }
+        vars: { CHECK: 'true' }
       - for: { var: SCENARIOS }
         task: content:test
-        vars: { ID: '{{.ITEM}}' }
+        vars: { SCENARIO: '{{.ITEM}}' }
 
   # Frontend
   frontend:content:
@@ -79,8 +80,8 @@ tasks:
       # The app's "What's new" page reads it, also offline.
       - cp CHANGELOG.md frontend/public/content/changelog.md
 
-  frontend:serve:dev:
-    desc: Serve the app with live reload (ng serve).
+  frontend:serve:
+    desc: "Serve the app with live reload at http://localhost:4200."
     deps: [deps:install, frontend:content]
     dir: frontend
     cmd: npx ng serve
@@ -129,19 +130,30 @@ tasks:
       - echo >> {{.OUT}}/messages.en.json
       - '{{if .CHECK}}diff -q ../build/i18n/messages.en.json src/locale/messages.en.json || { echo "The app has texts that are not in src/locale/messages.en.json: run task frontend:i18n"; exit 1; }{{else}}true{{end}}'
 
+  # Engine and tools
+  engine:test:
+    desc: Unit tests of the story engine.
+    deps: [deps:install]
+    cmd: npm test -w engine
+
+  tools:test:
+    desc: Tests of the story tester, the rules, the glossary and the translations.
+    deps: [deps:install]
+    cmd: npm test -w tools/story-tester
+
   # Content
   content:voices:
     desc: "Generated voice-over with Kokoro (needs uv and ffmpeg; settings in tools/voice/voices.json). CLI_ARGS: passages, --voices emma,george, --try \"any text\""
     cmd: uv run -q tools/voice/generate.py {{.CLI_ARGS}}
 
   content:voices:script:
-    desc: "Voice actor's script of the voiced pages, from strings.en.json into content/voice-script/ (committed; -- --check fails while it is out of date)."
-    cmd: python3 tools/voice/script.py {{.CLI_ARGS}}
+    desc: "Voice actor's script of the voiced pages, from strings.en.json into content/voice-script/ (committed; CHECK=true: only fail if it is out of date)."
+    cmd: python3 tools/voice/script.py {{if .CHECK}}--check{{end}}
 
   content:test:
-    desc: "Story tester: static checks + coverage-guided exploration, spoiler-free summary (vars: ID, SECONDS; CLI_ARGS e.g. -- --spoilers)."
+    desc: "Story tester: static checks + coverage-guided exploration, spoiler-free summary (vars: SCENARIO, SECONDS; CLI_ARGS e.g. -- --spoilers)."
     deps: [deps:install]
     vars:
-      ID: '{{.ID | default "cost-of-disease"}}'
+      SCENARIO: '{{.SCENARIO | default "cost-of-disease"}}'
       SECONDS: '{{.SECONDS | default "120"}}'
-    cmd: node tools/story-tester/src/cli.ts {{.ID}} --seconds {{.SECONDS}} {{.CLI_ARGS}}
+    cmd: node tools/story-tester/src/cli.ts {{.SCENARIO}} --seconds {{.SECONDS}} {{.CLI_ARGS}}

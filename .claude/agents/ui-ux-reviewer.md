@@ -32,7 +32,7 @@ unclear state or easy misclick costs the table time.
 
 ## Looking at the app
 
-1. Start the dev server in the background with `task frontend:serve:dev`, which serves
+1. Start the dev server in the background with `task frontend:serve`, which serves
    http://localhost:4200. Wait until it answers before going on. If a server is already
    running on that port, reuse it.
 2. Take screenshots with Playwright. `playwright-core` is a dependency of `tools/e2e/`, and Chrome

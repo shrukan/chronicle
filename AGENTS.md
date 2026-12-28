@@ -135,7 +135,7 @@ uses them (`npm install -w frontend <package>`), never to the root (see CONTRIBU
 
 ```bash
 task deps:install             # dependencies
-task frontend:serve:dev       # dev server at http://localhost:4200 (copies content/ at start)
+task frontend:serve           # dev server at http://localhost:4200 (copies content/ at start)
 task project:check            # types, lint, unit tests, build, story tester
 task frontend:lint FIX=true   # fix lint and formatting in the app
 task frontend:i18n            # extract the app's own texts (after changing one; then translate it)

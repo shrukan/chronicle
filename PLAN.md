@@ -343,9 +343,9 @@ the retired converter).
 | `deps:install` | install all workspace dependencies |
 | `project:check` | everything CI checks: types, lint and formatting (app), unit tests, app build, story tester |
 | `content:test` | story tester, fails on new issues |
-| `frontend:serve:dev` / `frontend:build` | `ng serve` / production build → `build/web` |
+| `frontend:serve` / `frontend:build` | `ng serve` / production build → `build/web` |
 | `frontend:test` / `frontend:e2e` | unit tests / a full game of each scenario in headless Chrome |
-| `project:build:docker` / `project:up:prod` / `project:down:prod` | runtime image and compose on this machine |
+| `build:image` / `project:up:prod` / `project:down:prod` | runtime image and compose on this machine |
 
 **Container**
 - Multi-stage Containerfile (works with Docker and Podman): `node-toolchain` (Node 24 + Angular CLI + Task) →
