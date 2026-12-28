@@ -92,12 +92,19 @@ export class Modal implements StackedModal {
    * cancelled press no longer opens a drop-down list.
    */
   protected onPress(e: MouseEvent): void {
-    this.pressedOutside = this.outside(e);
+    // With a drop-down list open, the tap only closes that list.
+    this.pressedOutside = this.outside(e) && !this.listOpen();
   }
 
   protected onClick(e: MouseEvent): void {
     if (this.dismissable() && this.pressedOutside && this.outside(e)) this.closed.emit();
     this.pressedOutside = false;
+  }
+
+  /** Browsers that don't know `:open` show their own list, which keeps the tap to itself. */
+  private listOpen(): boolean {
+    const lists = [...this.dialog().nativeElement.querySelectorAll('select')];
+    return lists.some((l) => CSS.supports('selector(:open)') && l.matches(':open'));
   }
 
   /** On the backdrop, whose events go to the dialog too, as do those on its frame. */

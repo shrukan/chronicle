@@ -37,6 +37,8 @@ async function open(dismissable: boolean, rested = true) {
     closed: () => closed,
     guard,
     rest: () => tooSoon.mockReturnValue(false),
+    /** Adds a drop-down list; what it returns decides whether the list is open. */
+    addList: () => vi.spyOn(dialog.appendChild(document.createElement('select')), 'matches'),
     /** Clicks a button in the dialog; whether the click arrived. */
     clickButton: () => {
       const button = dialog.querySelector('button')!;
@@ -73,6 +75,21 @@ describe('Modal', () => {
     const m = await open(true);
     // `dispatchEvent` returns false for a cancelled event.
     expect(m.press(150)).toBe(true);
+  });
+
+  it('closes only an open drop-down list with the first tap outside', async () => {
+    vi.stubGlobal('CSS', { supports: () => true });
+    const m = await open(true);
+    const matches = m.addList();
+    matches.mockReturnValue(true);
+    m.press(50);
+    matches.mockReturnValue(false); // the browser closes the list
+    m.release(50);
+    expect(m.closed()).toBe(0);
+    m.press(50);
+    m.release(50);
+    expect(m.closed()).toBe(1);
+    vi.unstubAllGlobals();
   });
 
   it('stays open when it needs an answer', async () => {
