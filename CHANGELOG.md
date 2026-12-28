@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.9.0](https://github.com/shrukan/chronicle/compare/v0.8.0...v0.9.0) (2026-12-28)
+
+
+### Features
+
+* a tap outside a window closes it, unless it needs an answer ([8622fba](https://github.com/shrukan/chronicle/commit/8622fbab45bf5a1821c58987ec2f104c0f15d5f0))
+* german labels in the pictures of the rules ([0c9d4bf](https://github.com/shrukan/chronicle/commit/0c9d4bf0945c4b4d9eed975ac98021bb6ceed608))
+* look up the game's terms in a glossary in the rules ([ce808ef](https://github.com/shrukan/chronicle/commit/ce808ef7dbc953b63c9878289221448d8a1808e7))
+* play the cost of disease in german, with the rules (beta) ([c4da905](https://github.com/shrukan/chronicle/commit/c4da905f98c613ef5ba82917bad540e46ae7a0c2))
+* special events need one tap less and finished steps can be shown again ([088eb1c](https://github.com/shrukan/chronicle/commit/088eb1cc7f09906b965415fc4988219d0e24299f))
+* tap a game term on a page to open its rule ([cbaedd4](https://github.com/shrukan/chronicle/commit/cbaedd43e4ca11dbeb64dda71efe730a52d86bed))
+* the rulebook is in the app, with a search and the rules the current page mentions ([04b7b7a](https://github.com/shrukan/chronicle/commit/04b7b7a2641fc0016319895b25e0296ab4e840b8))
+* the rules can be opened from the end of a round and of a generation ([e85f2ba](https://github.com/shrukan/chronicle/commit/e85f2ba2508aab4575613659d443b66a477ee0e1))
+
+
+### Bug Fixes
+
+* a double tap no longer opens a secret page or skips a window ([b4a34df](https://github.com/shrukan/chronicle/commit/b4a34df9c2d09e6f81fb22820545fb9457341643))
+* a hand-over in a time of war says which player gets the storybook ([60284a2](https://github.com/shrukan/chronicle/commit/60284a2080b8260ba78564412190cb5dc504ac11))
+* log book entries are complete and match the story ([dbfdf37](https://github.com/shrukan/chronicle/commit/dbfdf37a93a41e149bd00474d635f0027817103b))
+* long titles, votes and tappable words are easier to read on phones ([3216537](https://github.com/shrukan/chronicle/commit/32165374e960005f368509653066c8a6e9780a79))
+* missing space before the bug report link and a clearer german hint ([942b8d0](https://github.com/shrukan/chronicle/commit/942b8d038598262f49f7ffb4ee85214060b340d0))
+* pages no longer flicker on the way between a game and the menu ([a5d8f27](https://github.com/shrukan/chronicle/commit/a5d8f27fc2a5a01607009ea9008b8a5d5130f108))
+* the arrow in drop-down lists no longer sticks to the edge ([65510a0](https://github.com/shrukan/chronicle/commit/65510a0aa38fe402b86c4537d9e17c093878ebe3))
+* the back button stays in the rules and german texts are clearer ([3d46525](https://github.com/shrukan/chronicle/commit/3d46525de6224ec21bff316711ae7ba1b290191d))
+* the buttons of the menu and the settings lie on the same paper as the rest ([07b087a](https://github.com/shrukan/chronicle/commit/07b087ac6fcff5ee7da6237b131d870aebb67505))
+* the lists for version and narrator in the settings open again ([7a95310](https://github.com/shrukan/chronicle/commit/7a9531035451615f80fe45233cd76054da0808f9))
+* the picture of the master's study shows again ([e9ea503](https://github.com/shrukan/chronicle/commit/e9ea503bd02cb1ae437748783e0c58830958ca94))
+* the settings stay open when you change the language ([cf630b2](https://github.com/shrukan/chronicle/commit/cf630b227ccf9b2fcec249315ce1126b2633dc3d))
+* three rules in the cost of disease are worded more clearly ([b35336e](https://github.com/shrukan/chronicle/commit/b35336e28b25392ba04c3d18562999aec734391f))
+
+
+### Performance Improvements
+
+* **content:** drop interface pictures the app never shows ([f271a63](https://github.com/shrukan/chronicle/commit/f271a6311b9f5cacb8b000cac2dfc782e12dc601))
+
 ## [0.8.0](https://github.com/shrukan/chronicle/compare/v0.7.0...v0.8.0) (2026-10-13)
 
 
