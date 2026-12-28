@@ -5,7 +5,7 @@
   [class.paper]="!fullscreen()"
   [class.fullscreen]="fullscreen()"
   (cancel)="onCancel($event)"
-  (pointerdown)="pressedOutside = outside($event)"
+  (pointerdown)="onPress($event)"
   (click)="onClick($event)"
   [attr.aria-label]="label()"
 >

@@ -22,7 +22,9 @@ async function open(dismissable: boolean) {
   const dialog = (fixture.nativeElement as HTMLElement).querySelector('dialog')!;
   dialog.getBoundingClientRect = () => new DOMRect(100, 100, 200, 200);
   const at = (type: string, x: number) =>
-    dialog.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: 150, bubbles: true }));
+    dialog.dispatchEvent(
+      new MouseEvent(type, { clientX: x, clientY: 150, bubbles: true, cancelable: true }),
+    );
   return {
     press: (x: number) => at('pointerdown', x),
     release: (x: number) => at('click', x),
@@ -45,6 +47,12 @@ describe('Modal', () => {
     m.press(150);
     m.release(50);
     expect(m.closed()).toBe(0);
+  });
+
+  it('lets presses inside through, so that drop-down lists open', async () => {
+    const m = await open(true);
+    // `dispatchEvent` returns false for a cancelled event.
+    expect(m.press(150)).toBe(true);
   });
 
   it('stays open when it needs an answer', async () => {

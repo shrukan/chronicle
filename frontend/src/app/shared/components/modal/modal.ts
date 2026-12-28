@@ -64,7 +64,15 @@ export class Modal implements StackedModal {
   }
 
   /** Whether the press began outside: selecting text and letting go out there doesn't close. */
-  protected pressedOutside = false;
+  private pressedOutside = false;
+
+  /**
+   * Returns nothing on purpose: Angular cancels an event whose handler returns `false`, and a
+   * cancelled press no longer opens a drop-down list.
+   */
+  protected onPress(e: MouseEvent): void {
+    this.pressedOutside = this.outside(e);
+  }
 
   protected onClick(e: MouseEvent): void {
     if (this.dismissable() && this.pressedOutside && this.outside(e)) this.closed.emit();
@@ -72,7 +80,7 @@ export class Modal implements StackedModal {
   }
 
   /** On the backdrop, whose events go to the dialog too, as do those on its frame. */
-  protected outside(e: MouseEvent): boolean {
+  private outside(e: MouseEvent): boolean {
     const d = this.dialog().nativeElement;
     if (e.target !== d) return false;
     const r = d.getBoundingClientRect();
