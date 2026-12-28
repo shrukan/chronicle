@@ -97,6 +97,17 @@ body {
   margin: 0;
 }
 
+/* Everything that reacts to a click shows the hand. */
+:where(
+  a[href],
+  button:not(:disabled),
+  select,
+  summary,
+  input:is([type='radio'], [type='checkbox'], [type='range'])
+) {
+  cursor: pointer;
+}
+
 /* Sliders, checkboxes and radio buttons in the theme colour. */
 :root {
   accent-color: var(--color-accent);
@@ -246,5 +257,42 @@ body {
       right 0.95rem center;
     background-size: 0.36rem 0.36rem;
     background-repeat: no-repeat;
+  }
+  .field select:hover {
+    border-color: var(--color-link);
+  }
+  /* The open list on the same paper; browsers that can't style it at least get its colours. */
+  .field option {
+    background-color: var(--color-panel);
+    color: var(--color-ink);
+  }
+  @supports (appearance: base-select) {
+    .field select,
+    .field select::picker(select) {
+      appearance: base-select;
+    }
+    .field select::picker-icon {
+      display: none;
+    }
+    .field select::picker(select) {
+      margin-top: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid var(--color-rule);
+      border-radius: 0.3rem;
+      background: var(--color-panel);
+      box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.4);
+    }
+    .field option {
+      min-height: 2.75rem;
+      padding: 0 0.5rem;
+      border-radius: 0.2rem;
+    }
+    .field option::checkmark {
+      color: var(--color-link);
+    }
+    .field option:is(:hover, :focus-visible) {
+      outline: none;
+      background-color: color-mix(in srgb, var(--color-link) 18%, var(--color-panel));
+    }
   }
 }
