@@ -70769,7 +70769,27 @@
        }
       ],
       "next": {
-       "lit": "PaymentOrDeathC"
+       "cases": [
+        {
+         "cond": {
+          "op": ">",
+          "a": {
+           "var": "players"
+          },
+          "b": {
+           "lit": 2
+          }
+         },
+         "value": {
+          "lit": "PaymentOrDeathC"
+         }
+        },
+        {
+         "value": {
+          "lit": "Payment2Hub"
+         }
+        }
+       ]
       }
      },
      {
@@ -71623,7 +71643,27 @@
        }
       ],
       "next": {
-       "lit": "PaymentOrDeathD"
+       "cases": [
+        {
+         "cond": {
+          "op": ">",
+          "a": {
+           "var": "players"
+          },
+          "b": {
+           "lit": 3
+          }
+         },
+         "value": {
+          "lit": "PaymentOrDeathD"
+         }
+        },
+        {
+         "value": {
+          "lit": "Payment2Hub"
+         }
+        }
+       ]
       }
      },
      {
@@ -71859,7 +71899,27 @@
        }
       ],
       "next": {
-       "lit": "PaymentOrDeathE"
+       "cases": [
+        {
+         "cond": {
+          "op": ">",
+          "a": {
+           "var": "players"
+          },
+          "b": {
+           "lit": 4
+          }
+         },
+         "value": {
+          "lit": "PaymentOrDeathE"
+         }
+        },
+        {
+         "value": {
+          "lit": "Payment2Hub"
+         }
+        }
+       ]
       }
      },
      {
