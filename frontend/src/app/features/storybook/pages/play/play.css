@@ -269,6 +269,9 @@
   font-size: 0.9rem;
   color: var(--color-muted);
 }
+.report a {
+  white-space: nowrap;
+}
 .report a,
 .error a {
   color: inherit;
