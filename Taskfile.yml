@@ -47,7 +47,13 @@ tasks:
 
   # Project
   project:check:
-    desc: "Everything CI checks: types, lint and formatting, unit tests, app build, voice script up to date, story tester."
+    desc: "Everything CI checks, except the full games (frontend:e2e): project:check:quick, then the story tests."
+    cmds:
+      - task: project:check:quick
+      - task: content:test:all
+
+  project:check:quick:
+    desc: "The checks without the story tests: types, lint and formatting, unit tests, app build, voice script up to date."
     deps: [deps:install]
     cmds:
       - npx tsc -b
@@ -60,9 +66,6 @@ tasks:
       - task: frontend:build
       - task: content:voices:script
         vars: { CHECK: 'true' }
-      - for: { var: SCENARIOS }
-        task: content:test
-        vars: { SCENARIO: '{{.ITEM}}' }
 
   # Frontend
   frontend:content:
@@ -157,3 +160,10 @@ tasks:
       SCENARIO: '{{.SCENARIO | default "cost-of-disease"}}'
       SECONDS: '{{.SECONDS | default "90"}}'
     cmd: node tools/story-tester/src/cli.ts {{.SCENARIO}} --seconds {{.SECONDS}} {{.CLI_ARGS}}
+
+  content:test:all:
+    desc: Story tester for every scenario, side by side.
+    deps:
+      - for: { var: SCENARIOS }
+        task: content:test
+        vars: { SCENARIO: '{{.ITEM}}' }

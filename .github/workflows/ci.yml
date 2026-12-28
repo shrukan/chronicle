@@ -23,12 +23,37 @@ jobs:
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-      - run: task project:check
+      - run: task project:check:quick
+        env:
+          CI: "true"
+
+  # One job per scenario, side by side: these take the longest.
+  story:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [cost-of-disease, fear-of-the-unknown, a-time-of-war]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: arduino/setup-task@v3
+        with:
+          version: 3.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: task content:test SCENARIO=${{ matrix.scenario }}
         env:
           CI: "true"
 
   e2e:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [cost-of-disease, fear-of-the-unknown, a-time-of-war]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -40,14 +65,14 @@ jobs:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       # GitHub's Ubuntu runners come with Google Chrome.
-      - run: task frontend:e2e SHOTS=build/e2e
+      - run: task frontend:e2e SHOTS=build/e2e SCENARIO=${{ matrix.scenario }}
         env:
           CI: "true"
           CHROME_PATH: /usr/bin/google-chrome
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e2e-screenshots
+          name: e2e-screenshots-${{ matrix.scenario }}
           path: build/e2e
 
   image:

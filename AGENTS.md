@@ -137,6 +137,7 @@ uses them (`npm install -w frontend <package>`), never to the root (see CONTRIBU
 task deps:install             # dependencies
 task frontend:serve           # dev server at http://localhost:4200 (copies content/ at start)
 task project:check            # types, lint, unit tests, build, story tester
+task project:check:quick      # the same without the story tester
 task frontend:lint FIX=true   # fix lint and formatting in the app
 task frontend:i18n            # extract the app's own texts (after changing one; then translate it)
 task frontend:e2e             # a full game of each scenario in headless Chrome
