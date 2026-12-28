@@ -64,3 +64,10 @@ test('no picture or sound is an empty file', () => {
   const files = readdirSync(new URL('assets/', content), { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
   assert.deepEqual(files.filter((f) => !statSync(`${f.parentPath}/${f.name}`).size).map((f) => f.name), []);
 });
+
+test('the interface pictures are the ones the manifest names', () => {
+  const { ui } = read<AssetManifest>('assets/manifest.json');
+  const folder = new URL('assets/ui/', content);
+  const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.webp'));
+  assert.deepEqual(Object.values(ui).sort(), files.map((f) => `ui/${f}`).sort());
+});
