@@ -141,6 +141,7 @@
           "example": [
             "Manche Orte in der Stadt sind mit dem Symbol „kein Bonus für die eigene Figur“ markiert. Wenn deine eigene Figur diese Orte besucht, darf die angegebene Fähigkeit nur einmal statt zweimal ausgeführt werden."
           ],
+          "image": "de/no-self-bonus",
           "alt": "Die Kirche (Church) mit dem Symbol „kein Bonus für die eigene Figur“ neben ihrem Namen: nur einmal nutzbar"
         }
       ],
@@ -178,9 +179,11 @@
       "body": [
         "In *My Father’s Work* gibt es zwei Hauptarten von Ressourcen: Zutaten und Wissen. Beide sind unverzichtbar, um Experimente abzuschließen, und ihr erhaltet sie an verschiedenen Orten in der Stadt und auch durch abgeschlossene Experimente.",
         {
+          "image": "de/ingredients",
           "alt": "Die Zutaten: Chemikalie, Tier, Zahnrad und Leiche"
         },
         {
+          "image": "de/knowledge",
           "alt": "Die Wissenswürfel: Chemie blau, Biologie grün, Technik gelb, Okkultes grau"
         },
         {
@@ -195,6 +198,7 @@
       "title": "Zutaten – Park, Schmiede (Blacksmith), Friedhof (Cemetery), Bauernmarkt (Farmer’s Market)",
       "body": [
         {
+          "image": "de/ingredients",
           "alt": "Die Zutaten: Chemikalie, Tier, Zahnrad und Leiche"
         },
         "Das sind die häufigsten Arten von Orten im Spiel. Für jede Figur, die du auf einen dieser Orte setzt, erhältst du die angegebene Zutat und legst sie in deine Gemächer (Quarters). Orte können mehrere Zutaten bringen. Für jede Figur, die du dorthin setzt, erhältst du immer den vollen angegebenen Vorteil."
@@ -205,6 +209,7 @@
       "title": "Wissen – Fahrende Karawane (Traveling Caravan), Bibliothek (Library)",
       "body": [
         {
+          "image": "de/knowledge",
           "alt": "Die Wissenswürfel: Chemie blau, Biologie grün, Technik gelb, Okkultes grau"
         },
         "Wissen wird durch Würfel in vier verschiedenen Farben dargestellt. Für jede Figur, die du auf einen dieser Orte setzt, erhältst du Wissen der angegebenen Farbe und legst es in deine Gemächer (Quarters).",
@@ -417,6 +422,7 @@
         },
         "Jede Experimentkarte enthält drei wichtige Angaben: Kosten, Belohnung und Art. Die Kosten für ein Experiment stehen in der oberen linken Ecke und bestehen aus anderen Experimentstufen, Zutaten und Wissen. Die Belohnung für ein abgeschlossenes Experiment steht am unteren Rand und umfasst meist Siegpunkte, Zutaten, Wissen und – bei eindrucksvolleren Experimenten – auch Wahnsinn, Unheimlichkeit und die Aufmerksamkeit des Wütenden Mobs. Auf die Art eines Experiments beziehen sich manchmal Ereignisse der Geschichte und Fähigkeiten. Sie ist an einem Rahmen in der Farbe der jeweiligen Art von Wissen zu erkennen (Chemie, Biologie, Technik, Okkultes).",
         {
+          "image": "de/experiment-card",
           "alt": "Eine Experimentkarte: Kosten oben links, Titel oben, Art als Rahmen, Belohnung unten"
         },
         "**Um ein Experiment durchzuführen**, setze deine eigene Figur (Self), deinen Handlanger oder 2 Diener auf den Ort „Experiment durchführen (Perform Experiment)“ und bezahle alle Kosten aus der oberen linken Ecke des gewünschten Experiments an den Vorrat. Lege dann das abgeschlossene Experiment offen neben dein Anwesen und erhalte alle Belohnungen und/oder Strafen, die unten auf der Karte stehen."
@@ -446,6 +452,7 @@
           "example": [
             "Annette möchte ein Experiment der Stufe C abschließen. Sie setzt ihren Handlanger auf den Ort „Experiment durchführen (Perform Experiment)“. Dann deckt sie „The Mistake“ aus ihrer Hand auf. Dieses Experiment der Stufe C verlangt ein Zahnrad, ein Tier und 4 Wissen in Biologie. Zuerst prüft Annette ihre abgeschlossenen Experimente: Sie hat ein bewahrtes „B“-Experiment und hat in dieser Generation bereits ein „A“- und ein „B“-Experiment abgeschlossen. Sie erfüllt die Voraussetzungen! Annette bezahlt nun ein Zahnrad und ein Tier an den Vorrat. Außerdem bezahlt sie 2 grüne Biologiewürfel aus ihren Gemächern (Quarters). Auf der Tagebuchleiste für Biologie ist sie bereits ein Feld vorgerückt, daher zählt sie das dauerhafte Wissen als ihr drittes Wissen in Biologie. Und schließlich muss sie ein okkultes Wissen aus ihren Gemächern als JOKER-Wissen verwenden – dafür rückt sie auf der Wahnsinnsleiste ein Feld vor. Nun hat sie das Experiment abgeschlossen! Sie rückt auf der Wahnsinnsleiste und auf der Unheimlichkeitsleiste je ein Feld vor. Sie erhält eine Leiche und 10 VP. Da es die zweite Generation ist, erhält sie außerdem einen Bonus von 4 VP, wie auf dem „C“-Experiment angegeben."
           ],
+          "image": "de/experiment-example",
           "alt": "Was Annette für The Mistake bezahlt, was sie erhält und welche Experimente sie vorher abgeschlossen hat"
         }
       ],

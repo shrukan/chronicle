@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import type { AssetManifest, Glossary, GlossaryTranslation, Rules } from '@chronicle/engine';
+import type { AssetManifest, Glossary, GlossaryTranslation, RulesTranslation, Rules } from '@chronicle/engine';
 
 const content = new URL('../../../content/', import.meta.url);
 const read = <T>(file: string) => JSON.parse(readFileSync(new URL(file, content), 'utf8')) as T;
@@ -18,7 +18,9 @@ test('every picture of the rules exists, is described and is used', () => {
     s.body.flatMap((b) => (typeof b === 'object' && 'image' in b && b.image ? [b] : [])),
   );
   assert.deepEqual(used.filter((b) => !b.alt).map((b) => b.image), []);
-  const files = readdirSync(new URL('assets/rules/', content)).map((f) => f.replace('.webp', ''));
+  const files = readdirSync(new URL('assets/rules/', content))
+    .filter((f) => f.endsWith('.webp'))
+    .map((f) => f.replace('.webp', ''));
   assert.deepEqual([...new Set(used.map((b) => b.image!))].sort(), files.sort());
 });
 
@@ -42,4 +44,18 @@ test('every form of a glossary term belongs to one term only', () => {
     const forms = terms.flatMap((t) => [...t.term.split(', '), ...(t.forms ?? [])]);
     assert.deepEqual(forms.filter((f, i) => forms.indexOf(f) !== i), []);
   }
+});
+
+test('the German rules use every picture with German labels, in the place of its English one', () => {
+  const german = read<RulesTranslation>('rules.de.json').sections;
+  const used = sections.flatMap((s) =>
+    s.body.flatMap((b, i) => {
+      const own = german[s.id]?.body[i];
+      if (typeof own !== 'object' || !own.image) return [];
+      assert.equal(own.image, `de/${typeof b === 'object' && 'image' in b ? b.image : ''}`, s.id);
+      return [own.image];
+    }),
+  );
+  const files = readdirSync(new URL('assets/rules/de/', content)).map((f) => `de/${f.replace('.webp', '')}`);
+  assert.deepEqual([...new Set(used)].sort(), files.sort());
 });

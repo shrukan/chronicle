@@ -353,14 +353,15 @@ export interface Glossary {
 }
 
 /**
- * A translation of the rules (`rules.<lang>.json`): texts only, block by block; pictures, pages
- * and links stay in the English file. `from`: `textHash` of the English `[title, body]`.
+ * A translation of the rules (`rules.<lang>.json`): texts only, block by block; pages, links and
+ * pictures without labels of their own stay in the English file. `from`: `textHash` of the English `[title, body]`.
  */
 export interface RulesTranslation {
   chapters: string[];
   sections: Record<string, { title: string; body: RuleBlockText[]; from: string }>;
 }
-export type RuleBlockText = string | { list?: string[]; example?: string[]; alt?: string };
+/** `image`: a copy of the picture with translated labels (`de/knowledge`); otherwise the English one. */
+export type RuleBlockText = string | { list?: string[]; example?: string[]; image?: string; alt?: string };
 
 /** A translation of the glossary; `from`: `textHash` of the English `[term, text]`. */
 export interface GlossaryTranslation {

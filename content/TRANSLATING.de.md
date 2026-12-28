@@ -23,6 +23,8 @@ a place, a card or an action space**: „wenn jemand die Kirche (Church) besucht
 - In rules texts only, at the first mention on each page; not in titles or story text (the
   rulebook's own headings have them, for looking up).
 - The bracket is never inflected or pluralised: „zwei Ausbauten (Estate Upgrade)“.
+- Pictures show the English components as they are. Only labels the rulebook adds beside them are
+  translated: a copy in `assets/rules/de/`, named as `image` in `rules.de.json`.
 - Names of single cards, tiles and tokens (not kinds) and the scenario titles stay as printed.
 - A name follows the game's gothic tone („Lebenswerk“, not „Meisterwerk“); words the rules use all
   the time stay plain („Wissen“, „Zutat“).
