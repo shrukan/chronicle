@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, statSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { AssetManifest, Glossary, GlossaryTranslation, RulesTranslation, Rules } from '@chronicle/engine';
 
@@ -58,4 +58,9 @@ test('the German rules use every picture with German labels, in the place of its
   );
   const files = readdirSync(new URL('assets/rules/de/', content)).map((f) => `de/${f.replace('.webp', '')}`);
   assert.deepEqual([...new Set(used)].sort(), files.sort());
+});
+
+test('no picture or sound is an empty file', () => {
+  const files = readdirSync(new URL('assets/', content), { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
+  assert.deepEqual(files.filter((f) => !statSync(`${f.parentPath}/${f.name}`).size).map((f) => f.name), []);
 });
