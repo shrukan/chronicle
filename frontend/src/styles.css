@@ -234,4 +234,17 @@ body {
     color: var(--color-ink);
     font: inherit;
   }
+  /* An arrow of our own: the browser's sits tight against the edge, whatever the padding. */
+  .field select {
+    appearance: none;
+    padding-right: 2.4rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position:
+      right 1.3rem center,
+      right 0.95rem center;
+    background-size: 0.36rem 0.36rem;
+    background-repeat: no-repeat;
+  }
 }
