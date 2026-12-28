@@ -28,6 +28,7 @@ import { migrateSave } from '../utils/save-migration';
 import { titleKey } from '../utils/story-output';
 import { newSaveId, SAVE_VERSION, SaveStore, type GameSetup, type UndoStep } from './save-store';
 import { LANGUAGES, Settings } from './settings';
+import { TapGuard } from './tap-guard';
 
 /**
  * What became of continuing the saved game: `none` when there is none, `changed` when the story
@@ -43,9 +44,6 @@ export const NOT_RESUMED: Record<'changed' | 'newer', string> = {
 
 /** How many choices can be undone. */
 const UNDO_LIMIT = 10;
-/** How long after a page change a tap is taken for the second half of a double tap. */
-const TAP_GUARD_MS = 350;
-
 /**
  * The running game: loads the scenario, drives the story engine and saves progress after
  * every step. Also keeps the log book, records endings and plays voice-over and music.
@@ -53,6 +51,7 @@ const TAP_GUARD_MS = 350;
 @Injectable({ providedIn: 'root' })
 export class Game {
   private readonly saves = inject(SaveStore);
+  private readonly guard = inject(TapGuard);
   private readonly settings = inject(Settings);
   private readonly audio = inject(AudioPlayer);
 
@@ -108,8 +107,6 @@ export class Game {
    * another box is taken at once, and both show on one page (see `takeBoxesTogether`).
    */
   private carried: Out[] = [];
-  /** When the current page was shown (see `tap`). */
-  private shownAt = 0;
   /** Last state without an open prompt – what a reload resumes from. */
   private lastSafe?: StorySnapshot;
   /** States before the last choices, newest last. */
@@ -202,7 +199,7 @@ export class Game {
    * would otherwise also take the first link of the next page, unseen.
    */
   tap(link: number): void {
-    if (performance.now() - this.shownAt < TAP_GUARD_MS) return;
+    if (this.guard.tooSoon()) return;
     this.click(link);
   }
 
@@ -299,7 +296,7 @@ export class Game {
       this.error.set(undefined);
       // The engine reuses its output tree; hand the UI a copy so signals see a change.
       this.view.set({ ...view, output: structuredClone(view.output) });
-      this.shownAt = performance.now();
+      this.guard.restart();
       this.visit.set(story.history.length);
       const endOfRound = this.content()?.extras.endOfRound ?? {};
       this.roundsDone.set(roundsAfter(view.output, this.roundsDone(), endOfRound));

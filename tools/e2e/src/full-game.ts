@@ -161,6 +161,8 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
           roundRules = true;
           await checkRulesInWindow();
         }
+        // Taps right after a window opens are ignored as well (TapGuard).
+        await page.waitForTimeout(360);
         const shown = await dialog.elementHandle({ timeout: 2000 }).catch(() => null);
         if (/Secret (Bid|Vote)/.test(text)) {
           // The dialog may already be past its start (a countdown begun in the last round).

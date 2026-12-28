@@ -1,8 +1,11 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
+import { TapGuard } from '../../../core/services/tap-guard';
 import { Modal } from './modal';
 import { ModalStack } from './modal-stack';
 
-async function open(dismissable: boolean) {
+/** Opens a dialog; `rested`: long enough ago that a tap is meant for it. */
+async function open(dismissable: boolean, rested = true) {
   // jsdom has no modal dialogs.
   const proto = HTMLDialogElement.prototype;
   if (!('showModal' in proto))
@@ -19,6 +22,9 @@ async function open(dismissable: boolean) {
   let closed = 0;
   fixture.componentInstance.closed.subscribe(() => closed++);
   await fixture.whenStable();
+  const guard = TestBed.inject(TapGuard);
+  const tooSoon = vi.spyOn(guard, 'tooSoon');
+  if (rested) tooSoon.mockReturnValue(false);
   const dialog = (fixture.nativeElement as HTMLElement).querySelector('dialog')!;
   dialog.getBoundingClientRect = () => new DOMRect(100, 100, 200, 200);
   const at = (type: string, x: number) =>
@@ -29,6 +35,20 @@ async function open(dismissable: boolean) {
     press: (x: number) => at('pointerdown', x),
     release: (x: number) => at('click', x),
     closed: () => closed,
+    guard,
+    rest: () => tooSoon.mockReturnValue(false),
+    /** Clicks a button in the dialog; whether the click arrived. */
+    clickButton: () => {
+      const button = dialog.querySelector('button')!;
+      let clicked = false;
+      button.addEventListener('click', () => (clicked = true), { once: true });
+      button.click();
+      return clicked;
+    },
+    close: async () => {
+      fixture.componentRef.setInput('open', false);
+      await fixture.whenStable();
+    },
   };
 }
 
@@ -60,6 +80,20 @@ describe('Modal', () => {
     m.press(50);
     m.release(50);
     expect(m.closed()).toBe(0);
+  });
+
+  it('ignores the second half of the double tap that opened it', async () => {
+    const m = await open(false, false);
+    expect(m.clickButton()).toBe(false);
+    m.rest();
+    expect(m.clickButton()).toBe(true);
+  });
+
+  it('protects the page behind it when it closes', async () => {
+    const m = await open(false);
+    const restart = vi.spyOn(m.guard, 'restart');
+    await m.close();
+    expect(restart).toHaveBeenCalledOnce();
   });
 });
 
