@@ -41,9 +41,9 @@ export class RoundBar {
     label: slotLabel(i + 1),
   }));
   protected readonly label = computed(() => {
-    if (this.done() >= ROUNDS) return 'All rounds played';
+    if (this.done() >= ROUNDS) return $localize`All rounds played`;
     const { generation, round } = roundPosition(this.done() + 1);
-    return `Generation ${generationNumeral(generation)}, round ${round}`;
+    return $localize`Generation ${generationNumeral(generation)}:generation:, round ${round}:round:`;
   });
   protected readonly tube = computed(() => {
     const src = this.library.ui('progress-bar/mfw-progress-bar');

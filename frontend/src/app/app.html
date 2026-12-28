@@ -5,24 +5,24 @@
 <div class="theme-images" aria-hidden="true" [style.background-image]="themeImages"></div>
 @if (errors.last(); as error) {
   <aside class="update" role="alert">
-    <span>
+    <span i18n>
       Something went wrong in Chronicle –
       <a [href]="bugReport(error)" target="_blank" rel="noopener">report it ↗</a>.
     </span>
-    <button type="button" class="later" (click)="errors.last.set(undefined)">Close</button>
+    <button type="button" i18n class="later" (click)="errors.last.set(undefined)">Close</button>
   </aside>
 } @else if (update.ready()) {
   <aside class="update" role="status">
-    <span>
+    <span i18n>
       A new version of Chronicle is ready –
       <a routerLink="/whats-new">see what's new</a>.
     </span>
-    <button type="button" class="btn confirm" (click)="update.reload()">Reload</button>
-    <button type="button" class="later" (click)="update.ready.set(false)">Later</button>
+    <button i18n type="button" class="btn confirm" (click)="update.reload()">Reload</button>
+    <button type="button" i18n class="later" (click)="update.ready.set(false)">Later</button>
   </aside>
 }
 @if (showFooter()) {
-  <footer>
+  <footer i18n>
     Unofficial fan project · Story, art and music © Renegade Game Studios ·
     <a routerLink="/whats-new">Chronicle {{ version }} – what's new</a> ·
     <a routerLink="/about">About &amp; credits</a> ·

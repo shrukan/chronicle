@@ -1,6 +1,7 @@
-import { computed, Injectable, resource, signal } from '@angular/core';
-import type { Glossary, Rules } from '@chronicle/engine';
-import { glossaryChapter } from '../utils/rules';
+import { computed, inject, Injectable, resource, signal } from '@angular/core';
+import type { Glossary, GlossaryTranslation, Rules, RulesTranslation } from '@chronicle/engine';
+import { glossaryChapter, translateRules } from '../utils/rules';
+import { Settings } from './settings';
 
 async function json<T>(file: string, signal: AbortSignal): Promise<T> {
   const res = await fetch(`content/${file}`, { signal });
@@ -11,14 +12,27 @@ async function json<T>(file: string, signal: AbortSignal): Promise<T> {
 /** The rulebook's text; loaded when a page first needs it, offline from the app's cache. */
 @Injectable({ providedIn: 'root' })
 export class RulesStore {
+  private readonly settings = inject(Settings);
+
   private readonly file = resource({
-    loader: async ({ abortSignal }): Promise<Rules> => {
-      const [rules, glossary] = await Promise.all([
+    params: () => this.settings.language(),
+    loader: async ({ params: language, abortSignal }) => {
+      // Only the rulebook itself is needed; without the others it is in English, or shorter.
+      const optional = <T>(file: string) =>
+        json<T>(file, abortSignal).catch((): T | undefined => undefined);
+      const own = <T>(file: string) =>
+        language === 'en' ? undefined : optional<T>(`${file}.${language}.json`);
+      const [english, glossary, rules, terms] = await Promise.all([
         json<Rules>('rules.en.json', abortSignal),
-        // The rulebook can be read without it.
-        json<Glossary>('glossary.en.json', abortSignal).catch(() => undefined),
+        optional<Glossary>('glossary.en.json'),
+        own<RulesTranslation>('rules'),
+        own<GlossaryTranslation>('glossary'),
       ]);
-      return glossary ? { chapters: [...rules.chapters, glossaryChapter(glossary)] } : rules;
+      const { chapters } = rules ? translateRules(english, rules) : english;
+      return {
+        translated: !!rules,
+        chapters: glossary ? [...chapters, glossaryChapter(glossary, terms)] : chapters,
+      };
     },
   });
 
@@ -27,6 +41,7 @@ export class RulesStore {
 
   readonly chapters = computed(() => (this.file.hasValue() ? this.file.value().chapters : []));
   readonly sections = computed(() => this.chapters().flatMap((c) => c.sections));
+  readonly translated = computed(() => this.file.hasValue() && this.file.value().translated);
   readonly failed = computed(() => this.file.status() === 'error');
 
   retry(): void {

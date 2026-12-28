@@ -1,9 +1,13 @@
-import type { Scenario, ScenarioExtras, StringTable } from '@chronicle/engine';
+import type { Phrases, Scenario, ScenarioExtras, StringTable } from '@chronicle/engine';
 
 /** Everything the app needs to play one scenario (served from `/content/<id>/`). */
 export interface ScenarioContent {
   scenario: Scenario;
   strings: StringTable;
+  /** The English texts of a translation. */
+  source?: StringTable;
+  /** Translations of the words the story logic holds; none in English. */
+  phrases?: Phrases;
   extras: ScenarioExtras;
 }
 
@@ -32,4 +36,25 @@ export async function loadContent(id: ScenarioId, signal?: AbortSignal): Promise
     json<ScenarioExtras>(`${base}/extras.json`, signal),
   ]);
   return { scenario, strings, extras };
+}
+
+/**
+ * The content in another language: texts not translated yet stay English. The scenario itself is
+ * the same object, so a running game goes on with it.
+ */
+export async function translateContent(
+  id: ScenarioId,
+  english: ScenarioContent,
+  language: string,
+): Promise<ScenarioContent> {
+  const [strings, phrases] = await Promise.all([
+    json<StringTable>(`content/${id}/strings.${language}.json`),
+    json<Phrases>(`content/${id}/phrases.${language}.json`),
+  ]);
+  return {
+    ...english,
+    strings: { ...english.strings, ...strings },
+    source: english.strings,
+    phrases,
+  };
 }

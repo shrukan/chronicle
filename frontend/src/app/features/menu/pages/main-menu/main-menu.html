@@ -9,17 +9,18 @@
       <h1 class="heading">My Father's Work</h1>
     }
   </div>
-  <p class="sub">Chronicle · an unofficial companion app</p>
+  <p class="sub" i18n>Chronicle · an unofficial companion app</p>
 
   @if (whatsNew.unseen()) {
     <p class="updated" role="status">
-      <span>Chronicle has been updated to {{ whatsNew.version }}.</span>
-      <a routerLink="/whats-new">See what's new</a>
+      <span i18n>Chronicle has been updated to {{ whatsNew.version }}.</span>
+      <a routerLink="/whats-new" i18n>See what's new</a>
       <button
         type="button"
         class="dismiss"
         (click)="whatsNew.markSeen()"
         aria-label="Dismiss the update note"
+        i18n-aria-label
       >
         ×
       </button>
@@ -28,12 +29,12 @@
     <!-- Installed, Chronicle opens full screen, works offline and keeps its saves safe. -->
     <p class="updated" role="status">
       @if (hint === 'prompt') {
-        <span
+        <span i18n
           >Install Chronicle: it opens full screen, works offline and keeps your games safe.</span
         >
-        <button type="button" class="link" (click)="install.prompt()">Install</button>
+        <button type="button" class="link" (click)="install.prompt()" i18n>Install</button>
       } @else {
-        <span
+        <span i18n
           >Before your first game, tap Share → Add to Home Screen: your games stay safe there.</span
         >
       }
@@ -42,6 +43,7 @@
         class="dismiss"
         (click)="install.dismiss()"
         aria-label="Dismiss the install note"
+        i18n-aria-label
       >
         ×
       </button>
@@ -59,7 +61,7 @@
       {{ t('UI/MainMenu/Viewarea/GridButtons/NewGame/Text (TMP)', 'New game') }}
     </button>
     @if (saves.value()?.length) {
-      <a class="btn" routerLink="/saves">Saved games</a>
+      <a class="btn" routerLink="/saves" i18n>Saved games</a>
     }
     <button type="button" class="btn" (click)="settingsOpen.set(true)">
       {{ t('UI/MainMenu/Viewarea/GridButtons/Setting/Text (TMP)', 'Settings') }}
@@ -67,8 +69,8 @@
     <a class="btn" routerLink="/endings">{{
       t('UI/MainMenu/Viewarea/GridButtons/Endings/Text (TMP)', 'Endings')
     }}</a>
-    <a class="btn" routerLink="/rules">Rules</a>
-    <a class="btn" routerLink="/help">Help</a>
+    <a class="btn" routerLink="/rules" i18n>Rules</a>
+    <a class="btn" routerLink="/help" i18n>Help</a>
   </nav>
 </section>
 
@@ -77,6 +79,7 @@
   [dismissable]="true"
   (closed)="settingsOpen.set(false)"
   label="Settings"
+  i18n-label
 >
   <cr-settings-panel (done)="settingsOpen.set(false)" />
 </cr-modal>

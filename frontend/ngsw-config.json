@@ -11,6 +11,7 @@
           "/manifest.webmanifest",
           "/*.css",
           "/*.js",
+          "/i18n/*.json",
           "/content/assets/app-icon/**"
         ]
       }
@@ -33,9 +34,9 @@
       "resources": {
         "files": [
           "/content/*/*.json",
-          "/content/ui.en.json",
-          "/content/rules.en.json",
-          "/content/glossary.en.json",
+          "/content/ui.*.json",
+          "/content/rules.*.json",
+          "/content/glossary.*.json",
           "/content/changelog.md",
           "/content/assets/manifest.json",
           "/content/assets/voices.json",

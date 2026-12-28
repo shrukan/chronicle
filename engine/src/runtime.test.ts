@@ -250,6 +250,23 @@ describe('Story', () => {
     assert.deepEqual(seen, [true, false]);
   });
 
+  it('reports the pieces of a joined value, and adds numbers as before', () => {
+    const s = new Story(
+      scenario({
+        A: {
+          body: [
+            { t: 'set', var: 'who', value: { lit: 'Ada' } },
+            { t: 'text', key: 'a', kind: 'narrative', args: [{ op: '+', a: { op: '+', a: { lit: 'the heir ' }, b: { var: 'who' } }, b: { lit: '!' } }] },
+            { t: 'text', key: 'b', kind: 'narrative', args: [{ op: '+', a: { var: 'count' }, b: { lit: 2 } }] },
+          ],
+        },
+      }),
+    );
+    const [a, b] = s.start().output;
+    assert.deepEqual(a, { t: 'text', key: 'a', kind: 'narrative', args: ['the heir Ada!'], parts: [['the heir ', 'Ada', '!']] });
+    assert.deepEqual(b, { t: 'text', key: 'b', kind: 'narrative', args: ['2'] });
+  });
+
   it('includes other passages inline', () => {
     const s = new Story(
       scenario({

@@ -82,7 +82,9 @@ export class Endings {
                 '',
               )
             : passage,
-        date: reached[passage] ? new Date(reached[passage]).toLocaleDateString() : '',
+        date: reached[passage]
+          ? new Date(reached[passage]).toLocaleDateString(this.settings.dateLocale)
+          : '',
       };
     });
   });
@@ -98,9 +100,12 @@ export class Endings {
     const name = this.scenarioName();
     const total = this.endings().length;
     return [
-      { text: reachEnd || `Reach the end of ${name}.`, done: this.unlockedCount() > 0 },
       {
-        text: allEndings || `Complete all ${total} Endings in ${name}.`,
+        text: reachEnd || $localize`Reach the end of ${name}:scenario:.`,
+        done: this.unlockedCount() > 0,
+      },
+      {
+        text: allEndings || $localize`Complete all ${total}:count: Endings in ${name}:scenario:.`,
         done: total > 0 && this.unlockedCount() === total,
       },
     ];

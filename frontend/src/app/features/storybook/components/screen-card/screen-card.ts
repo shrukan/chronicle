@@ -33,7 +33,7 @@ type Screen = Extract<Out, { t: 'ui' }>;
 /** A text's sentences, one step each ("Remove all pieces. Return the cards." → two). */
 function sentences(text: string): string[] {
   return text
-    .split(/(?<=[.!?](?:\*\*)?)\s+(?=[A-Z*{])/)
+    .split(/(?<=[.!?](?:\*\*)?)\s+(?=[\p{Lu}*{])/u)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -53,6 +53,9 @@ export class ScreenCard implements OnInit, OnDestroy {
   private readonly audio = inject(AudioPlayer);
   readonly screen = input.required<Screen>();
 
+  protected readonly voteLabel = $localize`Secret vote`;
+  protected readonly bidLabel = $localize`Secret bid`;
+  protected readonly startVoting = $localize`Start Voting`;
   protected readonly dismissed = signal(false);
   protected readonly phase = signal<'ready' | 'countdown' | 'reveal'>('ready');
   protected readonly count = signal(3);
@@ -90,7 +93,7 @@ export class ScreenCard implements OnInit, OnDestroy {
   /** Values for the placeholders in the screen's text ({0} …). */
   protected readonly textArgs = computed(() => {
     const v = this.screen().args['textArgs'];
-    return Array.isArray(v) ? v.map(toText) : [];
+    return Array.isArray(v) ? this.game.args({ key: this.arg('text'), args: v.map(toText) }) : [];
   });
 
   /** The screen's own title (e.g. a special setup), or the original's "End of Generation". */

@@ -36,6 +36,7 @@ const ORIGINAL_VOICES = [
 @Injectable({ providedIn: 'root' })
 export class Library {
   private readonly settings = inject(Settings);
+  /** The screen texts in the chosen language; those not translated stay English. */
   readonly texts = signal<UiText>({});
   readonly assets = signal<AssetManifest | undefined>(undefined);
   private readonly generated = signal<GeneratedVoices>({ voices: {}, clips: {} });
@@ -47,7 +48,7 @@ export class Library {
       const voice = this.settings.voice();
       const original = ORIGINAL_VOICES.find((v) => v.value === voice);
       const voices = this.generated().voices;
-      if (original && !this.originalText() && Object.keys(voices).length)
+      if (original && this.voiced() && !this.originalText() && Object.keys(voices).length)
         this.settings.voice.set(
           original.standIn in voices ? original.standIn : Object.keys(voices)[0]!,
         );
@@ -59,16 +60,19 @@ export class Library {
     () => this.settings.language() === 'en' && this.settings.readingMode() === 'full',
   );
 
+  /** Voices only read English so far; in other languages nothing is read aloud. */
+  readonly voiced = computed(() => this.settings.language() === 'en');
+
   /** Every voice: the original recordings, then the generated voices. */
   readonly allVoices = computed(() => [
     ...ORIGINAL_VOICES.map((v) => ({
       value: v.value,
-      label: `${this.text(v.key, v.fallback)} (original)`,
+      label: `${this.text(v.key, v.fallback)} (${$localize`original`})`,
       original: true,
     })),
     ...Object.entries(this.generated().voices).map(([value, name]) => ({
       value,
-      label: `${name} (generated)`,
+      label: `${name} (${$localize`generated`})`,
       original: false,
     })),
   ]);
@@ -83,8 +87,14 @@ export class Library {
 
   load(): Promise<void> {
     this.loading ??= (async () => {
-      const [texts, assets, generated] = await Promise.all([
-        fetch(`${BASE}/ui.en.json`).then((r) => (r.ok ? (r.json() as Promise<UiText>) : {})),
+      const ui = (language: string) =>
+        fetch(`${BASE}/ui.${language}.json`).then((r) =>
+          r.ok ? (r.json() as Promise<UiText>) : {},
+        );
+      const language = this.settings.language();
+      const [english, translated, assets, generated] = await Promise.all([
+        ui('en'),
+        language === 'en' ? {} : ui(language),
         fetch(`${BASE}/assets/manifest.json`).then((r) =>
           r.ok ? (r.json() as Promise<AssetManifest>) : undefined,
         ),
@@ -92,7 +102,7 @@ export class Library {
           r.ok ? (r.json() as Promise<GeneratedVoices>) : undefined,
         ),
       ]);
-      this.texts.set(texts);
+      this.texts.set({ ...english, ...translated });
       this.assets.set(assets);
       if (generated) this.generated.set(generated);
     })();
@@ -134,6 +144,11 @@ export class Library {
     return this.url(this.assets()?.setup[name]);
   }
 
+  /** A picture with English words in it; none in other languages, which show their own text. */
+  lettering(key: string): string | undefined {
+    return this.settings.language() === 'en' ? this.ui(key) : undefined;
+  }
+
   /** UI art by its key in the manifest, e.g. `general/main-bg`. */
   ui(key: string): string | undefined {
     return this.url(this.assets()?.ui[key]);
@@ -157,6 +172,7 @@ export class Library {
    * original recordings only read the full text.
    */
   voiceOver(passage: string, voice: string, mode: ReadingMode): string | undefined {
+    if (!this.voiced()) return undefined;
     const generated = this.generated().clips[passage]?.[voice]?.[mode];
     const original =
       mode === 'full' && (voice === 'male' || voice === 'female')

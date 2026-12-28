@@ -46,6 +46,19 @@
   max-width: 100%;
   animation: emerge 1.2s ease-out;
 }
+/* The original's gold lettering, for languages its picture does not have. */
+.lettering {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(#e9b544, #c98a1b) text;
+  filter: drop-shadow(0 1px 1px #3a2208);
+}
 @keyframes emerge {
   from {
     opacity: 0;

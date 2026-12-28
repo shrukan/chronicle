@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { Install } from '../../../../core/services/install';
 import { Library } from '../../../../core/services/library';
+import { Settings } from '../../../../core/services/settings';
 import { RichText } from '../../../storybook/components/rich-text/rich-text';
 import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
 import { Tabs } from '../../../../shared/components/tabs/tabs';
@@ -33,87 +34,87 @@ const ORIGINAL = {
 /** Chronicle's own topics: what the original's help can't know about. Written for this app. */
 const PLAYING: Topic[] = [
   {
-    title: 'Passing the storybook',
-    text: 'When a page is for one player only, a screen asks you to hand the device over first. Only that player taps “Ready – show the page”.',
+    title: $localize`Passing the storybook`,
+    text: $localize`When a page is for one player only, a screen asks you to hand the device over first. Only that player taps “Ready – show the page”.`,
     picture: 'hand',
   },
   {
-    title: 'Log book',
-    text: 'Lists what has happened so far, page by page.',
+    title: $localize`Log book`,
+    text: $localize`Lists what has happened so far, page by page.`,
     picture: 'book',
   },
   {
-    title: 'Undo',
-    text: 'Takes back the last choice. It asks first: the page before may be another player’s secret.',
+    title: $localize`Undo`,
+    text: $localize`Takes back the last choice. It asks first: the page before may be another player’s secret.`,
     picture: 'undo',
   },
   {
-    title: 'Final scoring',
-    text: 'At the end, enter everyone’s score. When the leaders tie, Chronicle asks the tie-breakers right below and names the one that decided.',
+    title: $localize`Final scoring`,
+    text: $localize`At the end, enter everyone’s score. When the leaders tie, Chronicle asks the tie-breakers right below and names the one that decided.`,
     picture: 'crown',
   },
 ];
 
 const SAVES: Topic[] = [
   {
-    title: 'Saving',
-    text: 'The game saves after every step: close the app whenever you like and continue from the main menu.',
+    title: $localize`Saving`,
+    text: $localize`The game saves after every step: close the app whenever you like and continue from the main menu.`,
   },
   {
-    title: 'Saved games',
-    text: 'Several games can be kept side by side – a new game never replaces one. Find them under Saved games on the main menu, where you can also delete one.',
+    title: $localize`Saved games`,
+    text: $localize`Several games can be kept side by side – a new game never replaces one. Find them under Saved games on the main menu, where you can also delete one.`,
   },
   {
-    title: 'On this device',
-    text: 'Saves and settings stay in this browser on this device. Once loaded, Chronicle also works offline.',
+    title: $localize`On this device`,
+    text: $localize`Saves and settings stay in this browser on this device. Once loaded, Chronicle also works offline.`,
   },
 ];
 
 const SETTINGS: Topic[] = [
   {
-    title: 'Menu',
-    text: 'During a game it pauses the game – the play time stops too – and holds the settings below, Help and the way to the main menu. On the main menu, the same settings are under Settings.',
+    title: $localize`Menu`,
+    text: $localize`During a game it pauses the game – the play time stops too – and holds the settings below, Help and the way to the main menu. On the main menu, the same settings are under Settings.`,
     picture: 'menu',
   },
   {
-    title: 'Sound',
-    text: 'Turns all sound off and on at once; the volumes stay as they are. Music, effects and voice-over each have their own volume in the settings.',
+    title: $localize`Sound`,
+    text: $localize`Turns all sound off and on at once; the volumes stay as they are. Music, effects and voice-over each have their own volume in the settings.`,
     picture: 'sound',
   },
   {
-    title: 'Version of the story',
-    text: '**Original** is the story as it was written. **Easy** tells it in plain English, for players whose first language isn’t English; **Short** tells it in about a third of the words. Both are in beta. They change only the story – instructions and rules stay word for word – and a page without its own Easy or Short text shows the original. Switch at any time, also during a game.',
+    title: $localize`Version of the story`,
+    text: $localize`**Original** is the story as it was written. **Easy** tells it in plain English, for players whose first language isn’t English; **Short** tells it in about a third of the words. Both are in beta. They change only the story – instructions and rules stay word for word – and a page without its own Easy or Short text shows the original. Switch at any time, also during a game.`,
     picture: 'versions',
   },
   {
-    title: 'Narrator',
-    text: 'Some pages are read aloud. The original recordings read only the original text; the generated voices also read Easy and Short.',
+    title: $localize`Narrator`,
+    text: $localize`Some pages are read aloud. The original recordings read only the original text; the generated voices also read Easy and Short.`,
   },
   {
-    title: 'Language',
-    text: 'Chronicle is in English for now; more languages may follow.',
+    title: $localize`Language`,
+    text: $localize`The app and the story in English or, in beta, in German; what is not translated yet shows in English. Where you need to find something on the table, its printed English name is added; the glossary in the rules lists all of them. Pages are read aloud in English only.`,
   },
   {
-    title: 'Paper',
-    text: 'Light or dark paper; Automatic follows your device.',
+    title: $localize`Paper`,
+    text: $localize`Light or dark paper; Automatic follows your device.`,
   },
   {
-    title: 'Your device’s Back button',
-    text: 'It closes an open window, as does a tap outside it. Windows that need an answer, such as a hand-over, stay.',
+    title: $localize`Your device’s Back button`,
+    text: $localize`It closes an open window, as does a tap outside it. Windows that need an answer, such as a hand-over, stay.`,
   },
 ];
 
 /** Installing, step by step on each kind of device. */
 const INSTALL_STEPS = [
-  '**Android:** in the browser’s menu, choose *Install app* or *Add to home screen*.',
-  '**iPhone and iPad:** tap Share, then *Add to Home Screen* – before your first game: the installed app keeps its own saves, separate from Safari’s.',
-  '**Computer:** Chrome and Edge show an install button in the address bar; Safari on a Mac: File → *Add to Dock*.',
+  $localize`**Android:** in the browser’s menu, choose *Install app* or *Add to home screen*.`,
+  $localize`**iPhone and iPad:** tap Share, then *Add to Home Screen* – before your first game: the installed app keeps its own saves, separate from Safari’s.`,
+  $localize`**Computer:** Chrome and Edge show an install button in the address bar; Safari on a Mac: File → *Add to Dock*.`,
 ].join('\n');
 
 const TABS = [
-  { id: 'playing', label: 'Playing' },
-  { id: 'install', label: 'Install & saves' },
-  { id: 'settings', label: 'Settings' },
+  { id: 'playing', label: $localize`Playing` },
+  { id: 'install', label: $localize`Install & saves` },
+  { id: 'settings', label: $localize`Settings` },
 ];
 
 /**
@@ -130,6 +131,8 @@ const TABS = [
 })
 export class Help {
   protected readonly library = inject(Library);
+  /** Only English has the Easy version. */
+  protected readonly easy = inject(Settings).language() === 'en';
   protected readonly install = inject(Install);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
@@ -145,12 +148,12 @@ export class Help {
     this.original(
       ORIGINAL.storyActions,
       'panel',
-      'In Chronicle, the actions of a location are panels: tap the whole panel when the game says so.',
+      $localize`In Chronicle, the actions of a location are panels: tap the whole panel when the game says so.`,
     ),
     this.original(
       ORIGINAL.endOfRound,
       'rounds',
-      'In Chronicle, that link is the plate below a location’s actions. The bar at the top shows the round.',
+      $localize`In Chronicle, that link is the plate below a location’s actions. The bar at the top shows the round.`,
     ),
     ...PLAYING,
   ]);

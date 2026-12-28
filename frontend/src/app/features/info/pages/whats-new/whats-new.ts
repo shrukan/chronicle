@@ -8,6 +8,7 @@ import {
   untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Settings } from '../../../../core/services/settings';
 import { AppUpdate } from '../../../../core/services/app-update';
 import { bugReportUrl, REPOSITORY } from '../../../../core/utils/bug-report';
 import { compareVersions, WhatsNew as Notes } from '../../../../core/services/whats-new';
@@ -26,8 +27,10 @@ import { compareVersions, WhatsNew as Notes } from '../../../../core/services/wh
 export class WhatsNew {
   protected readonly notes = inject(Notes);
   protected readonly update = inject(AppUpdate);
+  private readonly settings = inject(Settings);
   /** Asked for each time the page opens; nothing when offline. */
   protected readonly upcoming = resource({ loader: () => this.notes.upcoming() });
+  protected readonly newForYou = $localize`New for you`;
   protected readonly releases = `${REPOSITORY}/releases`;
   protected readonly bugReport = bugReportUrl({ where: "What's new" });
 
@@ -46,6 +49,8 @@ export class WhatsNew {
   }
 
   protected date(iso: string): string {
-    return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { dateStyle: 'long' });
+    return new Date(`${iso}T12:00:00`).toLocaleDateString(this.settings.dateLocale, {
+      dateStyle: 'long',
+    });
   }
 }

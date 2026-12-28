@@ -23,7 +23,7 @@
     }
 
     @case ('players') {
-      <h1 class="heading">Players</h1>
+      <h1 class="heading" i18n>Players</h1>
       <p>
         {{
           t(
@@ -140,14 +140,18 @@
               <img [src]="src" alt="" />
             }
             <strong>{{ t(s.titleKey, s.title) }}</strong>
-            <span>{{ s.available ? t(s.detailsKey) : 'Coming later' }}</span>
+            @if (s.available) {
+              <span>{{ t(s.detailsKey) }}</span>
+            } @else {
+              <span i18n>Coming later</span>
+            }
           </button>
         }
       </div>
     }
   }
 
-  @if (step() !== 'voice') {
-    <button type="button" class="back" (click)="back()">‹ Back</button>
+  @if (step() !== firstStep) {
+    <button type="button" class="back" (click)="back()" i18n>‹ Back</button>
   }
 </section>

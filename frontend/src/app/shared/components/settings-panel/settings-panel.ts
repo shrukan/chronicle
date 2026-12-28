@@ -33,15 +33,12 @@ export class SettingsPanel {
   );
 
   protected setLanguage(code: string): void {
-    this.settings.language.set(code);
-    // A version the new language lacks falls back to the original.
-    if (!this.versions().some((v) => v.mode === this.settings.readingMode()))
-      this.settings.readingMode.set('full');
+    this.settings.switchLanguage(code);
   }
   protected readonly themes: { value: Theme; label: string }[] = [
-    { value: 'auto', label: 'Automatic' },
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
+    { value: 'auto', label: $localize`Automatic` },
+    { value: 'light', label: $localize`Light` },
+    { value: 'dark', label: $localize`Dark` },
   ];
   protected readonly sliders = [
     {
@@ -49,12 +46,17 @@ export class SettingsPanel {
       fallback: 'Music',
       value: this.settings.music,
     },
-    { key: '', fallback: 'Sound effects', value: this.settings.effects },
-    {
-      key: 'UI/MainMenu/Viewarea/Settings UI/Settings Panel/Panel/Voice',
-      fallback: 'Voice',
-      value: this.settings.voiceOver,
-    },
+    { key: '', fallback: $localize`Sound effects`, value: this.settings.effects },
+    // Nothing is read aloud in the other languages yet.
+    ...(this.library.voiced()
+      ? [
+          {
+            key: 'UI/MainMenu/Viewarea/Settings UI/Settings Panel/Panel/Voice',
+            fallback: 'Voice',
+            value: this.settings.voiceOver,
+          },
+        ]
+      : []),
   ];
 
   protected t(key: string, fallback: string): string {

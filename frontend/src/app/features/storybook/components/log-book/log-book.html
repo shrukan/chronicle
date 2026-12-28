@@ -1,4 +1,4 @@
-<h2 class="heading">Log Book</h2>
+<h2 class="heading" i18n>Log Book</h2>
 @if (entries().length) {
   <ol class="entries" [start]="page() * perPage + 1">
     @for (e of visible(); track e.passage + $index) {
@@ -16,6 +16,7 @@
       [disabled]="page() === 0"
       (click)="page.set(page() - 1)"
       aria-label="Previous page"
+      i18n-aria-label
     >
       @if (library.ui('log-book/previous-page-arrow'); as src) {
         <img [src]="src" alt="" />
@@ -30,6 +31,7 @@
       [disabled]="page() + 1 >= pages()"
       (click)="page.set(page() + 1)"
       aria-label="Next page"
+      i18n-aria-label
     >
       @if (library.ui('log-book/next-page-arrow'); as src) {
         <img [src]="src" alt="" />
@@ -39,8 +41,8 @@
     </button>
   </nav>
 } @else {
-  <p class="empty">Nothing recorded yet.</p>
+  <p class="empty" i18n>Nothing recorded yet.</p>
 }
 <div class="actions">
-  <button crAutofocus type="button" class="btn" (click)="done.emit()">Close</button>
+  <button crAutofocus type="button" class="btn" (click)="done.emit()" i18n>Close</button>
 </div>

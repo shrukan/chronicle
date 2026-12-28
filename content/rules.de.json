@@ -1,0 +1,607 @@
+{
+  "chapters": [
+    "Das Spiel",
+    "Dein Zug",
+    "Stadt",
+    "Leisten für Wütenden Mob, Unheimlichkeit und Wahnsinn",
+    "Aktionen auf dem Anwesen",
+    "Experimente",
+    "Abschlüsse und Wertung",
+    "Häufige Fragen"
+  ],
+  "sections": {
+    "gameplay": {
+      "title": "Spielablauf",
+      "body": [
+        "*My Father’s Work* erstreckt sich über drei **Generationen**. Jede Generation besteht aus drei **Runden**, die für die frühen, mittleren und späten Jahre deines Lebens stehen. In jeder Runde wählt ihr reihum im Uhrzeigersinn je eine einzelne Aktion und führt sie aus. Dazu setzt du eine oder mehrere deiner Figuren (Diener, Handlanger und deine eigene Figur (Self)) auf einen einzelnen Ort in der Stadt oder auf deinem Anwesen und führst diese Aktion sofort aus. Wenn du keine Aktionen mehr ausführen kannst oder möchtest, musst du „passen“. Eine Runde endet, sobald alle gepasst haben.",
+        "Nach drei Generationen ist das Spiel vorbei und die Punkte werden zusammengezählt. Wer die meisten Punkte hat, gewinnt. Wichtig für alle, die das Spiel neu lernen: Ressourcen und Geld werden **nicht** von Generation zu Generation mitgenommen (siehe „Ende einer Generation“ auf Seite 22). Auch alle gemeinsamen Leisten auf dem Spielplan – außer der Punkteleiste – werden zurückgesetzt. Lass dich also nicht entmutigen, wenn dich eine Generation mittellos und vom Wütenden Mob verstoßen zurücklässt: Jede Generation ist ein Neuanfang, und die Dorfbewohner sind sehr leichtgläubig.",
+        {
+          "example": [
+            "Eine Generation läuft so ab:\nBeginn der Generation\nRunde 1 – Frühe Jahre\nRunde 2 – Mittlere Jahre\nRunde 3 – Späte Jahre\nEnde der Generation"
+          ]
+        }
+      ],
+      "from": "3292e0c5"
+    },
+    "storybook": {
+      "title": "Das Geschichtenbuch befragen",
+      "body": [
+        "Am Ende jeder Runde und jeder Generation müsst ihr die Geschichtenbuch-App befragen und alle Aufgaben erledigen, die das Szenario verlangt, bevor ihr die nächste Runde vorbereitet. Meist gehört dazu, Gegenstände aus der Szenario-Schachtel zu holen und ins Spiel zu bringen. Manchmal nennt die Geschichte einen Grund für diese Gegenstände, manchmal nicht. Tippt einfach auf die passende Schaltfläche, um die Geschichte voranzubringen, und führt alle verlangten Aktionen aus.",
+        "Wenn ihr das Symbol {icon:StorybookToken} auf einem Ort in der Stadt, einer Karte oder einem Geschichtenbuch-Marker seht, könnt ihr eine besondere Geschichtenbuch-Aktion ausführen. Tippt dafür in der App auf die passende Schaltfläche.",
+        {
+          "example": [
+            "Das Geschichtenbuch kann einzelnen Spielern geheime Nachrichten oder Entscheidungen geben, die nur sie lesen sollen. Haltet euch genau an die Anweisungen des Geschichtenbuchs. Es liegt immer an dieser Person, welche Informationen sie mit der Gruppe teilt und welche nicht."
+          ]
+        },
+        "Wenn nichts anderes angegeben ist, sollte das Geschichtenbuch während des Spiels für alle sichtbar sein, da es wichtige Anweisungen für den Aufbau oder Boni für bestimmte Aktionen enthalten kann. Es kann sogar geheime Nachrichten für einzelne Spieler bereithalten oder manche Spielregeln ändern! Regeln im Geschichtenbuch haben Vorrang vor allen Regeln in diesem Regelbuch und müssen immer so befolgt werden, wie sie dort stehen."
+      ],
+      "from": "7df2ea45"
+    },
+    "start-of-generation": {
+      "title": "Beginn einer Generation",
+      "body": [
+        "*Befragt das Geschichtenbuch, danach:*",
+        "Zu Beginn jeder Generation ziehen alle Spieler je ein Experiment vom A-Stapel, vom B-Stapel und vom C-Stapel. Diese drei Karten bilden ihre Starthand.",
+        {
+          "alt": "Je ein Experiment vom A-, B- und C-Stapel"
+        },
+        "Danach nutzen alle Spieler ihre Fähigkeiten für den Beginn der Generation und erleiden alle Strafen ihrer Ausbauten (Estate Upgrade). Manche Ausbauten (mit einem Rahmen aus rissigem Stein) geben Strafen an, die zu Beginn jeder Generation erlitten werden müssen.",
+        {
+          "example": [
+            "Alle beginnen das Spiel mit einem Lagerschuppen (Storage Shed). Durch ihn erhalten sie eine Ressource ihrer Wahl. Eine „Ressource“ kann ein Wissenswürfel, eine Zutat oder sogar Geld sein."
+          ]
+        },
+        {
+          "example": [
+            "Wenn auf einem Ausbau eine Strafe steht, musst du diese Strafe auch zu Beginn jeder Generation erleiden. Hast du zum Beispiel einen Dungeon, erhältst du zu Beginn jeder Generation 1 Unheimlichkeit und 1 Wahnsinn."
+          ]
+        }
+      ],
+      "from": "0f3e94fa"
+    },
+    "start-of-round": {
+      "title": "Beginn einer Runde",
+      "body": [
+        "*Befragt das Geschichtenbuch, danach:*",
+        "Wie bereits erwähnt, hat jede Generation drei Runden. Die App merkt sich die aktuelle Runde und Generation und erinnert euch, wenn ihr das Ende einer Generation erreicht.",
+        "Zu Beginn jeder Runde ziehen alle Spieler je ein Experiment vom Stapel ihrer Wahl.",
+        "Danach erhalten alle Spieler je **$3** aus dem Vorrat."
+      ],
+      "from": "000d3ce9"
+    },
+    "round-structure": {
+      "title": "Ablauf einer Runde",
+      "body": [
+        "Beginnend mit dem Startspieler führt jede Person in ihrem Zug **eine** Aktion aus, dann geht es im Uhrzeigersinn mit der nächsten Person weiter. Eine Aktion besteht darin, eine oder mehrere Figuren auf einen einzelnen Ort zu setzen und den dort gezeigten Vorteil **und** die Strafen zu erhalten. Wer keine Figuren mehr für eine Aktion hat, **muss** passen. Wer gepasst hat, darf in dieser Runde keine weiteren Aktionen ausführen. Sobald alle gepasst haben, endet die Runde."
+      ],
+      "from": "bc9ce5f2"
+    },
+    "your-turn": {
+      "title": "Dein Zug",
+      "body": [
+        "In deinem Zug wählst du eine oder mehrere Figuren aus deinen Gemächern (Quarters), setzt sie auf einen einzelnen Ort in der **Stadt** oder auf deinem **Anwesen** und führst den Effekt dieses Ortes sofort aus. Du darfst mehrere Figuren derselben Art auf einen Ort setzen und erhältst den Effekt für jede gesetzte Figur.",
+        {
+          "example": [
+            "Annette setzt einen Diener auf den Park. Da sie als Erste eine Figur dorthin setzt, bezahlt sie nichts an den Vorrat, erhält eine Chemikalie und beendet ihren Zug."
+          ],
+          "alt": "Ein Diener auf dem Park, der eine Chemikalie bringt"
+        },
+        "Du darfst Figuren auf einen Ort setzen, der bereits besetzt ist:",
+        "Wenn auf einem **Ort in der Stadt** bereits Figuren **irgendeines** Spielers stehen (auch deine eigenen), musst du **als zusätzliche Kosten $1 an den Vorrat bezahlen**. Dafür bezahlst du nie mehr als insgesamt $1, egal wie viele Figuren an dem Ort stehen oder wie viele Figuren du gleichzeitig setzt.",
+        "Figuren auf einen Ort auf deinem Anwesen zu setzen, verursacht nie zusätzliche Kosten, auch wenn dort bereits andere Figuren stehen. Du darfst aber in jedem Zug nur eine Aktion auf dem Anwesen ausführen.",
+        {
+          "example": [
+            "Annette möchte in ihrem Zug 2 Zahnräder sammeln, doch John hat seine eigene Figur (Self) bereits auf die Schmiede (Blacksmith) gesetzt. Annette setzt zwei Diener auf die Schmiede und bezahlt $1 an den Vorrat. Sie führt die Fähigkeit der Schmiede zweimal aus und erhält 2 Zahnräder."
+          ],
+          "alt": "Zwei Diener auf der besetzten Schmiede (Blacksmith) für $1, was 2 Zahnräder bringt"
+        }
+      ],
+      "from": "c677c243"
+    },
+    "pieces": {
+      "title": "Die verschiedenen Arten von Figuren",
+      "body": [
+        "Du hast drei Arten von Figuren, mit denen du Aktionen ausführen kannst. Jede Art hat einen eigenen Umriss und funktioniert anders. Zu Beginn des Spiels und jeder Generation hast du nur deinen Ehepartner (der wie ein Diener funktioniert), einen Handlanger und deine eigene Figur (Self)."
+      ],
+      "from": "aa24744d"
+    },
+    "servants": {
+      "title": "Diener (und Ehepartner)",
+      "body": [
+        "Eine runde Figur steht für einen Diener. Diener sind ahnungslose Arbeiter, die hauptsächlich Aktionen in der Stadt ausführen. Die runde Figur mit Zacken steht für deinen Ehepartner. *Dein Ehepartner funktioniert genau wie jeder andere Diener, aber manchmal beziehen sich Effekte der Geschichte oder des Spiels ausdrücklich auf diese Figur.*",
+        {
+          "alt": "Die Dienerkosten von Wissen festhalten (Record Knowledge): ein Diener"
+        },
+        "Du darfst deine Diener auch auf Orte auf deinem Anwesen setzen. Dabei können sie jedoch vom Grauen überwältigt und am Ende der Runde nach Verschollen (Lost) geschickt werden. Beachte die Dienerkosten in der oberen Ecke der Aktion „Wissen festhalten (Record Knowledge)“. Ein Diener, der für „Wissen festhalten“ eingesetzt wird, sieht zu viel und wird **am Ende** der Runde auf Verschollen zurückgestellt.",
+        {
+          "alt": "Die Dienerkosten von Experiment durchführen (Perform Experiment): zwei Diener"
+        },
+        "Ebenso braucht die Aktion „Experiment durchführen (Perform Experiment)“ 2 Diener, und beide Diener werden am Ende der Runde auf Verschollen zurückgestellt.",
+        {
+          "example": [
+            "Eine verschollene Figur kann in einer späteren Runde wieder gekauft werden. Du kannst also deinen Ehepartner zurückbekommen, wenn du genug Geld hast – ganz wie im echten Leben."
+          ]
+        }
+      ],
+      "from": "d3d8e3a3"
+    },
+    "caretaker": {
+      "title": "Handlanger",
+      "body": [
+        "Eine quadratische Figur steht für einen Handlanger. Diese verdorbenen Kreaturen sind zu monströs, um sich in der Öffentlichkeit zu zeigen, und dürfen **nur** Aktionen auf dem **Anwesen** ausführen. Dafür erleiden sie dabei keine Strafen."
+      ],
+      "from": "a5f7a4bc"
+    },
+    "self": {
+      "title": "Eigene Figur (Self)",
+      "body": [
+        "Deine eigene Figur (Self) steht für **dich**. Du darfst sie in der Stadt oder auf deinem Anwesen einsetzen und beide Arten von Aktionen damit ausführen.",
+        "Wenn du deine eigene Figur für eine Aktion in der Stadt einsetzt, führst du diese Aktion **zweimal** aus und bezahlst die Strafe von $1 **nicht**, falls an diesem Ort bereits andere Figuren stehen. Manche Orte sind mit dem **Symbol „kein Bonus für die eigene Figur“** (×1) markiert. An diesen Orten darfst du die Aktion nur **einmal** ausführen, wenn du deine eigene Figur dorthin setzt.",
+        {
+          "example": [
+            "Manche Orte in der Stadt sind mit dem Symbol „kein Bonus für die eigene Figur“ markiert. Wenn deine eigene Figur diese Orte besucht, darf die angegebene Fähigkeit nur einmal statt zweimal ausgeführt werden."
+          ],
+          "alt": "Die Kirche (Church) mit dem Symbol „kein Bonus für die eigene Figur“ neben ihrem Namen: nur einmal nutzbar"
+        }
+      ],
+      "from": "5026c7b7"
+    },
+    "free-actions": {
+      "title": "„Freie“ Aktionen",
+      "body": [
+        "Manchmal bietet eine Fähigkeit eine „freie Aktion“. Eine freie Aktion ist eine Fähigkeit, die du jederzeit in deinem Zug zusätzlich zu deiner normalen Aktion nutzen darfst. „Frei“ heißt aber nicht kostenlos: Du musst trotzdem alle Kosten und Strafen der Aktion bezahlen, um sie auszuführen."
+      ],
+      "from": "57fe59b5"
+    },
+    "penalty-locations": {
+      "title": "Orte mit Unheimlichkeit, Wahnsinn und Wütendem Mob",
+      "body": [
+        "Manche Orte in der Stadt haben einen dunkleren Hintergrund mit Zacken und Strafsymbole auf dem Rand. Das kennzeichnet einen Ort, den die Stadtbewohner für verdächtig halten. Wenn du Figuren auf einen solchen Ort setzt, musst du auch die angegebene Strafe (oder Strafen) erleiden. Wenn du Wahnsinn oder Unheimlichkeit erhältst, bewege deinen Marker auf der passenden Leiste ein Feld **nach rechts**. Wenn du den Mob erzürnst, bewege den Mob-Marker ein Feld **nach links**. Egal wie viele Figuren du für eine einzelne Aktion setzt, du erleidest die Strafe nur **einmal pro Zug**. Deine eigene Figur (Self) erlaubt dir zum Beispiel, den Effekt eines Ortes zweimal zu nutzen, du erhältst den Nachteil aber nur einmal.",
+        {
+          "example": [
+            "John möchte 2 Leichen vom Friedhof (Cemetery) sammeln. Annette hat dort bereits einen Diener gesetzt. John beschließt, seine eigene Figur dorthin zu setzen. Er sammelt 2 Leichen vom Friedhof und muss den zusätzlichen $1 nicht bezahlen (weil er seine eigene Figur setzt). Danach erleidet er die Strafe für diesen Ort – 1 Unheimlichkeit und 1 Wütender Mob – nur einmal."
+          ],
+          "alt": "Eine eigene Figur (Self) auf dem besetzten Friedhof (Cemetery) bringt 2 Leichen, 1 Unheimlichkeit und 1 Wütenden Mob"
+        }
+      ],
+      "from": "24f1871f"
+    },
+    "town-actions": {
+      "title": "Aktionen in der Stadt",
+      "body": [
+        "Je nach Szenario können sich Anordnung und Funktion der Orte in der Stadt ändern. Hier ist ein grundlegender Überblick über die häufigsten Gebäude und ihre Fähigkeiten:"
+      ],
+      "from": "aa6688d0"
+    },
+    "resources": {
+      "title": "Ressourcen",
+      "body": [
+        "In *My Father’s Work* gibt es zwei Hauptarten von Ressourcen: Zutaten und Wissen. Beide sind unverzichtbar, um Experimente abzuschließen, und ihr erhaltet sie an verschiedenen Orten in der Stadt und auch durch abgeschlossene Experimente.",
+        {
+          "alt": "Die Zutaten: Chemikalie, Tier, Zahnrad und Leiche"
+        },
+        {
+          "alt": "Die Wissenswürfel: Chemie blau, Biologie grün, Technik gelb, Okkultes grau"
+        },
+        {
+          "example": [
+            "Alle beginnen das Spiel mit einem Lagerschuppen (Storage Shed). Durch ihn erhalten sie eine Ressource ihrer Wahl. Eine „Ressource“ kann ein Wissenswürfel, eine Zutat oder sogar Geld sein."
+          ]
+        }
+      ],
+      "from": "ee96aea8"
+    },
+    "ingredients": {
+      "title": "Zutaten – Park, Schmiede (Blacksmith), Friedhof (Cemetery), Bauernmarkt (Farmer’s Market)",
+      "body": [
+        {
+          "alt": "Die Zutaten: Chemikalie, Tier, Zahnrad und Leiche"
+        },
+        "Das sind die häufigsten Arten von Orten im Spiel. Für jede Figur, die du auf einen dieser Orte setzt, erhältst du die angegebene Zutat und legst sie in deine Gemächer (Quarters). Orte können mehrere Zutaten bringen. Für jede Figur, die du dorthin setzt, erhältst du immer den vollen angegebenen Vorteil."
+      ],
+      "from": "a619dbb5"
+    },
+    "knowledge": {
+      "title": "Wissen – Fahrende Karawane (Traveling Caravan), Bibliothek (Library)",
+      "body": [
+        {
+          "alt": "Die Wissenswürfel: Chemie blau, Biologie grün, Technik gelb, Okkultes grau"
+        },
+        "Wissen wird durch Würfel in vier verschiedenen Farben dargestellt. Für jede Figur, die du auf einen dieser Orte setzt, erhältst du Wissen der angegebenen Farbe und legst es in deine Gemächer (Quarters).",
+        {
+          "example": [
+            "Orte können zwar Wissen bringen, am verlässlichsten erhältst du Wissen aber, indem du Experimente der Stufe A abschließt. Experimente der Stufe A bringen dir immer Wissen als Belohnung."
+          ]
+        },
+        {
+          "alt": "Die Bibliothek (Library): Wissen in Biologie, Chemie oder Technik"
+        },
+        "Bei manchen Orten, wie der Bibliothek (Library), steht ein Schrägstrich zwischen den Belohnungen. Das heißt, dass du einen der angegebenen Vorteile deiner Wahl erhältst. *Wenn du den Ort mehr als einmal nutzt (zum Beispiel, indem du mehrere Figuren setzt), darfst du bei jeder Nutzung denselben oder einen anderen Vorteil wählen.*"
+      ],
+      "from": "3e23d1fe"
+    },
+    "laborers-union": {
+      "title": "Arbeitergewerkschaft (Laborer’s Union)",
+      "body": [
+        {
+          "alt": "Die Arbeitergewerkschaft (Laborer’s Union): Bezahle, um einen Diener zu erhalten"
+        },
+        "Die Arbeitergewerkschaft (Laborer’s Union) kann je nach Szenario anders aussehen, bringt dir aber immer einen neuen Diener. Bezahle alle angegebenen Kosten, nimm einen Diener deiner Farbe aus Verschollen (Lost) und stelle ihn in deine Gemächer (Quarters). *Du kannst nur Figuren aus Verschollen und nur Figuren in deiner Farbe erhalten. Sind dort keine verfügbar, kannst du diese Aktion nicht ausführen.* So erhaltene Diener dürfen später in derselben Spielrunde eingesetzt werden. Wenn nichts anderes angegeben ist, kehren Diener (und alle anderen Figuren) am Ende jeder Runde in deine Gemächer zurück, um erneut eingesetzt zu werden, und am Ende der Generation nach Verschollen.",
+        "Manchmal steht bei der Arbeitergewerkschaft ein **Unendlichkeitssymbol** (∞) über der Fähigkeit. Das bedeutet, dass du diese Aktion mit einem einzigen Einsatz so oft ausführen darfst, wie du möchtest (und bezahlen kannst)."
+      ],
+      "from": "0229774b"
+    },
+    "builders-office": {
+      "title": "Baubüro (Builder’s Office)",
+      "body": [
+        {
+          "alt": "Ein Ausbau-Plättchen (Estate Upgrade) mit seinen Kosten in der unteren Ecke"
+        },
+        "Wenn du eine Figur auf diesen Ort setzt, darfst du eines der vier Ausbau-Plättchen (Estate Upgrade) auf dem Spielplan kaufen. Bezahle dafür die Kosten (in $), die im Kreis unten auf dem Plättchen stehen. Lege das Plättchen auf den ersten leeren Bauplatz deines Anwesens, von links nach rechts. Führe danach alle Strafen auf dem Plättchen aus. Die angegebene Fähigkeit ist sofort nutzbar. Wenn ein Ausbau aus der Auslage genommen wird, schiebt sofort die anderen Plättchen beim Baubüro (Builder’s Office) nach unten, um Lücken zu füllen, und legt ein neu gezogenes Plättchen auf das erste Feld.",
+        "Du darfst nicht mehr als einen Ausbau mit demselben Namen bauen. Am Ende des Spiels ist jeder Ausbau auf deinem Anwesen 1 VP wert."
+      ],
+      "from": "d79be397"
+    },
+    "estate-upgrades": {
+      "title": "Ausbauten (Estate Upgrade) bauen",
+      "body": [
+        "Dein Anwesen hat Bauplätze für acht Ausbauten (Estate Upgrade). Wenn du einen Ausbau kaufst, musst du ihn auf den nächsten freien Bauplatz legen, von links nach rechts. Die ersten drei Bauplätze kosten kein zusätzliches $. Auf jedem weiteren Bauplatz steht jedoch ein Betrag in $, den du bezahlen musst, um das Plättchen zu legen (zusätzlich zu den Kosten des Ausbaus).",
+        {
+          "alt": "Die Bauplätze nach den ersten drei kosten $1 oder $2"
+        },
+        "Wenn deine ersten drei Bauplätze voll sind und du einen Ausbau erhältst, **musst** du entweder das auf dem nächsten freien Bauplatz angegebene $ ausgeben, um dein Anwesen um das nächste Feld zu erweitern (immer von links nach rechts), **ODER** einen Ausbau von deinem Anwesen ablegen und den neuen Ausbau auf diesem Bauplatz bauen. Das abgelegte Plättchen kommt zurück in die Spielschachtel. Du musst von links nach rechts erweitern: Du darfst nicht zuerst auf einem teureren Bauplatz bauen.",
+        "Bei Ausbauten mit Strafen für Wahnsinn oder Unheimlichkeit (mit einem Rahmen aus rissigem Stein) musst du die Strafe erleiden, **wenn du das Plättchen kaufst, und erneut zu Beginn jeder Generation**. Bewege deinen Marker auf der passenden Leiste für jedes abgebildete Symbol ein Feld nach rechts.",
+        {
+          "example": [
+            "Annette möchte den Ausbau Hedge Maze für $2 kaufen. Ihre ersten drei Bauplätze sind jedoch schon mit Ausbauten belegt. Sie könnte ein vorhandenes Plättchen ablegen, aber da sie genug $ hat, bezahlt sie insgesamt $3 und legt den Ausbau auf den nächsten freien Bauplatz von links nach rechts. Auf dem Hedge Maze steht ein Symbol für Unheimlichkeit, daher bewegt sie ihren Marker auf der Unheimlichkeitsleiste 1 Feld vorwärts."
+          ]
+        }
+      ],
+      "from": "6f21f095"
+    },
+    "church": {
+      "title": "Pfeile in der Kirche (Church) oder im Rathaus (Town Hall)",
+      "body": [
+        "Pfeile sind immer gut. An Orten wie der Kirche (Church) oder dem Rathaus (Town Hall) kannst du meist mit den Stadtbewohnern sprechen und sie davon überzeugen, wie wenig unheimlich oder wahnsinnig du bist. Ein Pfeil unter einem Symbol bedeutet, dass du es auf einer Leiste rückwärts bewegst, weg von der Gefahr. Ein Symbol ohne Pfeil ist immer eine Strafe, die deinen Marker auf einer Leiste vorwärts schiebt."
+      ],
+      "from": "874bd85c"
+    },
+    "storybook-additions": {
+      "title": "Ergänzungen durch das Geschichtenbuch",
+      "body": [
+        "Im Lauf des Spiels verändert sich die Stadt, und das Geschichtenbuch erklärt alle neuen Orte. Tippt bei Bedarf auf das jeweilige Gebäude, um eine Beschreibung seiner Funktion zu lesen. Sobald ihr aber mit den üblichen Aktionen und Symbolen vertraut seid, sind die meisten dieser Ergänzungen leicht zu verstehen."
+      ],
+      "from": "3c0fa502"
+    },
+    "angry-mob": {
+      "title": "Leiste für Wütenden Mob und Unheimlichkeit",
+      "body": [
+        "Manche deiner Aktionen verlangen, dass du Marker auf diesen Leisten bewegst.",
+        {
+          "alt": "Die gemeinsame Leiste: Unheimlichkeit bewegt sich nach rechts, der Wütende Mob nach links"
+        },
+        "Diese Leiste zeigt sowohl, wie unheimlich du den Stadtbewohnern insgesamt erscheinst, als auch, wie aufgebracht sie sind. Deshalb teilen sich diese gegensätzlichen Kräfte dieselbe Leiste.",
+        "Der Verdachtsmarker legt den höchsten Wert für den Mob-Marker fest. Er versperrt die Leiste und verhindert, dass sich der Mob-Marker nach rechts auf oder über das Feld bewegt, auf dem der Verdachtsmarker gerade liegt.",
+        {
+          "alt": "Der Mob-Marker auf demselben Feld wie ein Marker für Unheimlichkeit"
+        },
+        "Wenn du Aktionen ausführst, die die Stadtbewohner erzürnen, bewegt sich der Mob-Marker jedoch weiter nach links. Wenn du unheimliche Aktionen ausführst, bewegt sich dein Marker weiter nach rechts. Und wenn sie sich je begegnen, jagt dich der Wütende Mob mit Fackeln und hoch erhobenen Mistgabeln aus der Stadt.",
+        "Immer wenn dein Marker vom Mob-Marker eingeholt oder überholt wird, **darfst du mit keiner deiner Figuren mehr Aktionen in der Stadt ausführen.**",
+        "**Ausnahme!:** Die **Kirche (Church)** ist immer von dieser Regel ausgenommen. Auch wenn dich der Wütende Mob eingeholt hat, darfst du immer Diener oder deine eigene Figur (Self) zur Kirche schicken (falls die Kirche verfügbar ist), um in den Augen der Stadtbewohner weniger unheimlich zu wirken. Sobald du nicht mehr eingeholt bist, darfst du wieder wie gewohnt Aktionen ausführen.",
+        {
+          "example": [
+            "Vom Wütenden Mob eingeholt zu werden, kann deine Möglichkeiten stark einschränken, da keine deiner Figuren Aktionen in der Stadt ausführen kann, solange deine Unheimlichkeit gleich hoch oder höher als der Mob-Marker ist. Du kannst diese Unheimlichkeit aber immer senken, indem du die Kirche besuchst."
+          ]
+        }
+      ],
+      "from": "65038c00"
+    },
+    "insanity": {
+      "title": "Wahnsinnsleiste",
+      "body": [
+        "Diese Leiste zeigt deinen Abstieg in den Wahnsinn, der zunächst nützlich ist, aber schnell außer Kontrolle geraten kann. Der Marker jedes Spielers bewegt sich für sich allein von links nach rechts über diese Leiste. Für **jedes Feld, das sich dein Marker bewegt, erhältst du den Bonus und/oder die Strafe über und/oder unter diesem Feld.**",
+        "*Du erhältst diese Boni oder Strafen nicht, wenn du dich durch ein Experiment oder eine Aktion auf der Wahnsinnsleiste rückwärts bewegst.*",
+        {
+          "alt": "Die Wahnsinnsleiste mit Boni über und Strafen unter ihren Feldern"
+        },
+        "**Symbole für Unheimlichkeit/Verschollene Diener:**\nEinige Felder der Wahnsinnsleiste sind mit Symbolen für Unheimlichkeit markiert. Du erhältst eine Unheimlichkeit, wenn du eines dieser Felder erreichst. Wenn du auf ein Feld ziehst, unter dem ein Diener/Ehepartner abgebildet ist, wählst du sofort die passende Figur (egal ob eingesetzt, nicht eingesetzt oder bereits auf Verschollen (Lost)) und stellst sie unter dieses Feld der Wahnsinnsleiste. **Am Ende der Runde** kommt diese Figur auf Verschollen.",
+        {
+          "example": [
+            "Wenn du deinen Verstand zurückgewinnst (dich auf der Leiste nach links bewegst), legst du keine Obsessionskarten (Compulsion) ab und erhältst auch keine, du bekommst keine Diener zurück und erleidest nicht die angegebenen Strafen. Rückst du aber wieder vor, erhältst du wie gewohnt alle Boni und Strafen."
+          ]
+        },
+        "**Einen Ausbau (Estate Upgrade) ablegen**\nWenn du auf ein Feld mit diesem Symbol ziehst, musst du ein Ausbau-Plättchen deiner Wahl von deinem Anwesen ablegen. Dieses Plättchen ist für den Rest des Spiels aus dem Spiel.",
+        "**Ende der Wahnsinnsleiste**\nWenn sich dein Marker je über das Ende der Wahnsinnsleiste hinaus bewegen würde, verlierst du sofort 3 VP und erhältst erneut die Strafen des letzten Feldes. Würdest du dich mehrere Felder über das Ende hinaus bewegen, führe diese Strafen für jedes Feld aus."
+      ],
+      "from": "b15b607a"
+    },
+    "compulsions": {
+      "title": "Obsessionskarten (Compulsion)",
+      "body": [
+        {
+          "alt": "Die Rückseite einer Obsessionskarte (Compulsion)"
+        },
+        "Wie alle guten verrückten Wissenschaftler wissen, kann Leidenschaft etwas Gutes sein. Jedes Mal, wenn du auf ein Feld der Wahnsinnsleiste ziehst, über dem eine Obsessionskarte (Compulsion) abgebildet ist, musst du eine Obsessionskarte ziehen. Halte diese Karte vor den anderen Spielern geheim. Obsessionskarten sind zufällige Aufgaben, die dir nun absolut unverzichtbar für dein Werk erscheinen, und sie bringen dir Punkte, wenn du sie erfüllst.",
+        "Wenn du **in einem späteren Zug** durch **irgendeine** Aktion oder irgendeinen Effekt die Aufgabe auf der Karte erfüllst, decke die Karte auf, werte sofort die angegebenen Punkte und lege die Obsessionskarte ab.",
+        {
+          "example": [
+            "Viele Obsessionskarten lassen sich auf mehrere Arten erfüllen. Wenn eine Karte zum Beispiel verlangt, dass du ein Tier sammelst, darf dieses Tier aus der Stadt, aus einem Experiment oder sogar aus einem Ereignis des Geschichtenbuchs stammen."
+          ]
+        }
+      ],
+      "from": "fc638d89"
+    },
+    "maladjustments": {
+      "title": "Makel (Maladjustment)",
+      "body": [
+        {
+          "alt": "Die Rückseite einer Makelkarte (Maladjustment)"
+        },
+        "Am Ende jeder Generation musst du für je zwei Obsessionskarten (Compulsion), die du noch hast, einen Makel (Maladjustment) ziehen. Anders als Obsessionskarten, die geheim bleiben, werden Makel für alle sichtbar aufgedeckt. Es sind unauslöschliche Eigenschaften und Strafen, die Folgen schlechter Erziehung. Makel gelten für die gesamte **nächste** Generation und sind **immer schlecht**."
+      ],
+      "from": "31f0d937"
+    },
+    "estate-affairs": {
+      "title": "Anwesen verwalten (Estate Affairs)",
+      "body": [
+        "Ein wahrhaft wissenschaftlicher Geist braucht ein Labor. Die Aktionen auf dem Anwesen stehen auf deinem Spielertableau und ändern sich im Spiel nur selten. Es folgt eine genaue Erklärung jeder dieser Aktionen:",
+        {
+          "alt": "Anwesen verwalten (Estate Affairs): drei Experimente ziehen und eines behalten oder $1 erhalten"
+        },
+        "Setze hier eine Figur ein, um **drei Experimentkarten zu ziehen, eine zu behalten** und den Rest abzulegen, oder um stattdessen **$1 zu erhalten**. Du darfst diese insgesamt drei Experimente in beliebiger Kombination von allen verfügbaren Experimentstapeln ziehen. Ein abgelegtes Experiment kommt immer verdeckt unter den passenden Stapel.",
+        "*Damit das Spiel flüssig bleibt, darf die nächste Person ihren Zug beginnen, während du entscheidest, welche Karten du ablegst. Du hast bis zum Beginn deines nächsten Zuges Zeit, zwei Experimente abzulegen.*"
+      ],
+      "from": "83c5c88a"
+    },
+    "record-knowledge": {
+      "title": "Wissen festhalten (Record Knowledge)",
+      "body": [
+        {
+          "alt": "Wissen festhalten (Record Knowledge): Wissen bezahlen, um einen Marker zu bewegen, dann Experimentkarten tauschen"
+        },
+        "Mit dieser Aktion hältst du Wissen in deinem Tagebuch (Journal) fest, um es an die nächste Generation weiterzugeben und um es in dieser Generation für Experimente zu nutzen. Es gibt vier Tagebuchleisten, je eine für die vier Arten von Wissen (Technik, Chemie, Biologie und Okkultes). Über diesen Leisten stehen die Kosten in Wissenswürfeln, die du ausgeben musst, um den Marker einer Leiste auf dieses Feld vorzurücken.",
+        "Wenn du hier eine Figur einsetzt, bezahle die passende Anzahl Wissenswürfel aus deinem Vorrat und bewege deinen Marker auf der Tagebuchleiste ein Feld vorwärts. Mit jeder Aktion „Wissen festhalten“ darfst du nur **eine Leiste ein Feld vorrücken**.",
+        "Die ausgegebenen Wissenswürfel müssen genau zu der Leiste passen, auf der du vorrückst: *Okkultes Wissen darf nur verwendet werden, um okkultes Wissen festzuhalten.*",
+        "**Ablegen, um eine Karte zu erhalten**\nDas Symbol unter deiner Tagebuchleiste zeigt an, dass du bei jeder Aktion „Wissen festhalten“ auch genau so viele Experimentkarten aus deiner Hand ablegen darfst, wie deine neue Stufe auf der Tagebuchleiste beträgt, um ebenso viele Karten von Stapeln deiner Wahl zu ziehen. Wenn du zum Beispiel die 2. Stufe in Biologie erreichst, darfst du genau zwei Experimente aus deiner Hand ablegen und zwei neue Karten ziehen.",
+        {
+          "example": [
+            "Annette beschließt, ihre erste Aktion „Wissen festhalten“ im Spiel auszuführen. Sie setzt ihren Handlanger auf den Ort „Wissen festhalten“ auf ihrem Anwesen. Dann bezahlt Annette 1 grünen Biologiewürfel an den Vorrat, da es einen Biologiewürfel kostet, ihren Marker auf das erste Feld zu bewegen. Sie rückt ihren Marker ein Feld vor und darf 1 Experiment aus ihrer Hand ablegen, um von einem Stapel ihrer Wahl zu ziehen. Obwohl sie noch 2 weitere grüne Biologiewürfel hat, darf sie nur eine Aktion „Wissen festhalten“ pro Zug ausführen."
+          ],
+          "alt": "Ein Handlanger auf Wissen festhalten (Record Knowledge) bewegt den Biologiemarker auf sein erstes Feld"
+        }
+      ],
+      "from": "f76dcc98"
+    },
+    "journal-tracks": {
+      "title": "Tagebuchleisten (Journal)",
+      "body": [
+        "**Es hat zwei Vorteile, deine Marker auf den Tagebuchleisten (Journal) zu bewegen:**",
+        {
+          "list": [
+            "Für jedes Feld, das du auf einer Tagebuchleiste vorgerückt bist, erhältst du ein kostenloses Wissen dieser Art für die Kosten aller künftigen Experimente.",
+            "Wenn du auf einer Leiste das zweite und das dritte Feld erreichst, erhältst du **außerdem** die dort angegebenen dauerhaften Fähigkeiten."
+          ]
+        },
+        "Kostenloses Wissen von Tagebuchleisten darf nur für die Kosten von Experimenten verwendet werden und nicht, um auf den Tagebuchleisten vorzurücken. Es ist ein dauerhafter Rabatt, der für jedes Experiment im Rest des Spiels gilt. Die besonderen Fähigkeiten auf dem zweiten Feld jeder Leiste darfst du jederzeit nutzen, wenn sie anwendbar sind.",
+        "**Eine kurze Erklärung der drei besonderen Fähigkeiten auf den Tagebuchleisten:**",
+        {
+          "list": [
+            "*Chemie: Erhalte zu Beginn jeder Generation 1 Diener aus Verschollen (Lost).*",
+            "*Biologie: Bewahre am Ende jeder Generation 2 Ressourcen, die in deinem Vorrat übrig sind.*",
+            "*Technik: Beim Aufbau einer Experimentpyramide zählt dies als ein abgeschlossenes „B“-Experiment.*"
+          ]
+        },
+        "Die Leiste für Okkultes ist etwas anders: Auf ihr stehen Strafen, die du zu Beginn jeder Generation erleiden musst. Der Grund dafür ist, dass kostenloses okkultes Wissen beim Durchführen eines Experiments als JOKER-Wissen zählt (siehe „Okkultes ist ein JOKER“ auf Seite 20). Du erhältst keinen Wahnsinn, wenn du okkultes Wissen festhältst."
+      ],
+      "from": "8d13f572"
+    },
+    "vanity": {
+      "title": "Prunkbauten (Vanity Estate Upgrade)",
+      "body": [
+        "Wenn du auf einer Tagebuchleiste (Journal) die dritte Stufe erreichst, musst du sofort einen verfügbaren Prunkbau (Vanity Estate Upgrade) deiner Wahl bauen. Du musst trotzdem wie gewohnt die $-Kosten für die Erweiterung auf einen neuen Bauplatz bezahlen oder dein Plättchen über einem vorhandenen Ausbau bauen. Du darfst nicht mehr als einen Prunkbau mit demselben Namen bauen.",
+        "Prunkbauten bringen am Ende des Spiels Bonuspunkte. Im Spiel ist ein begrenzter Vorrat von 10 verfügbar (je zwei Exemplare). Prunkbauten können nicht gekauft werden. Du erhältst sie nur durch Tagebuchleisten, Belohnungen von Experimenten und Ereignisse des Geschichtenbuchs.",
+        {
+          "example": [
+            "Später im Spiel möchte John Wissen festhalten, um auf seiner Tagebuchleiste für Okkultes das dritte Feld zu erreichen. John setzt 1 Diener auf seinen Ort „Wissen festhalten (Record Knowledge)“ und bezahlt 3 graue Würfel für Okkultes an den Vorrat. Er bewegt seinen Marker auf der Leiste ein Feld vorwärts. John kann nun nicht nur 3 okkultes Wissen für alle Experimente nutzen, sondern baut auch sofort einen verfügbaren Prunkbau. Er wählt die Tesla Coils, legt sie auf den nächsten leeren Bauplatz seines Anwesens und bezahlt $2."
+          ],
+          "alt": "Der Marker für Okkultes erreicht für 3 Würfel das dritte Feld; der Bauplatz des Prunkbaus (Vanity Estate Upgrade) kostet $2"
+        }
+      ],
+      "from": "3d86ec3b"
+    },
+    "perform-experiment": {
+      "title": "Ein Experiment durchführen (Perform Experiment)",
+      "body": [
+        {
+          "alt": "Der Ort Experiment durchführen (Perform Experiment) auf dem Anwesen"
+        },
+        "Jede Experimentkarte enthält drei wichtige Angaben: Kosten, Belohnung und Art. Die Kosten für ein Experiment stehen in der oberen linken Ecke und bestehen aus anderen Experimentstufen, Zutaten und Wissen. Die Belohnung für ein abgeschlossenes Experiment steht am unteren Rand und umfasst meist Siegpunkte, Zutaten, Wissen und – bei eindrucksvolleren Experimenten – auch Wahnsinn, Unheimlichkeit und die Aufmerksamkeit des Wütenden Mobs. Auf die Art eines Experiments beziehen sich manchmal Ereignisse der Geschichte und Fähigkeiten. Sie ist an einem Rahmen in der Farbe der jeweiligen Art von Wissen zu erkennen (Chemie, Biologie, Technik, Okkultes).",
+        {
+          "alt": "Eine Experimentkarte: Kosten oben links, Titel oben, Art als Rahmen, Belohnung unten"
+        },
+        "**Um ein Experiment durchzuführen**, setze deine eigene Figur (Self), deinen Handlanger oder 2 Diener auf den Ort „Experiment durchführen (Perform Experiment)“ und bezahle alle Kosten aus der oberen linken Ecke des gewünschten Experiments an den Vorrat. Lege dann das abgeschlossene Experiment offen neben dein Anwesen und erhalte alle Belohnungen und/oder Strafen, die unten auf der Karte stehen."
+      ],
+      "from": "5ce27564"
+    },
+    "occult": {
+      "title": "Okkultes ist ein „JOKER“",
+      "body": [
+        "Okkultes Wissen darf bei einem Experiment als verlangtes okkultes Wissen oder als **JEDE** andere Art von Wissen verwendet werden. Wenn du aber okkultes Wissen **auf irgendeine Weise** verwendest, um ein Experiment durchzuführen, musst du **für jedes verwendete okkulte Wissen auf der Wahnsinnsleiste ein Feld vorrücken**. *Okkultes Wissen verursacht nur dann Wahnsinn, wenn es in einem Experiment verwendet wird. Du erhältst keinen Wahnsinn, wenn du okkultes Wissen sammelst oder festhältst.*"
+      ],
+      "from": "140436be"
+    },
+    "experiment-pyramid": {
+      "title": "Kosten in Experimentstufen – die Experimentpyramide",
+      "body": [
+        {
+          "alt": "Experiment durchführen (Perform Experiment): A erlaubt B, zwei B erlauben C, drei C erlauben D"
+        },
+        "Frühe „A“-Experimente kosten nur Zutaten. Für Experimente höherer Stufen musst du aber außerdem bereits eine bestimmte Anzahl von Experimenten niedrigerer Stufen abgeschlossen haben. „B“-Experimente kosten Zutaten und Wissen. Außerdem musst du mindestens 1 „A“-Experiment abgeschlossen haben. „C“-Experimente kosten Zutaten und Wissen. Außerdem musst du mindestens 1 „A“-Experiment und 2 „B“-Experimente abgeschlossen haben.",
+        "Ein Lebenswerk-Experiment (Experiment der Stufe „D“) kostet Zutaten und Wissen und verlangt außerdem 1 „A“-Experiment, 2 „B“-Experimente und 3 „C“-Experimente. Dadurch ist es deutlich schwieriger abzuschließen.",
+        "Im Lauf des Spiels kannst du abgeschlossene Experimente bewahren und durch deine Tagebuchleisten (Journal) und Ausbauten (Estate Upgrade) kostenlose Experimentstufen erhalten. Jedes dieser bewahrten Experimente zählt für die Voraussetzungen neuer Experimente. *Wenn du zum Beispiel am Ende einer Generation ein „A“-Experiment bewahrt hast, darfst du zu Beginn der nächsten Generation sofort „B“-Experimente durchführen.*",
+        {
+          "alt": "Das Anwesen mit einem Experiment, das an seinem Rand bewahrt ist"
+        },
+        {
+          "example": [
+            "Annette möchte ein Experiment der Stufe C abschließen. Sie setzt ihren Handlanger auf den Ort „Experiment durchführen (Perform Experiment)“. Dann deckt sie „The Mistake“ aus ihrer Hand auf. Dieses Experiment der Stufe C verlangt ein Zahnrad, ein Tier und 4 Wissen in Biologie. Zuerst prüft Annette ihre abgeschlossenen Experimente: Sie hat ein bewahrtes „B“-Experiment und hat in dieser Generation bereits ein „A“- und ein „B“-Experiment abgeschlossen. Sie erfüllt die Voraussetzungen! Annette bezahlt nun ein Zahnrad und ein Tier an den Vorrat. Außerdem bezahlt sie 2 grüne Biologiewürfel aus ihren Gemächern (Quarters). Auf der Tagebuchleiste für Biologie ist sie bereits ein Feld vorgerückt, daher zählt sie das dauerhafte Wissen als ihr drittes Wissen in Biologie. Und schließlich muss sie ein okkultes Wissen aus ihren Gemächern als JOKER-Wissen verwenden – dafür rückt sie auf der Wahnsinnsleiste ein Feld vor. Nun hat sie das Experiment abgeschlossen! Sie rückt auf der Wahnsinnsleiste und auf der Unheimlichkeitsleiste je ein Feld vor. Sie erhält eine Leiche und 10 VP. Da es die zweite Generation ist, erhält sie außerdem einen Bonus von 4 VP, wie auf dem „C“-Experiment angegeben."
+          ],
+          "alt": "Was Annette für The Mistake bezahlt, was sie erhält und welche Experimente sie vorher abgeschlossen hat"
+        }
+      ],
+      "from": "f31f0060"
+    },
+    "a-experiments": {
+      "title": "„A“-Experimente bringen Wissen",
+      "body": [
+        "In den meisten Szenarien ist gewöhnliches Wissen in der Dorfchronik (Village Chronicle) nicht verfügbar. Wie also sollen Neulinge der Wissenschaft an diese wichtigste aller Ressourcen kommen? Natürlich, indem sie Experimente abschließen! Zwar können Experimente aller Stufen manchmal Wissen bringen, **„A“-Experimente bringen aber immer Wissen**. Nutze sie früh und oft!"
+      ],
+      "from": "7e80046a"
+    },
+    "c-experiments": {
+      "title": "Bonus für „C“-Experimente",
+      "body": [
+        "Auf allen „C“-Experimenten steht ein Bonus, der dich daran erinnert, dass du je nach Generation einen Bonus für den Abschluss erhältst:",
+        {
+          "list": [
+            "In der 1. Generation erhältst du für jedes „C“-Experiment zusätzlich 8 VP",
+            "In der 2. Generation erhältst du für jedes „C“-Experiment zusätzlich 4 VP"
+          ]
+        }
+      ],
+      "from": "c11ee412"
+    },
+    "stored-experiments": {
+      "title": "Bewahrte Experimente (Stored Experiments)",
+      "body": [
+        "Am Ende jeder Generation darfst du ein abgeschlossenes Experiment unter der Lasche für bewahrte Experimente (Stored Experiments) deines Anwesens bewahren. Dieses Experiment zählt als **ein abgeschlossenes Experiment dieser Stufe**, bringt aber keine weiteren Boni."
+      ],
+      "from": "b8861b8c"
+    },
+    "end-of-round": {
+      "title": "Ende einer Runde",
+      "body": [
+        "Sobald alle gepasst haben, endet die Runde. Am Ende jeder Runde müssen alle Spieler (gleichzeitig) diese Schritte der Reihe nach ausführen:",
+        {
+          "list": [
+            "Stellt alle Diener, die auf der Wahnsinnsleiste oder auf den Orten „Wissen festhalten (Record Knowledge)“ oder „Experiment durchführen (Perform Experiment)“ eures Anwesens stehen, auf Verschollen (Lost).",
+            "Nehmt alle eure Figuren aus der Stadt und von eurem Anwesen und stellt sie in eure Gemächer (Quarters).",
+            "Gebt den Startspielermarker im Uhrzeigersinn an die nächste Person weiter.",
+            "Befragt das Geschichtenbuch: Tippt, um mit der nächsten Runde fortzufahren, und führt alle Ereignisse aus, die erscheinen. *Das soll euch vor allem daran erinnern, immer erst die Schritte zum Rundenende abzuschließen, bevor ihr fortfahrt.*"
+          ]
+        },
+        "**Legt danach die unteren 2 Ausbauten (Estate Upgrade)** auf dem Spielplan **ab**. Schiebt die beiden übrigen Ausbauten nach unten, zieht neue und füllt damit alle leeren Felder.",
+        "Wenn die „Späten Jahre“ zu Ende sind, fahrt mit dem Ende einer Generation fort. Ansonsten geht es mit dem Beginn der nächsten Runde weiter."
+      ],
+      "from": "d49f5551"
+    },
+    "end-of-generation": {
+      "title": "Ende einer Generation",
+      "body": [
+        "*Befragt das Geschichtenbuch, danach:*",
+        {
+          "example": [
+            "Es ist wichtig, dass ihr zuerst im Geschichtenbuch weitertippt, **bevor** ihr die Aufgaben zum Generationsende ausführt, da das Szenario besondere Anforderungen haben oder Belohnungen nach euren Leistungen vergeben kann."
+          ]
+        },
+        "Am Ende jeder Generation müssen alle Spieler (gleichzeitig) diese Schritte der Reihe nach ausführen:",
+        {
+          "list": [
+            "Wähle **ein** Experiment aus deiner Hand, das du behältst, und lege alle anderen unter die passenden Experimentstapel ab.",
+            "Wähle **ein** Experiment, das du in dieser Generation abgeschlossen hast, und schiebe es unter die Lasche für bewahrte Experimente (Stored Experiments) neben deinen Tagebuchleisten (Journal), sodass der Buchstabe des Experiments sichtbar ist. Lege danach alle anderen Experimente, die du in dieser Generation abgeschlossen hast, unter die passenden Experimentstapel ab. *Jedes Experiment unter deiner Lasche für bewahrte Experimente zählt als abgeschlossenes Experiment dieser Stufe und kann nie entfernt oder ersetzt werden.*",
+            "Lege alle Makelkarten (Maladjustment) aus der vorherigen Generation ab.",
+            "Prüfe auf neue Makel: Du erhältst 1 Makel für je 2 Obsessionskarten (Compulsion), die du noch auf der Hand hast. Lege danach alle deine Obsessionskarten ab.",
+            "Stelle deinen Ehepartner, einen Handlanger und deine eigene Figur (Self) in deine Gemächer (Quarters). Stelle alle deine anderen Figuren auf Verschollen (Lost).",
+            "Setze alle Marker für Unheimlichkeit und Wahnsinn auf null zurück.",
+            "**Lege ALLE Ressourcen und alles Geld in den Vorrat ab.**"
+          ]
+        },
+        {
+          "alt": "Ein bewahrtes Experiment, dessen Buchstabe neben den Tagebuchleisten sichtbar ist"
+        },
+        {
+          "example": [
+            "Wichtig für alle, die das Spiel neu lernen: Ressourcen und Geld werden nicht in die nächste Generation mitgenommen. Zwischen den Generationen behaltet ihr nur eure Tagebücher, bewahrten Experimente, Ausbauten (Estate Upgrade) und ein Experiment auf der Hand. Alles andere wird abgelegt."
+          ]
+        }
+      ],
+      "from": "1f5d9b81"
+    },
+    "end-of-generation-2": {
+      "title": "Ende von Generation II",
+      "body": [
+        "**Späte Ausbauten (Estate Upgrade)**",
+        {
+          "alt": "Die Rückseite eines Ausbaus (Estate Upgrade) der Generation III"
+        },
+        "Nehmt am Ende von Generation II alle Ausbau-Plättchen (Estate Upgrade) der Generation I/II vom Spielplan und legt sie zurück in die Spielschachtel. Nehmt die Ausbau-Plättchen der **Generation III**, mischt sie, legt sie verdeckt als Stapel bereit und legt vier neue Plättchen auf die Felder des Spielplans. Die Ausbauten der Generation III bringen Boni und Fähigkeiten, die auf das Spielende zugeschnitten sind.",
+        "**Die Wahnsinnsleiste wird umgedreht**\nDreht die Wahnsinnsleiste für Generation III auf ihre Rückseite. Ihr werdet bemerken, dass sie Makel (Maladjustment) enthält, die gefährlicherweise sofort gelten, wenn ihr sie erreicht.",
+        {
+          "alt": "Die Rückseite der Wahnsinnsleiste, mit III markiert"
+        }
+      ],
+      "from": "c014b386"
+    },
+    "end-of-game": {
+      "title": "Ende des Spiels",
+      "body": [
+        "Nach drei Generationen ist das Spiel vorbei (das Geschichtenbuch erinnert euch daran und merkt sich euren Fortschritt). Tippt am Ende des Spiels noch einmal auf das Geschichtenbuch, um alle letzten Ereignisse auszuführen. Das Geschichtenbuch erinnert euch dann an folgende Wertung:",
+        {
+          "list": [
+            "Wertet Punkte für die Fähigkeiten eurer Prunkbauten (Vanity Estate Upgrade).",
+            "Wertet -3 VP für jeden Makel (Maladjustment), den ihr am Ende der dritten Generation erhalten habt.",
+            "Wertet 1 VP für jeden Ausbau (Estate Upgrade) auf eurem Anwesen."
+          ]
+        },
+        "Wer die meisten Punkte hat, gewinnt. Bei Gleichstand gewinnt, wer das Lebenswerk-Experiment des eigenen Urgroßvaters vollendet hat. Steht es immer noch unentschieden, gewinnt, wer die meisten Ausbauten hat. Andernfalls erfreut euch am Vermächtnis eurer Familie in geteilter Schande.",
+        "**Das Ende einer Ära**\nRäumt nach dem Spiel noch nicht alles in die Schachtel: Das Geschichtenbuch erzählt euch noch den abschließenden Epilog eurer gemeinsamen Geschichte. Sobald ein Ende freigeschaltet ist, könnt ihr es in der App als Meilenstein ansehen."
+      ],
+      "from": "9603f1bd"
+    },
+    "score-tokens": {
+      "title": "+50/+100-Marker",
+      "body": [
+        {
+          "alt": "Die zwei Seiten des Markers: +50 VP und +100 VP"
+        },
+        "Wenn dein Punktemarker die Marke von 49 Punkten überschreitet, beginnst du wieder bei null, nimmst einen +50-Marker aus dem Vorrat und legst ihn als Merkhilfe in deine Gemächer (Quarters). Überschreitest du diese Stelle noch einmal, drehst du den Marker auf +100 und beginnst wieder bei null."
+      ],
+      "from": "6ac4e55d"
+    },
+    "faq-secrets": {
+      "title": "Darf ich den anderen erzählen, was ich in einer geheimen Nachricht im Geschichtenbuch gelesen habe?",
+      "body": [
+        "Ja. Wenn das Geschichtenbuch nicht ausdrücklich etwas anderes sagt, liegt es ganz bei dir, ob du das Gelesene teilst, darüber lügst oder schweigst. Du darfst den anderen aber nie den Bildschirm mit einer geheimen Nachricht zeigen."
+      ],
+      "from": "59b1ad5e"
+    },
+    "faq-occult": {
+      "title": "Darf ich okkultes Wissen auch dann verwenden, wenn ich das nötige Wissen für ein Experiment habe?",
+      "body": [
+        "Ja. Auch wenn du das nötige Wissen hast, darfst du es immer durch okkultes Wissen ersetzen (denke daran, für jedes verwendete okkulte Wissen 1 Wahnsinn zu erhalten)."
+      ],
+      "from": "a6069a6b"
+    },
+    "faq-compulsion": {
+      "title": "Darf ich eine neu gezogene Obsessionskarte (Compulsion) sofort erfüllen, wenn ich ihre Bedingung gerade erfüllt habe?",
+      "body": [
+        "Nein. Gezogene Obsessionskarten können nicht durch die Aktion erfüllt werden, durch die sie gezogen wurden. Sie müssen in einem späteren Zug erfüllt werden."
+      ],
+      "from": "eb769d52"
+    },
+    "faq-resources": {
+      "title": "Sind Ressourcen begrenzt?",
+      "body": [
+        "Nein, sie sind als unbegrenzt gedacht. Niemand kann alle Tiere der Welt kaufen. Wir haben zwar eine große Menge beigelegt, doch ein bestimmtes Szenario oder besonders ehrgeizige Spieler können dafür sorgen, dass eine Ressource ausgeht. Verwendet in diesem Fall vorübergehend einen anderen Gegenstand als Ersatz, bis der Vorrat wieder aufgefüllt ist."
+      ],
+      "from": "0ae16403"
+    },
+    "faq-no-room": {
+      "title": "Was passiert, wenn ich keinen Platz für einen Ausbau (Estate Upgrade) habe, aber einen neuen bauen möchte?",
+      "body": [
+        "Du darfst immer einen Ausbau deiner Wahl ablegen und den neuen auf dem frei gewordenen Platz bauen. Wenn du zum Beispiel einen Prunkbau (Vanity Estate Upgrade) erhältst, aber kein Geld hast, um auf einen neuen Bauplatz zu erweitern, musst du einen Ausbau ablegen. Du musst für einen Bauplatz nicht noch einmal bezahlen, wenn du einen Ausbau von diesem Bauplatz ablegst."
+      ],
+      "from": "68a049d3"
+    }
+  }
+}

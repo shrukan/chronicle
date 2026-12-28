@@ -54,6 +54,8 @@ tasks:
       - task: frontend:lint
       - npm test
       - task: frontend:test
+      - task: frontend:i18n
+        vars: { CHECK: 'true' }
       - task: frontend:build
       - task: content:voices:script
         vars: { CLI_ARGS: --check }
@@ -65,13 +67,14 @@ tasks:
   frontend:content:
     internal: true
     desc: Copy the content the app serves (scenario data, screen texts, assets, changelog) into frontend/public/content (git-ignored).
-    sources: ["content/*/scenario.json", "content/*/strings.en.json", "content/*/extras.json", "content/ui.en.json", "content/rules.en.json", "content/glossary.en.json", "content/assets/**/*", "CHANGELOG.md"]
+    sources: ["content/*/scenario.json", "content/*/strings.*.json", "content/*/phrases.*.json", "content/*/extras.json", "content/ui.*.json", "content/rules.*.json", "content/glossary.*.json", "content/assets/**/*", "CHANGELOG.md"]
     generates: ["frontend/public/content/**/*"]
     cmds:
       - rm -rf frontend/public/content
       - mkdir -p frontend/public/content
-      - for f in content/*/scenario.json content/*/strings.en.json content/*/extras.json; do mkdir -p "frontend/public/$(dirname "$f")" && cp "$f" "frontend/public/$f"; done
-      - cp content/ui.en.json content/rules.en.json content/glossary.en.json frontend/public/content/
+      # Translations (phrases.*) may not exist for a scenario or language yet.
+      - for f in $(ls content/*/scenario.json content/*/strings.*.json content/*/phrases.*.json content/*/extras.json 2>/dev/null); do mkdir -p "frontend/public/$(dirname "$f")" && cp "$f" "frontend/public/$f"; done
+      - cp content/ui.*.json content/rules.*.json content/glossary.*.json frontend/public/content/
       - cp -r content/assets frontend/public/content/
       # The app's "What's new" page reads it, also offline.
       - cp CHANGELOG.md frontend/public/content/changelog.md
@@ -113,6 +116,18 @@ tasks:
     desc: "Play a whole game of each scenario in headless Chrome against the production build (CHROME_PATH, SHOTS=<dir> for screenshots, SCENARIO=<id> for one)."
     deps: [frontend:build]
     cmd: node tools/e2e/src/full-game.ts --build build/web/browser {{if .SHOTS}}--shots {{.SHOTS}}{{end}} {{if .SCENARIO}}--scenario {{.SCENARIO}}{{end}}
+
+  frontend:i18n:
+    desc: "Extract the app's own texts into src/locale/messages.en.json (CHECK=true: only fail if it is out of date); translate them in messages.<lang>.json."
+    deps: [deps:install]
+    dir: frontend
+    vars:
+      OUT: '{{if .CHECK}}../build/i18n{{else}}src/locale{{end}}'
+    cmds:
+      - npx ng extract-i18n --format json --output-path {{.OUT}} --out-file messages.en.json
+      # Angular leaves out the line break at the end, which the commit hooks add.
+      - echo >> {{.OUT}}/messages.en.json
+      - '{{if .CHECK}}diff -q ../build/i18n/messages.en.json src/locale/messages.en.json || { echo "The app has texts that are not in src/locale/messages.en.json: run task frontend:i18n"; exit 1; }{{else}}true{{end}}'
 
   # Content
   content:voices:

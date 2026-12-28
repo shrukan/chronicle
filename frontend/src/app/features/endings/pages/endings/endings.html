@@ -41,12 +41,18 @@
         @for (a of achievements(); track a.text) {
           <li [class.locked]="!a.done">
             <strong>{{ a.text }}</strong>
-            <small>{{ a.done ? 'Unlocked' : 'Locked' }}</small>
+            <small>
+              @if (a.done) {
+                <ng-container i18n>Unlocked</ng-container>
+              } @else {
+                <ng-container i18n>Locked</ng-container>
+              }
+            </small>
           </li>
         }
       </ul>
     }
   </div>
 
-  <a class="btn" routerLink="/">Back</a>
+  <a class="btn" routerLink="/" i18n>Back</a>
 </section>

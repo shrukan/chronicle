@@ -1,5 +1,5 @@
 import type { Out, RuleSection } from '@chronicle/engine';
-import { plainText, rulesFor, searchRules } from './rules';
+import { glossaryChapter, plainText, rulesFor, searchRules, translateRules } from './rules';
 
 const SECTIONS: RuleSection[] = [
   {
@@ -78,5 +78,66 @@ describe('searchRules', () => {
   it('lists title matches first', () => {
     const more = [{ id: 'x', title: 'X', page: 9, body: ['About servants.'] }, ...SECTIONS];
     expect(searchRules(more, 'servants').map((h) => h.section.id)).toEqual(['lost', 'x']);
+  });
+});
+
+describe('in another language', () => {
+  const german = translateRules(
+    {
+      chapters: [
+        {
+          title: 'Your turn',
+          sections: [
+            {
+              id: 'a',
+              title: 'Pieces',
+              page: 3,
+              terms: ['Self'],
+              body: ['One.', { image: 'x', alt: 'A' }],
+            },
+            { id: 'b', title: 'Lost', page: 4, body: ['Two.'] },
+          ],
+        },
+      ],
+    },
+    {
+      chapters: ['Dein Zug'],
+      sections: { a: { title: 'Figuren', body: ['Eins.', { alt: 'Ein A' }], from: '' } },
+    },
+  );
+
+  it('takes the texts and keeps pages, terms and pictures', () => {
+    expect(german.chapters[0]?.title).toBe('Dein Zug');
+    expect(german.chapters[0]?.sections[0]).toEqual({
+      id: 'a',
+      title: 'Figuren',
+      page: 3,
+      terms: ['Self'],
+      body: ['Eins.', { image: 'x', alt: 'Ein A' }],
+    });
+  });
+
+  it('leaves a section without a translation in English', () => {
+    expect(german.chapters[0]?.sections[1]?.title).toBe('Lost');
+  });
+
+  it('finds a term by its printed name too', () => {
+    const { sections } = glossaryChapter(
+      {
+        title: 'Glossary',
+        intro: '',
+        groups: [
+          { id: 'p', title: 'Pieces', terms: [{ id: 's', term: 'Servant', text: 'Helps.' }] },
+        ],
+      },
+      {
+        title: 'Glossar',
+        intro: '',
+        groups: { p: 'Figuren' },
+        terms: { s: { term: 'Diener', text: 'Hilft.', from: '' } },
+      },
+    );
+    expect(searchRules(sections, 'servant').length).toBe(1);
+    expect(searchRules(sections, 'diener').length).toBe(1);
   });
 });

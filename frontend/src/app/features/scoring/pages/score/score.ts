@@ -77,8 +77,13 @@ export class Score {
   protected readonly game = inject(Game);
   private readonly router = inject(Router);
 
-  protected readonly family = FAMILY;
-  protected readonly ordinals = ['1st', '2nd', '3rd', '4th', '5th'];
+  protected readonly ordinals = [
+    $localize`1st`,
+    $localize`2nd`,
+    $localize`3rd`,
+    $localize`4th`,
+    $localize`5th`,
+  ];
   /** Scores and tie-breakers on one page, then the ranking. */
   protected readonly phase = signal<Phase>('entry');
   protected readonly scores = signal<Record<number, number>>({});
@@ -142,11 +147,21 @@ export class Score {
     return this.library.text(key, fallback);
   }
 
+  // Labels with a value in them are made here: Angular does not write a translated (`i18n-…`)
+  // aria-label with an interpolation to the page.
+  protected scoreLabel(name: string): string {
+    return $localize`Score of ${name}:INTERPOLATION:`;
+  }
+
+  protected upgradesLabel(name: string): string {
+    return $localize`Estate Upgrades of ${name}:INTERPOLATION:`;
+  }
+
   /** "Ada and Bram", "Ada, Bram and Cosima". */
   protected names(players: { name: string }[]): string {
     const names = players.map((p) => p.name);
     return names.length > 1
-      ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
+      ? $localize`${names.slice(0, -1).join(', ')}:names: and ${names.at(-1)}:lastName:`
       : names.join('');
   }
 
@@ -200,8 +215,8 @@ export class Score {
   protected tieNote(i: number): string | undefined {
     const points = this.bonus()[i];
     if (points === undefined) return undefined;
-    if (this.contenders().length === 1) return 'Completed Masterwork';
-    return `${points} Estate Upgrade${points === 1 ? '' : 's'}`;
+    if (this.contenders().length === 1) return $localize`Completed Masterwork`;
+    return points === 1 ? $localize`1 Estate Upgrade` : $localize`${points}:count: Estate Upgrades`;
   }
 
   protected isWinner(i: number): boolean {

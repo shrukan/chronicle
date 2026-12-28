@@ -1,13 +1,13 @@
 @if (game.view(); as view) {
   @if (handover(); as notice) {
     <!-- A dialog, so it queues ahead of the page's own pop-ups instead of under them. -->
-    <cr-modal [fullscreen]="true" label="Pass the storybook">
+    <cr-modal [fullscreen]="true" label="Pass the storybook" i18n-label>
       <div class="handover">
         <div class="hand" aria-hidden="true"></div>
         @for (line of notice; track $index) {
-          <p><cr-rich-text [text]="game.text(line.key)" [args]="line.args" /></p>
+          <p><cr-rich-text [text]="game.text(line.key)" [args]="game.args(line)" /></p>
         }
-        <button crAutofocus type="button" class="btn confirm" (click)="showPage()">
+        <button crAutofocus type="button" class="btn confirm" (click)="showPage()" i18n>
           Ready – show the page
         </button>
       </div>
@@ -16,7 +16,13 @@
   <header class="bar">
     <!-- Two buttons on each side keep the title centred. -->
     <div class="start">
-      <button type="button" class="icon-btn" (click)="logOpen.set(true)" aria-label="Log book">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="logOpen.set(true)"
+        aria-label="Log book"
+        i18n-aria-label
+      >
         @if (library.ui('general/book-icon-1'); as src) {
           <img [src]="src" alt="" />
         } @else {
@@ -27,9 +33,9 @@
         type="button"
         class="icon-btn"
         (click)="settings.muted.set(!settings.muted())"
-        [attr.aria-label]="settings.muted() ? 'Turn sound on' : 'Mute all sound'"
+        [attr.aria-label]="soundLabel()"
         [attr.aria-pressed]="settings.muted()"
-        [title]="settings.muted() ? 'Turn sound on' : 'Mute all sound'"
+        [title]="soundLabel()"
       >
         <span class="speaker" [class.off]="settings.muted()" aria-hidden="true"></span>
       </button>
@@ -41,8 +47,8 @@
         }
       </h1>
       <div class="below-title">
-        <p class="clock" [attr.aria-label]="'Play time ' + playTime()">⏱ {{ playTime() }}</p>
-        <button type="button" class="rules-btn" (click)="rules.open.set(true)">Rules</button>
+        <p class="clock" [attr.aria-label]="playTimeLabel()">⏱ {{ playTime() }}</p>
+        <button type="button" class="rules-btn" (click)="rules.open.set(true)" i18n>Rules</button>
       </div>
     </div>
     <div class="end">
@@ -52,12 +58,20 @@
           class="icon-btn"
           (click)="confirmUndo.set(true)"
           aria-label="Undo last choice"
+          i18n-aria-label
           title="Undo last choice"
+          i18n-title
         >
           ↶
         </button>
       }
-      <button type="button" class="icon-btn" (click)="pauseOpen.set(true)" aria-label="Menu">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="pauseOpen.set(true)"
+        aria-label="Menu"
+        i18n-aria-label
+      >
         ☰
       </button>
     </div>
@@ -76,7 +90,7 @@
     @if (view.prompt; as prompt) {
       <form class="prompt" [formRoot]="answerForm">
         <label for="answer"
-          ><cr-rich-text [text]="game.text(prompt.key)" [args]="prompt.args"
+          ><cr-rich-text [text]="game.text(prompt.key)" [args]="game.args(prompt)"
         /></label>
         <div class="row">
           <input
@@ -86,7 +100,9 @@
             [formField]="answerForm.value"
             autocomplete="off"
           />
-          <button type="submit" class="btn confirm" [disabled]="answerForm().invalid()">OK</button>
+          <button type="submit" class="btn confirm" [disabled]="answerForm().invalid()" i18n>
+            OK
+          </button>
         </div>
       </form>
     }
@@ -100,10 +116,10 @@
             {{ library.text('@ViewShareEnding.EndingText', 'ending.') }}
           </p>
         }
-        <p class="played">Played in {{ playTime() }}</p>
+        <p class="played" i18n>Played in {{ playTime() }}</p>
         <div class="row">
-          <a class="btn" routerLink="/endings">Endings</a>
-          <button type="button" class="btn" (click)="toTitle()">Main menu</button>
+          <a class="btn" routerLink="/endings" i18n>Endings</a>
+          <button type="button" class="btn" (click)="toTitle()" i18n>Main menu</button>
         </div>
       </footer>
     }
@@ -111,12 +127,18 @@
     @if (game.error(); as error) {
       <p class="error" role="alert">
         {{ error }}
-        <a [href]="bugReport(error)" target="_blank" rel="noopener">Report this error ↗</a>
+        <a [href]="bugReport(error)" target="_blank" rel="noopener" i18n>Report this error ↗</a>
       </p>
     }
   </article>
 
-  <cr-modal [open]="logOpen()" [dismissable]="true" (closed)="logOpen.set(false)" label="Log book">
+  <cr-modal
+    [open]="logOpen()"
+    [dismissable]="true"
+    (closed)="logOpen.set(false)"
+    label="Log book"
+    i18n-label
+  >
     <cr-log-book (done)="logOpen.set(false)" />
   </cr-modal>
 
@@ -127,14 +149,15 @@
     [dismissable]="true"
     (closed)="rules.open.set(false)"
     label="Rules"
+    i18n-label
   >
     @if (rules.open()) {
       <!-- Only the rules scroll: the heading and Close stay in place. -->
       <div class="rules">
         <!-- Focused instead of the search field, which would open the phone's keyboard. -->
-        <h2 crAutofocus class="heading rules-title" tabindex="-1">Rules</h2>
+        <h2 crAutofocus class="heading rules-title" tabindex="-1" i18n>Rules</h2>
         <cr-rulebook [onPage]="rulesOnPage()" />
-        <button type="button" class="btn" (click)="rules.open.set(false)">Close</button>
+        <button type="button" class="btn" (click)="rules.open.set(false)" i18n>Close</button>
       </div>
     }
   </cr-modal>
@@ -145,15 +168,16 @@
     [dismissable]="true"
     (closed)="confirmUndo.set(false)"
     label="Undo last choice"
+    i18n-label
   >
     <div class="undo">
-      <h2 class="heading">Undo last choice?</h2>
-      <p>This shows the previous page again. Make sure it isn't another player's secret.</p>
+      <h2 class="heading" i18n>Undo last choice?</h2>
+      <p i18n>This shows the previous page again. Make sure it isn't another player's secret.</p>
       <div class="row">
-        <button crAutofocus type="button" class="btn" (click)="confirmUndo.set(false)">
+        <button crAutofocus type="button" class="btn" (click)="confirmUndo.set(false)" i18n>
           Cancel
         </button>
-        <button type="button" class="btn confirm" (click)="undo()">Undo</button>
+        <button type="button" class="btn confirm" (click)="undo()" i18n>Undo</button>
       </div>
     </div>
   </cr-modal>
@@ -163,6 +187,7 @@
     [dismissable]="true"
     (closed)="pauseOpen.set(false)"
     label="Paused"
+    i18n-label
   >
     <div class="pause">
       <h2 class="heading paused">
@@ -173,33 +198,40 @@
           )
         }}
       </h2>
-      <p class="paused-time">Play time {{ playTime() }}</p>
-      <cr-settings-panel [showHeading]="false" doneLabel="Resume" (done)="pauseOpen.set(false)">
-        <button actions type="button" class="btn minor" (click)="toHelp()">Help</button>
-        <button actions type="button" class="btn minor" (click)="toTitle()">Main menu</button>
+      <p class="paused-time" i18n>Play time {{ playTime() }}</p>
+      <cr-settings-panel
+        [showHeading]="false"
+        doneLabel="Resume"
+        i18n-doneLabel
+        (done)="pauseOpen.set(false)"
+      >
+        <button actions type="button" class="btn minor" (click)="toHelp()" i18n>Help</button>
+        <button actions type="button" class="btn minor" (click)="toTitle()" i18n>Main menu</button>
       </cr-settings-panel>
       <p class="report">
-        Something wrong on this page?
-        <a [href]="bugReport()" target="_blank" rel="noopener">Report a bug ↗</a>
+        <ng-container i18n>Something wrong on this page?</ng-container>
+        <a [href]="bugReport()" target="_blank" rel="noopener" i18n>Report a bug ↗</a>
       </p>
     </div>
   </cr-modal>
 } @else if (game.error(); as error) {
   <section class="paper empty">
-    <p class="error" role="alert">The storybook could not be opened: {{ error }}</p>
-    <a class="btn" routerLink="/">Main menu</a>
-    <a [href]="bugReport(error)" target="_blank" rel="noopener">Report this error ↗</a>
+    <p class="error" role="alert" i18n>The storybook could not be opened: {{ error }}</p>
+    <a class="btn" routerLink="/" i18n>Main menu</a>
+    <a [href]="bugReport(error)" target="_blank" rel="noopener" i18n>Report this error ↗</a>
   </section>
 } @else if (resuming()) {
-  <p class="loading">Opening the storybook…</p>
+  <p class="loading" i18n>Opening the storybook…</p>
 } @else if (notResumed(); as reason) {
   <section class="paper empty">
-    <p role="alert">Your saved game can’t be continued. {{ reason }}</p>
-    <a class="btn" routerLink="/">Back to the title</a>
+    <p role="alert">
+      <ng-container i18n>Your saved game can’t be continued.</ng-container> {{ reason }}
+    </p>
+    <a class="btn" routerLink="/" i18n>Back to the title</a>
   </section>
 } @else {
   <section class="paper empty">
-    <p>No game in progress.</p>
-    <a class="btn" routerLink="/">Back to the title</a>
+    <p i18n>No game in progress.</p>
+    <a class="btn" routerLink="/" i18n>Back to the title</a>
   </section>
 }

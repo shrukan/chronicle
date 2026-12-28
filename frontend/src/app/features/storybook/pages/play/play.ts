@@ -65,11 +65,17 @@ export class Play {
   protected readonly game = inject(Game);
   protected readonly library = inject(Library);
   protected readonly settings = inject(Settings);
+  protected readonly soundLabel = computed(() =>
+    this.settings.muted() ? $localize`Turn sound on` : $localize`Mute all sound`,
+  );
   protected readonly rules = inject(RulesStore);
   private readonly router = inject(Router);
   private readonly audio = inject(AudioPlayer);
 
   protected readonly playTime = computed(() => formatDuration(this.game.playTime()));
+  protected readonly playTimeLabel = computed(
+    () => $localize`Play time ${this.playTime()}:INTERPOLATION:`,
+  );
 
   protected readonly logOpen = signal(false);
   protected readonly pauseOpen = signal(false);
@@ -150,7 +156,7 @@ export class Play {
   protected readonly rulesOnPage = computed(() =>
     this.handover()
       ? []
-      : rulesFor(this.rules.sections(), this.body(), (key, kind) => this.game.text(key, kind)),
+      : rulesFor(this.rules.sections(), this.body(), (key, kind) => this.game.english(key, kind)),
   );
 
   protected showPage(): void {

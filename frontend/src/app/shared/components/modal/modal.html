@@ -16,9 +16,9 @@
     type="button"
     class="sound"
     (click)="settings.muted.set(!settings.muted())"
-    [attr.aria-label]="settings.muted() ? 'Turn sound on' : 'Mute all sound'"
+    [attr.aria-label]="soundLabel()"
     [attr.aria-pressed]="settings.muted()"
-    [title]="settings.muted() ? 'Turn sound on' : 'Mute all sound'"
+    [title]="soundLabel()"
   >
     <span class="speaker" [class.off]="settings.muted()" aria-hidden="true"></span>
   </button>

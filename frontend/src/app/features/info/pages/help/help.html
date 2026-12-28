@@ -1,12 +1,12 @@
 <section class="paper sheet">
-  <h1 class="heading">Help</h1>
+  <h1 class="heading" i18n>Help</h1>
   @if (installNote()) {
     <aside class="install-note">
       <ng-container *ngTemplateOutlet="installState" />
     </aside>
   }
 
-  <a class="btn" routerLink="/rules">Rules of the game</a>
+  <a class="btn" routerLink="/rules" i18n>Rules of the game</a>
 
   <cr-tabs #tabBar [tabs]="tabs" [(selected)]="active" panelId="help" />
   <div id="help" class="panel" role="tabpanel" [attr.aria-labelledby]="tabBar.tabId(active())">
@@ -20,8 +20,8 @@
             <ng-container *ngTemplateOutlet="picture; context: { $implicit: 'app' }" />
           </div>
           <div>
-            <h2>Installing</h2>
-            <p>
+            <h2 i18n>Installing</h2>
+            <p i18n>
               Installed, Chronicle opens full screen, works offline and keeps your games safe
               (Safari clears a website’s data after about a week without a visit).
             </p>
@@ -38,23 +38,25 @@
       }
     }
   </div>
-  <button type="button" class="btn" (click)="back()">Back</button>
+  <button type="button" class="btn" (click)="back()" i18n>Back</button>
 </section>
 
 <!-- Whether this device can install Chronicle, and the way to do it. -->
 <ng-template #installState>
   @if (install.installed()) {
-    <p class="state">✓ Chronicle is installed on this device.</p>
+    <p class="state" i18n>✓ Chronicle is installed on this device.</p>
   } @else if (install.canPrompt()) {
-    <p class="state">
+    <p class="state" i18n>
       Install Chronicle on this device: it opens full screen, works offline and keeps your games
       safe.
     </p>
-    <button type="button" class="btn confirm" (click)="install.prompt()">Install</button>
+    <button type="button" class="btn confirm" (click)="install.prompt()" i18n>Install</button>
   } @else if (install.apple) {
     <p class="state">
-      To install Chronicle on this device, tap Share, then <em>Add to Home Screen</em> – before your
-      first game: the installed app keeps its own saves.
+      <cr-rich-text
+        text="To install Chronicle on this device, tap Share, then *Add to Home Screen* – before your first game: the installed app keeps its own saves."
+        i18n-text
+      />
     </p>
   }
 </ng-template>
@@ -87,8 +89,8 @@
     @case ('panel') {
       <!-- An action panel as on a location page (the storybook's own look, see StoryOutput). -->
       <span class="sample-panel" aria-hidden="true">
-        <strong>An action</strong>
-        <span>Tap the panel once you have taken it.</span>
+        <strong i18n>An action</strong>
+        <span i18n>Tap the panel once you have taken it.</span>
         <span class="go">›</span>
       </span>
     }
@@ -97,7 +99,11 @@
     }
     @case ('versions') {
       <span class="versions" aria-hidden="true">
-        <span>Original</span><span>Easy</span><span>Short</span>
+        <span i18n>Original</span>
+        @if (easy) {
+          <span i18n>Easy</span>
+        }
+        <span i18n>Short</span>
       </span>
     }
     @case ('hand') {

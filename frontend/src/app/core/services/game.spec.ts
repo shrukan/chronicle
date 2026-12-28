@@ -107,6 +107,23 @@ describe('Game', () => {
     expect(game.error()).toBeUndefined();
   });
 
+  it('tells the story in English when its translation cannot be loaded', async () => {
+    localStorage.setItem('chronicle.settings', JSON.stringify({ language: 'de' }));
+    const files: Record<string, unknown> = {
+      'scenario.json': scenario,
+      'strings.en.json': strings,
+      'extras.json': extras,
+    };
+    vi.stubGlobal('fetch', async (url: string) => {
+      const file = files[url.split('/').pop()!];
+      return file ? new Response(JSON.stringify(file)) : new Response('', { status: 404 });
+    });
+    const game = TestBed.inject(Game);
+    await game.newGame({ players: 2, names: ['Ada', 'Bram', '', '', ''], village: 'Ravensbrück' });
+    localStorage.removeItem('chronicle.settings');
+    expect(game.text('A.1')).toBe('Hello {0}');
+  });
+
   it('undoes a step the app took for the players together with the choice before it', async () => {
     const page = (name: string, to: string) => ({
       name,

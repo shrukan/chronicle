@@ -1,0 +1,242 @@
+{
+ "all": {
+  " III": " III",
+  " Jr.": " Jr.",
+  "2VP": "2 VP",
+  "3VP": "3 VP",
+  "AH HA HA HAAAAA!!!": "AH HA HA HAAAAA!!!",
+  "Animal": "Tier",
+  "Animals": "Tiere",
+  "April": "April",
+  "August": "August",
+  "Biology": "Biologie",
+  "Biology Knowledge": "Biologie-Wissen",
+  "Book Store": "Buchladen (Book Store)",
+  "Bottle": "Flasche",
+  "Chemicals": "Chemikalien",
+  "Chemistry": "Chemie",
+  "Chemistry Knowledge": "Chemie-Wissen",
+  "Click here at the end of the round to attend the ": "Tippt am Ende der Runde hier, um dem Symposium der ",
+  "Demons": "Dämonen",
+  "Discovering": "Die Entdeckung der",
+  "Dismal": "Trostloses",
+  "Dr. ": "Dr. ",
+  "East to the dark forest. Both players gain 2 ": "Nach Osten in den dunklen Wald. Beide Spieler erhalten je 2 ",
+  "Engineering": "Technik",
+  "Engineering Knowledge": "Technik-Wissen",
+  "Extraordinary": "Außerordentlicher",
+  "Forward to": "Vorwärts in die",
+  "Fraternity of Hunters": "Fraternity of Hunters",
+  "Gain $2.": "Erhaltet $2.",
+  "Gain $4.": "Erhaltet $4.",
+  "Gain 1VP.": "Erhaltet 1 VP.",
+  "Gain 2VP.": "Erhaltet 2 VP.",
+  "Gain 4VP.": "Erhaltet 4 VP.",
+  "Gain a Knowledge of your choice.": "Erhaltet 1 Wissen nach Wahl.",
+  "Gain an ingredient of your choice.": "Erhaltet 1 Zutat nach Wahl.",
+  "Gear": "Zahnrad",
+  "Gears": "Zahnräder",
+  "Golem": "Golem",
+  "Grand": "Großer",
+  "Grim": "Düsteres",
+  "Hardware Store": "Eisenwarenladen (Hardware Store)",
+  "I Have Done the Impossible": "Ich habe das Unmögliche vollbracht",
+  "I have surely unlocked a most flawless scheme to extend my existence indefinitely!": "habe ich ganz gewiss einen makellosen Plan gefunden, mein Dasein auf unbegrenzte Zeit zu verlängern!",
+  "Infamous": "berüchtigte",
+  "Insidious": "heimtückische",
+  "Investigate ": "Untersuchen: ",
+  "Legendary": "legendäre",
+  "Loses 1VP. The Order is unpleased with this meager offering.": "Verliert 1 VP. Der Orden ist über diese magere Gabe ungehalten.",
+  "Majestic": "Majestätischer",
+  "Manticore": "Mantikor",
+  "Marvelous": "Die wundersame",
+  "Masterful": "meisterhafte",
+  "Miserable": "Klägliches",
+  "Monsters": "Monstern",
+  "Monumental": "monumentale",
+  "Moonlight Presence": "Mondlichtschemen",
+  "My Glorious Creation": "Meine glorreiche Schöpfung",
+  "My Legacy is Ensured": "Mein Vermächtnis ist gesichert",
+  "Nefarious": "ruchlose",
+  "Noble": "edle",
+  "North to the moors. Both players gain 2 ": "Nach Norden ins Moor. Beide Spieler erhalten je 2 ",
+  "Occult Knowledge": "okkultes Wissen",
+  "October": "Oktober",
+  "Order of St. Hubertus": "Order of St. Hubertus",
+  "Pathetic": "Erbärmliches",
+  "Pet Store": "Tierladen (Pet Store)",
+  "Phenomenal": "phänomenale",
+  "Pricolici": "Pricolici",
+  "Priest": "Priester",
+  "Receives no bonus.": "Erhaltet keinen Bonus.",
+  "Righteous": "gerechtes",
+  "Secret to": "Das Geheimnis der",
+  "South, back to the town. Both players gain 2 ": "Nach Süden, zurück in die Stadt. Beide Spieler erhalten je 2 ",
+  "Steam shot from the abominable contraption's eye sockets as the speaker mumbled a rhythmic incantation that, if it had any effect at all, was to cause a ringing in my ears for hours afterward.": "Dampf schoss aus den Augenhöhlen der abscheulichen Apparatur, während am Rednerpult eine rhythmische Beschwörung gemurmelt wurde, die, wenn sie überhaupt etwas bewirkte, mir noch Stunden später die Ohren klingen ließ.",
+  "Strigoi": "Strigoi",
+  "Stunning": "verblüffende",
+  "Symposium.": "beizuwohnen.",
+  "The Glory is Mine Forever!": "Der Ruhm ist mein für immer!",
+  "The Work is Done": "Das Werk ist vollbracht",
+  "Then, we were treated to a ghastly vivisection of a wailing goat while an electrical device stimulated the nervous reflexes. Had I known, I would have brought an umbrella.": "Dann bot man uns die grausige Vivisektion einer jammernden Ziege dar, während ein elektrischer Apparat die Nervenreflexe reizte. Hätte ich das gewusst, so hätte ich einen Regenschirm mitgebracht.",
+  "Transcendent": "überragende",
+  "Troll": "Troll",
+  "Unspeakable": "unsägliche",
+  "Warehouse": "Lagerhaus (Warehouse)",
+  "West to the mountains. Both players gain 2 ": "Nach Westen in die Berge. Beide Spieler erhalten je 2 ",
+  "Wight": "Grabunhold",
+  "Wire Service": "Telegrafenbüro (Wire Service)",
+  "Woeful": "Jammervolles",
+  "Wondrous": "wundersames",
+  "a Knowledge of your choice": "1 Wissen nach Wahl",
+  "as a candle flame amongst a roaring tempest.": "wie eine Kerzenflamme in einem tosenden Sturm.",
+  "as a pendulous dagger perched above their head.": "wie ein Dolch, der über ihren Häuptern schwebte.",
+  "as a spider held by a thread above an all-consuming flame.": "wie eine Spinne, die an einem Faden über einer alles verzehrenden Flamme hing.",
+  "biology": "der Biologie",
+  "chemistry": "der Chemie",
+  "comical": "komischem",
+  "creating a salt circle with a sack-doll at the center and then asking for a blood sample from someone in the audience.": "einen Kreis aus Salz mit einer Sackpuppe in der Mitte zu ziehen und dann jemanden aus dem Publikum um eine Blutprobe zu bitten.",
+  "engineering": "der Technik",
+  "evil": "böse",
+  "exploding a vial of acid using another, stronger vial of acid to 'get our attention'.": "eine Phiole Säure mithilfe einer zweiten, stärkeren Phiole Säure explodieren zu lassen, um ‚unsere Aufmerksamkeit zu gewinnen‘.",
+  "five": "fünf",
+  "four": "vier",
+  "future": "Zukünftigen",
+  "gentleman": "ein Herr",
+  "gentlewoman": "eine Dame",
+  "good": "gut",
+  "historical": "historischem",
+  "immaculate brain": "makellosen Gehirn",
+  "inestimable mind": "unschätzbaren Verstand",
+  "infinite": "Unendlichen",
+  "issued a triumphant wail": "stieß ein triumphierendes Heulen aus",
+  "loud shriek": "einen lauten Schrei",
+  "low, rumbling growl": "ein tiefes, grollendes Knurren",
+  "occult": "des Okkulten",
+  "scientific": "wissenschaftlichem",
+  "seemed to cackle to itself": "schien in sich hineinzukichern",
+  "smiled with an unsettling grin": "verzog das Gesicht zu einem verstörenden Grinsen",
+  "strained gasp for air": "ein gequältes, nach Luft ringendes Keuchen",
+  "strumming a popular tune on the vocal chords of an otter.": "auf den Stimmbändern eines Otters eine beliebte Melodie zu zupfen.",
+  "the world will tremble at the mere utterance of my name.": "wird die Welt schon beim bloßen Klang meines Namens erzittern.",
+  "three": "drei",
+  "two": "zwei",
+  "winding up the gear mechanism of an automaton with sharpened blades for hands.": "das Räderwerk eines Automaten mit geschärften Klingen anstelle der Hände aufzuziehen."
+ },
+ "only": {
+  "BuildingSignin.2": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayA.3": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayA.4": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayB.3": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayB.4": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayC.3": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayC.4": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayD.3": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayD.4": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayE.3": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "BuildplayE.4": {
+   "Book Store": "Buchladen",
+   "Hardware Store": "Eisenwarenladen",
+   "Pet Store": "Tierladen",
+   "Warehouse": "Lagerhaus",
+   "Wire Service": "Telegrafenbüro"
+  },
+  "MostInvestigated.2": {
+   "Fraternity of Hunters": "der Bruderschaft der Jäger",
+   "Order of St. Hubertus": "dem Sankt-Hubertus-Orden"
+  },
+  "EvilMayor.3": {
+   "Fraternity of Hunters": "die Bruderschaft der Jäger",
+   "Order of St. Hubertus": "der Sankt-Hubertus-Orden"
+  },
+  "HelpingEvil.2": {
+   "Fraternity of Hunters": "der Bruderschaft der Jäger",
+   "Order of St. Hubertus": "dem Sankt-Hubertus-Orden"
+  },
+  "3ExperimentsRes.9": {
+   "Biology": "Biology",
+   "Chemistry": "Chemistry",
+   "Engineering": "Engineering"
+  },
+  "HuntSuccess1.1": {
+   "Monumental": "Monumentaler",
+   "Stunning": "Verblüffender"
+  },
+  "HuntNight1.1": {
+   "Occult Knowledge": "Okkultes Wissen"
+  },
+  "HuntNight1.6": {
+   "Animals": "Tier",
+   "Chemicals": "Chemikalie",
+   "Gears": "Zahnrad"
+  },
+  "HuntNight2.1": {
+   "Occult Knowledge": "Okkultes Wissen"
+  },
+  "HuntNight2.6": {
+   "Animals": "Tier",
+   "Chemicals": "Chemikalie",
+   "Gears": "Zahnrad"
+  }
+ }
+}

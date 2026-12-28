@@ -1,6 +1,13 @@
 @if (section(); as s) {
   <button type="button" class="link" (click)="show(from())">
-    ‹ {{ from()?.title ?? (query().trim() ? 'Search results' : 'All rules') }}
+    ‹
+    @if (from(); as f) {
+      {{ f.title }}
+    } @else if (query().trim()) {
+      <ng-container i18n>Search results</ng-container>
+    } @else {
+      <ng-container i18n>All rules</ng-container>
+    }
   </button>
   <article>
     <h3 #top class="title" tabindex="-1">{{ s.title }}</h3>
@@ -34,6 +41,9 @@
             <li>
               <ng-template #entry>
                 <strong>{{ t.term }}</strong>
+                @if (t.printed && t.printed !== t.term) {
+                  <em lang="en">{{ t.printed }}</em>
+                }
                 <small>{{ t.text }}</small>
               </ng-template>
               @if (rule(t.rule); as r) {
@@ -51,29 +61,36 @@
       }
     }
     @if (s.page) {
-      <p class="page">Rulebook, page {{ s.page }} · © Renegade Game Studios</p>
+      <p class="page">
+        <ng-container i18n>Rulebook, page {{ s.page }}</ng-container> · © Renegade Game Studios
+        @if (store.translated()) {
+          · <ng-container i18n>unofficial translation</ng-container>
+        }
+      </p>
     }
   </article>
-  <nav class="pager" aria-label="Sections">
+  <nav class="pager" aria-label="Sections" i18n-aria-label>
     @if (previous(); as p) {
-      <button type="button" (click)="show(p)"><small>‹ Previous</small>{{ p.title }}</button>
+      <button type="button" (click)="show(p)"><small i18n>‹ Previous</small>{{ p.title }}</button>
     }
     @if (next(); as n) {
       <button type="button" class="next" (click)="show(n)">
-        <small>Next ›</small>{{ n.title }}
+        <small i18n>Next ›</small>{{ n.title }}
       </button>
     }
   </nav>
 } @else if (store.failed()) {
-  <p class="status" role="alert">The rules could not be loaded.</p>
-  <button type="button" class="btn" (click)="store.retry()">Try again</button>
+  <p class="status" role="alert" i18n>The rules could not be loaded.</p>
+  <button type="button" class="btn" (click)="store.retry()" i18n>Try again</button>
 } @else {
   <!-- Takes the focus on the way back; the search field would open the phone's keyboard. -->
   <div #top class="contents" tabindex="-1">
     <input
       type="search"
       placeholder="Search the rules"
+      i18n-placeholder
       aria-label="Search the rules"
+      i18n-aria-label
       autocomplete="off"
       [value]="query()"
       (input)="query.set(search.value)"
@@ -81,7 +98,11 @@
     />
     @if (query().trim()) {
       <p class="status" role="status">
-        {{ hits().length === 1 ? '1 section' : hits().length + ' sections' }}
+        @if (hits().length === 1) {
+          <ng-container i18n>1 section</ng-container>
+        } @else {
+          <ng-container i18n>{{ hits().length }} sections</ng-container>
+        }
       </p>
       <ul class="sections">
         @for (h of hits(); track h.section.id) {
@@ -101,7 +122,7 @@
     } @else {
       @if (onPage().length) {
         <section class="on-page">
-          <h3>On this page</h3>
+          <h3 i18n>On this page</h3>
           <ul class="sections">
             @for (s of onPage(); track s.id) {
               <li>
@@ -121,7 +142,7 @@
           }
         </ul>
       } @empty {
-        <p class="status">Opening the rules…</p>
+        <p class="status" i18n>Opening the rules…</p>
       }
     }
   </div>

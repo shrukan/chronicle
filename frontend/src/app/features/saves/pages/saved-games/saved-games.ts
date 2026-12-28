@@ -12,6 +12,7 @@ import { AppUpdate } from '../../../../core/services/app-update';
 import { AudioPlayer } from '../../../../core/services/audio';
 import { SCENARIOS } from '../../../../core/services/content';
 import { Game, NOT_RESUMED } from '../../../../core/services/game';
+import { Settings } from '../../../../core/services/settings';
 import { SavedGames } from '../../../../core/services/saved-games';
 import { generationNumeral, ROUNDS, roundPosition } from '../../../../core/utils/rounds';
 import type { SaveSummary } from '../../../../core/utils/save-migration';
@@ -20,16 +21,15 @@ import { Modal } from '../../../../shared/components/modal/modal';
 import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
 import { formatDuration } from '../../../../shared/utils/duration';
 
-const lastPlayed = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
 /** Where a saved game stands, without giving the story away. */
 function standing(save: SaveSummary): string {
-  if (save.status === 'changed') return `Can’t be continued: ${NOT_RESUMED.changed.toLowerCase()}`;
+  if (save.status === 'changed')
+    return $localize`Can’t be continued: the story has changed in an update since it was saved.`;
   if (save.status === 'newer') return NOT_RESUMED.newer;
-  if (save.finished) return 'Finished';
-  if (save.roundsDone >= ROUNDS) return 'Final scoring';
+  if (save.finished) return $localize`Finished`;
+  if (save.roundsDone >= ROUNDS) return $localize`Final scoring`;
   const { generation, round } = roundPosition(save.roundsDone + 1);
-  return `Generation ${generationNumeral(generation)}, round ${round}`;
+  return $localize`Generation ${generationNumeral(generation)}:generation:, round ${round}:round:`;
 }
 
 /** The games saved on this device: tap one to continue it, or delete it. */
@@ -46,8 +46,16 @@ export class SavedGamesPage {
   private readonly router = inject(Router);
   private readonly audio = inject(AudioPlayer);
   private readonly appUpdate = inject(AppUpdate);
+  private readonly settings = inject(Settings);
 
   private readonly saves = resource({ loader: () => this.savedGames.list() });
+  private readonly lastPlayed = computed(
+    () =>
+      new Intl.DateTimeFormat(this.settings.dateLocale, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+  );
   protected readonly loaded = computed(() => this.saves.hasValue());
   protected readonly items = computed(() =>
     (this.saves.value() ?? []).map((save) => ({
@@ -58,12 +66,16 @@ export class SavedGamesPage {
       underWay: save.status === 'ok' && !save.finished && save.roundsDone < ROUNDS,
       /** For the round bar: a finished game shows all rounds played. */
       roundsShown: save.finished ? ROUNDS : save.roundsDone,
-      lastPlayed: lastPlayed.format(save.savedAt),
+      lastPlayed: this.lastPlayed().format(save.savedAt),
       played: formatDuration(save.playTime),
     })),
   );
   /** The saved game whose deletion waits for confirmation. */
   protected readonly toDelete = signal<SaveSummary | undefined>(undefined);
+
+  protected deleteLabel(village: string): string {
+    return $localize`Delete the game of ${village}:INTERPOLATION:`;
+  }
 
   protected async open(id: string): Promise<void> {
     this.audio.effect('welcome');

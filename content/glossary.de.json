@@ -1,0 +1,259 @@
+{
+  "title": "Glossar",
+  "intro": "Kurz erklärt. Kursiv steht der englische Name, wie er auf dem Spielmaterial gedruckt ist.",
+  "groups": {
+    "places": "Orte und Bereiche",
+    "actions": "Aktionen auf dem Anwesen",
+    "pieces": "Figuren",
+    "cards": "Karten, Plättchen und Bücher",
+    "resources": "Ressourcen",
+    "tracks": "Leisten und Marker"
+  },
+  "terms": {
+    "town": {
+      "term": "Stadt",
+      "text": "Die gemeinsamen Orte auf dem Spielplan. Stehen an einem Ort bereits Figuren, bezahlst du $1 mehr; deine eigene Figur nie.",
+      "from": "59b62d3d"
+    },
+    "estate": {
+      "term": "Anwesen",
+      "text": "Dein Spielertableau mit deinen eigenen Aktionen und den Bauplätzen für Ausbauten. Du darfst pro Zug eine Aktion auf dem Anwesen ausführen.",
+      "from": "5787d47a"
+    },
+    "quarters": {
+      "term": "Gemächer",
+      "text": "Hier liegen deine verfügbaren Figuren und alles, was du erhalten hast.",
+      "from": "7025062c"
+    },
+    "lost": {
+      "term": "Verschollen",
+      "text": "Das Feld für Figuren, die du gerade nicht hast. Diener kannst du von hier zurückkaufen.",
+      "from": "c5710c97"
+    },
+    "church": {
+      "term": "Kirche",
+      "text": "Hier kannst du dich meist auf einer Leiste zurückbewegen. Du darfst auch dann hierher, wenn dich der Wütende Mob eingeholt hat.",
+      "from": "16463d60"
+    },
+    "town-hall": {
+      "term": "Rathaus",
+      "text": "Wie in der Kirche kannst du dich hier meist auf einer Leiste zurückbewegen.",
+      "from": "3c14af4e"
+    },
+    "blacksmith": {
+      "term": "Schmiede",
+      "text": "Bringt Zutaten, meist Zahnräder.",
+      "from": "dd56360c"
+    },
+    "cemetery": {
+      "term": "Friedhof",
+      "text": "Bringt Zutaten, meist Leichen, aber auch Strafen.",
+      "from": "d554a15c"
+    },
+    "farmers-market": {
+      "term": "Bauernmarkt",
+      "text": "Bringt die dort angegebene Zutat.",
+      "from": "f7d6fe07"
+    },
+    "park": {
+      "term": "Park",
+      "text": "Bringt Zutaten, meist Chemikalien.",
+      "from": "821345ed"
+    },
+    "library": {
+      "term": "Bibliothek",
+      "text": "Bringt Wissen: Wähle eine der angegebenen Arten.",
+      "from": "3825843f"
+    },
+    "traveling-caravan": {
+      "term": "Fahrende Karawane",
+      "text": "Bringt das dort angegebene Wissen.",
+      "from": "bfbf8cb7"
+    },
+    "laborers-union": {
+      "term": "Arbeitergewerkschaft",
+      "text": "Bezahle, um einen Diener deiner Farbe aus Verschollen zu nehmen.",
+      "from": "a10421ae"
+    },
+    "builders-office": {
+      "term": "Baubüro",
+      "text": "Kaufe einen der vier ausliegenden Ausbauten.",
+      "from": "015a8804"
+    },
+    "perform-experiment": {
+      "term": "Experiment durchführen",
+      "text": "Bezahle die Kosten eines Experiments aus deiner Hand und schließe es ab. Dafür brauchst du deine eigene Figur, deinen Handlanger oder 2 Diener.",
+      "from": "b628593f"
+    },
+    "record-knowledge": {
+      "term": "Wissen festhalten",
+      "text": "Bezahle Wissen, um auf einer Tagebuchleiste ein Feld vorzurücken.",
+      "from": "1ab35607"
+    },
+    "estate-affairs": {
+      "term": "Anwesen verwalten",
+      "text": "Ziehe drei Experimente und behalte eines, oder erhalte $1.",
+      "from": "6f5c447c"
+    },
+    "self": {
+      "term": "Eigene Figur",
+      "text": "Die Figur, die dich darstellt. In der Stadt führt sie die Aktion zweimal aus, außer der Ort zeigt ×1.",
+      "from": "eba9029b"
+    },
+    "servant": {
+      "term": "Diener",
+      "text": "Eine runde Figur, vor allem für die Stadt. Setzt du sie für „Wissen festhalten“ oder „Experiment durchführen“ ein, kommt sie am Ende der Runde auf Verschollen.",
+      "from": "6f039d9d"
+    },
+    "spouse": {
+      "term": "Ehepartner",
+      "text": "Die runde Figur mit Zacken. Funktioniert wie ein Diener, die Geschichte kann aber ausdrücklich sie meinen.",
+      "from": "8a3c4163"
+    },
+    "caretaker": {
+      "term": "Handlanger",
+      "text": "Eine quadratische Figur. Führt nur Aktionen auf dem Anwesen aus, dafür ohne Strafen.",
+      "from": "010e9cf3"
+    },
+    "estate-upgrade": {
+      "term": "Ausbau",
+      "text": "Ein Plättchen für dein Anwesen mit einer Fähigkeit und manchmal einer Strafe. Am Ende des Spiels 1 VP wert.",
+      "from": "95361024"
+    },
+    "vanity": {
+      "term": "Prunkbau",
+      "text": "Ein Ausbau, der am Ende des Spiels Bonuspunkte bringt. Er kann nicht gekauft werden.",
+      "from": "0edfc236"
+    },
+    "storage-shed": {
+      "term": "Lagerschuppen",
+      "text": "Der Ausbau, mit dem alle beginnen: zu Beginn jeder Generation eine Ressource deiner Wahl.",
+      "from": "edd90cf2"
+    },
+    "experiment": {
+      "term": "Experiment",
+      "text": "Eine Karte mit Kosten, Belohnung und Art. Die Stufen A bis D bauen aufeinander auf.",
+      "from": "161520ce"
+    },
+    "masterwork": {
+      "term": "Lebenswerk",
+      "text": "Ein Experiment der Stufe D, das am schwersten abzuschließen ist.",
+      "from": "c1e9a12e"
+    },
+    "stored-experiment": {
+      "term": "Bewahrtes Experiment",
+      "text": "Ein abgeschlossenes Experiment, das du am Ende einer Generation behältst. Es zählt weiter als abgeschlossen.",
+      "from": "848d9a87"
+    },
+    "compulsion": {
+      "term": "Obsession, Obsessionskarte",
+      "text": "Eine geheime Aufgabe, die Punkte bringt, wenn du sie in einem späteren Zug erfüllst.",
+      "from": "9ce780bb"
+    },
+    "maladjustment": {
+      "term": "Makel",
+      "text": "Eine Strafe für die nächste Generation: einer für je zwei Obsessionskarten, die du noch hast.",
+      "from": "ce688a23"
+    },
+    "journal": {
+      "term": "Tagebuch, Tagebuchleiste",
+      "text": "Vier Leisten für dein festgehaltenes Wissen. Sie machen Experimente auch in allen späteren Generationen günstiger.",
+      "from": "c8fe1918"
+    },
+    "village-chronicle": {
+      "term": "Dorfchronik",
+      "text": "Das Buch mit den Orten der Stadt. Das Geschichtenbuch sagt, welche Seite gilt.",
+      "from": "f24253c6"
+    },
+    "storybook": {
+      "term": "Geschichtenbuch",
+      "text": "Diese App. Ihre Regeln haben Vorrang vor denen im Regelbuch.",
+      "from": "7d09e4ba"
+    },
+    "resource": {
+      "term": "Ressource",
+      "text": "Wissen, eine Zutat oder Geld.",
+      "from": "edee3002"
+    },
+    "knowledge": {
+      "term": "Wissen",
+      "text": "Würfel in vier Farben: Biologie, Chemie, Technik und Okkultes.",
+      "from": "a350d41f"
+    },
+    "biology": {
+      "term": "Biologie",
+      "text": "Das grüne Wissen.",
+      "from": "31bd2942"
+    },
+    "chemistry": {
+      "term": "Chemie",
+      "text": "Das blaue Wissen.",
+      "from": "b7ddea2a"
+    },
+    "engineering": {
+      "term": "Technik",
+      "text": "Das gelbe Wissen.",
+      "from": "383723af"
+    },
+    "occult": {
+      "term": "Okkultes, okkultes Wissen",
+      "text": "Das graue Wissen. Es ersetzt in einem Experiment jede andere Art, aber jedes verwendete rückt dich auf der Wahnsinnsleiste vor.",
+      "from": "8398897c"
+    },
+    "ingredient": {
+      "term": "Zutat",
+      "text": "Chemikalie, Tier, Zahnrad und Leiche: was Experimente neben Wissen kosten.",
+      "from": "cb6c37e8"
+    },
+    "chemical": {
+      "term": "Chemikalie",
+      "text": "Eine Zutat.",
+      "from": "e7c29ea5"
+    },
+    "animal": {
+      "term": "Tier",
+      "text": "Eine Zutat.",
+      "from": "4f5dd2cd"
+    },
+    "gear": {
+      "term": "Zahnrad",
+      "text": "Eine Zutat.",
+      "from": "20139978"
+    },
+    "body": {
+      "term": "Leiche",
+      "text": "Eine Zutat.",
+      "from": "d01ce509"
+    },
+    "angry-mob": {
+      "term": "Wütender Mob",
+      "text": "Der Zorn der Stadtbewohner. Holt sein Marker deinen Marker für Unheimlichkeit ein, darfst du in der Stadt nichts mehr tun.",
+      "from": "69980c49"
+    },
+    "creepy": {
+      "term": "Unheimlichkeit",
+      "text": "Wie verdächtig dich die Stadtbewohner finden. Teilt sich die Leiste mit dem Wütenden Mob.",
+      "from": "7f6028fb"
+    },
+    "suspicion": {
+      "term": "Verdacht",
+      "text": "Der Marker, der begrenzt, wie weit sich der Mob-Marker zurückbewegen kann.",
+      "from": "f0f61950"
+    },
+    "insanity": {
+      "term": "Wahnsinn",
+      "text": "Dein Abstieg in den Wahnsinn: Jedes Feld, das du vorrückst, bringt seinen Bonus und seine Strafe.",
+      "from": "655179d5"
+    },
+    "start-player": {
+      "term": "Startspieler",
+      "text": "Hat den ersten Zug der Runde. Der Marker wandert am Ende jeder Runde im Uhrzeigersinn weiter.",
+      "from": "aab058e2"
+    },
+    "yay-nay": {
+      "term": "Ja, Nein",
+      "text": "Die zwei Seiten einer Abstimmung, zu der das Geschichtenbuch aufruft.",
+      "from": "7cb28d6c"
+    }
+  }
+}

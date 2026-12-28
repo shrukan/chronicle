@@ -1,18 +1,51 @@
-import type { Glossary, Out, Rules, RuleSection, TextKind } from '@chronicle/engine';
+import type {
+  Glossary,
+  GlossaryTranslation,
+  Out,
+  RuleBlock,
+  Rules,
+  RuleSection,
+  RulesTranslation,
+  TextKind,
+} from '@chronicle/engine';
 import { eachOut } from './story-output';
 
-/** Finding rules: by the words of a storybook page, and by searching. Plain functions. */
+/** The rules in the chosen language, and finding them: by a storybook page's words, by searching. */
 
-/** The glossary as a chapter of the rules. */
-export function glossaryChapter({ title, intro, groups }: Glossary): Rules['chapters'][number] {
+/** The rulebook with another language's texts; a section not translated yet stays English. */
+export function translateRules(english: Rules, translation: RulesTranslation): Rules {
   return {
-    title,
-    sections: groups.map((g) => ({
-      id: `glossary-${g.id}`,
-      title: g.title,
-      body: [intro, { terms: g.terms }],
+    chapters: english.chapters.map((c, i) => ({
+      title: translation.chapters[i] ?? c.title,
+      sections: c.sections.map((s) => {
+        const own = translation.sections[s.id];
+        if (!own) return s;
+        const body = s.body.map((b, j): RuleBlock => {
+          const text = own.body[j];
+          if (text === undefined || typeof text === 'string') return text ?? b;
+          return { ...(b as object), ...text } as RuleBlock;
+        });
+        return { ...s, title: own.title, body };
+      }),
     })),
   };
+}
+
+/** The glossary as a chapter of the rules; in a translation with the printed English names. */
+export function glossaryChapter(
+  english: Glossary,
+  translation?: GlossaryTranslation,
+): Rules['chapters'][number] {
+  const { title, intro } = translation ?? english;
+  const sections = english.groups.map((g): RuleSection => {
+    const terms = g.terms.map(({ id, term, text, rule }) => {
+      const own = translation?.terms[id];
+      return own ? { term: own.term, text: own.text, rule, printed: term } : { term, text, rule };
+    });
+    const title = translation?.groups[g.id] ?? g.title;
+    return { id: `glossary-${g.id}`, title, body: [intro, { terms }] };
+  });
+  return { title, sections };
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -20,6 +53,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
  * The sections a page's instructions and choices mention, in reading order. Flavour text doesn't
  * count, and terms match in their exact case: the game writes its own words with a capital.
+ * `text` gives the English text in every language, as the terms are English.
  */
 export function rulesFor(
   sections: readonly RuleSection[],
@@ -62,7 +96,7 @@ export function plainText(section: RuleSection): string {
           : 'example' in b
             ? b.example
             : 'terms' in b
-              ? b.terms.map((t) => `${t.term} – ${t.text}`)
+              ? b.terms.map((t) => [t.term, t.printed, t.text].filter(Boolean).join(' – '))
               : [],
     )
     .join(' ')
@@ -83,9 +117,10 @@ const fold = (s: string) => s.toLowerCase().replace(/’/g, "'");
 
 /** Words of a question that say nothing about its subject ("what is a resource?"). */
 const FILLER = new Set(
-  'a an the is are do does can could i we you my what when where which who how why to of'.split(
-    ' ',
-  ),
+  (
+    'a an the is are do does can could i we you my what when where which who how why to of ' +
+    'der die das den dem ein eine einen ist sind kann darf ich wir ihr was wann wo wer wie warum zu von'
+  ).split(' '),
 );
 
 /** Matches a text at the start of a word: "tie" finds "tied", not "abilities"; "VP" finds "8VP". */

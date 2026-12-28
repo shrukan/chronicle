@@ -294,6 +294,14 @@ are the other titles worded differently? The converter is retired (step 4 above)
 - Each translated entry records a hash of the English text it came from (per reading mode). Once
   English is edited by hand after the freeze, the story tester counts outdated and missing
   translations, as it counts missing strings now.
+- A new language starts with the glossary (`glossary.<lang>.json`), then the rulebook, then the
+  stories: the terms are settled before thousands of texts use them. The printed (English) name
+  stands in brackets once per page where players need it to find a place, card or action space.
+- Words the logic itself holds (it compares them) and shows through placeholders stay English in
+  `scenario.json`; the app translates them when shown, piece by piece (`phrases.<lang>.json`,
+  with an own form for a text whose grammar needs one).
+- The app's own texts use Angular's `@angular/localize`, loaded at start (one build, not one per
+  language: an installed app would otherwise be two apps with two offline caches).
 - French is translated from English like any other language: the original French scripts were
   edited separately from the English ones and may play differently. They remain a reference for
   wording.

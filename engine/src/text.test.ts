@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { escapeMarkup, parseMarkup, resolveText } from './text.ts';
+import { escapeMarkup, parseMarkup, resolveText, translateArgs } from './text.ts';
 
 describe('parseMarkup', () => {
   it('parses bold, italic, icons and placeholders', () => {
@@ -38,5 +38,19 @@ describe('resolveText', () => {
     assert.equal(resolveText(table, 'n', 'easy', 'narrative'), 'Easy.');
     assert.equal(resolveText(table, 'u', 'easy', 'narrative'), 'Long story.');
     assert.equal(resolveText(table, 'i', 'easy', 'instruction'), 'Gain 5VP.');
+  });
+});
+
+describe('translateArgs', () => {
+  const phrases = { all: { 'the heir ': 'der Erbe ', red: 'rot' }, only: { k: { red: 'roten' } } };
+
+  it('translates known words, also inside joined values, and keeps names', () => {
+    assert.deepEqual(translateArgs({ args: ['red', 'Ada'] }, 'x', phrases), ['rot', 'Ada']);
+    assert.deepEqual(translateArgs({ args: ['the heir Ada'], parts: [['the heir ', 'Ada']] }, 'x', phrases), ['der Erbe Ada']);
+  });
+
+  it('prefers the form one text asks for, and keeps English without phrases', () => {
+    assert.deepEqual(translateArgs({ args: ['red'] }, 'k', phrases), ['roten']);
+    assert.deepEqual(translateArgs({ args: ['red'] }, 'k', undefined), ['red']);
   });
 });

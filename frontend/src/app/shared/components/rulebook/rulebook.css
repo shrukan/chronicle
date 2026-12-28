@@ -154,6 +154,10 @@ article .terms li {
 .terms div {
   padding: 0.55rem 0.9rem;
 }
+.terms em {
+  margin-left: 0.4rem;
+  color: var(--color-muted);
+}
 /* The rulebook's framed notes and examples: a double line around italics. */
 .example {
   margin: 0.3rem 0 1.1rem;

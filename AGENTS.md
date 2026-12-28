@@ -43,7 +43,9 @@ content/ (JSON, edited directly) ──engine──▶ story tester
 - **Content model** (`engine/src/schema.ts`): a scenario is variables plus passages; a passage is
   a tree of nodes (text, links, conditions, variable updates, prompts, app screens, blocks). All
   text lives in string tables by key (`strings.en.json`), each entry `{ full, easy?, short? }`
-  with review flags. Text kinds: `narrative` (flavour text), `instruction`, `command` (about the
+  with review flags. A translation (`strings.<lang>.json`) has the same keys and keeps a hash of
+  the English it came from; words the logic holds and shows are in `phrases.<lang>.json`. Text
+  kinds: `narrative` (flavour text), `instruction`, `command` (about the
   app, e.g. hand-overs), `title`. A language or reading mode is a text-only change; game state
   cannot drift between them.
 - **Engine** (`engine/`): a small TypeScript runtime that plays that data (Harlowe semantics such
@@ -54,9 +56,12 @@ content/ (JSON, edited directly) ──engine──▶ story tester
   and can be restored from the git tag `converter-final` (PLAN.md, "Content lifecycle").
 - **Rules** (`content/rules.en.json`, pictures in `content/assets/rules/`): the rulebook's pages
   9–24, word for word, by section; © Renegade, used with permission, not CC BY-NC. A section's
-  `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page").
+  `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page";
+  looked up in the English text, whatever the language). Translations hold texts only
+  (`rules.<lang>.json`), block by block, and are marked as unofficial.
 - **Glossary** (`content/glossary.en.json`): the game's terms explained in our own words, the
-  last chapter of the rules.
+  last chapter of the rules. It is the list a translation starts from (`glossary.<lang>.json`),
+  before any story text; wording rules for German are in `content/GLOSSARY.de.md`.
 - **Story tester** (`tools/story-tester/`): static checks plus coverage-guided exploration of
   every scenario; spoiler-free summary.
 - **Voice generator** (`tools/voice/`, Python via `uv`): Kokoro voices (Emma, George) for voiced
@@ -99,6 +104,11 @@ cards for end of round / votes / scoring hand-off, log book), `scoring`, `ending
 (about, help, rules, what's new), `dev` (the `/voices` test page, development builds only). Put a new
 component in the feature that uses it; move it to `shared/` only once a second feature needs it.
 
+The app's own texts use Angular's i18n: `i18n` attributes in templates, `$localize` in code,
+translations in `src/locale/messages.<lang>.json` by message id. One build serves all languages:
+`main.ts` loads the messages before the app's code, so switching the language reloads the app.
+German follows `content/GLOSSARY.de.md`; English is always the source.
+
 Component conventions: selector prefix `cr-`, `templateUrl`/`styleUrl` (no inline templates),
 signals and `computed` over manual state, `input()`/`output()`, no `NgModule`s. Component styles
 have a budget (6 kB warning); split a component before it grows past that. Theme colours come
@@ -126,6 +136,7 @@ task deps:install             # dependencies
 task frontend:serve:dev       # dev server at http://localhost:4200 (copies content/ at start)
 task project:check            # types, lint, unit tests, build, story tester
 task frontend:lint FIX=true   # fix lint and formatting in the app
+task frontend:i18n            # extract the app's own texts (after changing one; then translate it)
 task frontend:e2e             # a full game of each scenario in headless Chrome
 task content:test             # story tester (spoiler-free; details in build/reports/)
 task content:voices           # generated voices; -- --try "text" to hear any text
@@ -160,4 +171,6 @@ Next, roughly in order:
 3. Review Easy and Short at the table.
 4. Voice-over for every new story text (M7): voice packs outside git, names generated in the
    browser.
-5. Other UI languages; app-store builds (Capacitor) later, if needed.
+5. German: app and screen texts, _The Cost of Disease_ (Full and Short); next its review at the
+   table, then the other two scenarios. The rulebook and a glossary are translated too.
+   App-store builds (Capacitor) later, if needed.

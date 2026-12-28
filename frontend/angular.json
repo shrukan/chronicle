@@ -22,6 +22,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "messages.!(en).json",
+                "input": "src/locale",
+                "output": "i18n"
               }
             ],
             "styles": [
@@ -31,6 +36,9 @@
               "@fontsource/im-fell-english-sc/400.css",
               "@fontsource/cinzel/800.css",
               "src/styles.css"
+            ],
+            "polyfills": [
+              "@angular/localize/init"
             ]
           },
           "configurations": {
@@ -79,6 +87,9 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
         }
       }
     }

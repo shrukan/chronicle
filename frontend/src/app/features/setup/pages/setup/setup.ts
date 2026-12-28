@@ -32,7 +32,9 @@ export class Setup {
   private readonly router = inject(Router);
   private readonly audio = inject(AudioPlayer);
 
-  protected readonly step = signal<Step>('voice');
+  /** Only English is read aloud: in other languages there is no voice to choose. */
+  protected readonly firstStep: Step = this.library.voiced() ? 'voice' : 'players';
+  protected readonly step = signal<Step>(this.firstStep);
   private readonly history: Step[] = [];
   protected readonly players = signal(3);
   protected readonly names = signal<string[]>(['', '', '', '', '']);
@@ -54,13 +56,13 @@ export class Setup {
     this.t(
       'UI/PlayerSelection/ViewArea/DescriptionText',
       'Player A - Please enter your given name:',
-    ).replace('Player A', `Player ${LETTERS[this.current()]}`),
+    ).replace(/(Player|Spieler) A/, `$1 ${LETTERS[this.current()]}`),
   );
   protected readonly passTo = computed(() =>
     this.t(
       'UI/PlayerSelection/ViewArea/Tooltip/ToolTipText',
       'Carefully pass the storybook to Player A',
-    ).replace('Player A', `Player ${LETTERS[this.current()]}`),
+    ).replace(/(Player|Spieler) A/, `$1 ${LETTERS[this.current()]}`),
   );
   protected readonly villageIntro = computed(
     () =>

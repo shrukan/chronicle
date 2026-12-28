@@ -1,5 +1,6 @@
 import { effect, Injectable, signal } from '@angular/core';
 import type { ReadingMode } from '@chronicle/engine';
+import type { ScenarioId } from './content';
 
 /** `female`/`male`: the original recordings; anything else a generated voice (Library.voices). */
 export type Voice = string;
@@ -7,11 +8,24 @@ export type Voice = string;
  * Languages of the story and the reading modes (versions) each one has; the settings only
  * offer these.
  */
-export const LANGUAGES: { code: string; name: string; versions: Record<ReadingMode, string> }[] = [
+export const LANGUAGES: {
+  code: string;
+  name: string;
+  versions: Partial<Record<ReadingMode, string>>;
+  /** Scenarios whose story is translated; the others stay English. */
+  scenarios: ScenarioId[];
+}[] = [
   {
     code: 'en',
     name: 'English',
     versions: { full: 'Original', easy: 'Easy (beta)', short: 'Short (beta)' },
+    scenarios: ['cost-of-disease', 'fear-of-the-unknown', 'a-time-of-war'],
+  },
+  {
+    code: 'de',
+    name: 'Deutsch (Beta)',
+    versions: { full: 'Vollständig', short: 'Kurz' },
+    scenarios: ['cost-of-disease'],
   },
 ];
 
@@ -63,23 +77,41 @@ export class Settings {
   readonly muted = signal(this.initial.muted);
   readonly theme = signal<Theme>(this.initial.theme);
 
+  /** For dates: the browser's own way in English (it knows British from American). */
+  readonly dateLocale = this.initial.language === 'en' ? undefined : this.initial.language;
+
+  /**
+   * Another language: the app's texts are translated once, before it starts (see main.ts), so it
+   * starts again. A game goes on where it was: it is saved after every step.
+   */
+  switchLanguage(code: string): void {
+    this.language.set(code);
+    // The version chosen may not exist in the new language.
+    const versions = LANGUAGES.find((l) => l.code === code)?.versions ?? {};
+    if (!(this.readingMode() in versions)) this.readingMode.set('full');
+    this.store();
+    location.reload();
+  }
+
   constructor() {
-    effect(() => {
-      const value: Stored = {
-        language: this.language(),
-        voice: this.voice(),
-        music: this.music(),
-        effects: this.effects(),
-        voiceOver: this.voiceOver(),
-        readingMode: this.readingMode(),
-        muted: this.muted(),
-        theme: this.theme(),
-      };
-      try {
-        localStorage.setItem(KEY, JSON.stringify(value));
-      } catch {
-        // Private mode or storage disabled: settings just don't persist.
-      }
-    });
+    effect(() => this.store());
+  }
+
+  private store(): void {
+    const value: Stored = {
+      language: this.language(),
+      voice: this.voice(),
+      music: this.music(),
+      effects: this.effects(),
+      voiceOver: this.voiceOver(),
+      readingMode: this.readingMode(),
+      muted: this.muted(),
+      theme: this.theme(),
+    };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(value));
+    } catch {
+      // Private mode or storage disabled: settings just don't persist.
+    }
   }
 }

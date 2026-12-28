@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
@@ -31,6 +32,9 @@ export class Modal implements StackedModal {
   /** Opens in front of a dialog already shown, which comes back when this one closes. */
   readonly inFront = input(false);
   protected readonly settings = inject(Settings);
+  protected readonly soundLabel = computed(() =>
+    this.settings.muted() ? $localize`Turn sound on` : $localize`Mute all sound`,
+  );
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

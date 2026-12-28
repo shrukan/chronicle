@@ -19,6 +19,9 @@ export interface StoryTrace {
   include?(passage: string): void;
 }
 
+/** Pieces as the one value they stand for. */
+const join = (pieces: Value[]): Value => (pieces.length === 1 ? pieces[0]! : pieces.join(''));
+
 export const randomChooser: Chooser = {
   choose: (count) => Math.floor(Math.random() * count),
 };
@@ -27,15 +30,25 @@ export const randomChooser: Chooser = {
 // Output
 // ---------------------------------------------------------------------------
 
+/** Placeholder values of a text, ready to show. */
+export interface ShownArgs {
+  args: string[];
+  /**
+   * The pieces each value was joined from, when at least one has several ("the heir " + a name).
+   * A translation looks up each piece on its own (see `translateArgs`).
+   */
+  parts?: string[][];
+}
+
 export type Out =
-  | { t: 'text'; key: string; kind: TextKind; role?: TextRole; args: string[] }
+  | ({ t: 'text'; key: string; kind: TextKind; role?: TextRole } & ShownArgs)
   | { t: 'br' }
   | { t: 'block'; style: BlockStyle; list?: BlockList; image?: string; children: Out[] }
   /** Output of a revealed fragment; render its children inline. */
   | { t: 'group'; children: Out[] }
   /** `disabled`: a used reveal link that stays visible as plain text (Harlowe behaviour). */
-  | { t: 'link'; id: number; key: string; role?: LinkRole; args: string[]; disabled?: boolean }
-  | { t: 'prompt'; var: string; input: PromptNode['input']; key: string; args: string[] }
+  | ({ t: 'link'; id: number; key: string; role?: LinkRole; disabled?: boolean } & ShownArgs)
+  | ({ t: 'prompt'; var: string; input: PromptNode['input']; key: string } & ShownArgs)
   /** App screen; when it has `link`, the app calls `click(link)` once the players confirm. */
   | { t: 'ui'; ui: string; args: Record<string, Value>; link?: number };
 
@@ -45,7 +58,7 @@ export interface StoryView {
   /** Ids of links that can be clicked right now. */
   links: number[];
   /** Set while the story waits for `answer()`. */
-  prompt?: { var: string; input: PromptNode['input']; key: string; args: string[] };
+  prompt?: { var: string; input: PromptNode['input']; key: string } & ShownArgs;
 }
 
 export class StoryError extends Error {}
@@ -152,7 +165,7 @@ export class Story {
   private nextLinkId = 1;
   /** Passages the current page was made from. */
   private sources = new Set<string>();
-  private suspended: { thread: Thread; prompt: PromptNode; args: string[] } | undefined;
+  private suspended: { thread: Thread; prompt: PromptNode; shown: ShownArgs } | undefined;
   /** > 0 while evaluating values that are only displayed. */
   private displayDepth = 0;
   private readonly chooser: Chooser;
@@ -170,7 +183,7 @@ export class Story {
     const view: StoryView = { passage: this.passage, output: this.output, links: [...this.links.keys()] };
     if (this.suspended) {
       const p = this.suspended.prompt;
-      view.prompt = { var: p.var, input: p.input, key: p.key, args: this.suspended.args };
+      view.prompt = { var: p.var, input: p.input, key: p.key, ...this.suspended.shown };
     }
     return view;
   }
@@ -332,7 +345,7 @@ export class Story {
     const r = input === undefined ? thread.next() : thread.next(input);
     if (!r.done) {
       const out = this.findPromptOut(this.output, r.value);
-      this.suspended = { thread, prompt: r.value, args: out?.args ?? [] };
+      this.suspended = { thread, prompt: r.value, shown: { args: out?.args ?? [], ...(out?.parts ? { parts: out.parts } : {}) } };
       return;
     }
     if (r.value) this.goTo(r.value.goto, jumps + 1);
@@ -343,7 +356,7 @@ export class Story {
     for (const node of nodes) {
       switch (node.t) {
         case 'text':
-          out.push({ t: 'text', key: node.key, kind: node.kind, ...(node.role ? { role: node.role } : {}), args: this.display(node.args) });
+          out.push({ t: 'text', key: node.key, kind: node.kind, ...(node.role ? { role: node.role } : {}), ...this.display(node.args) });
           break;
         case 'br':
           out.push({ t: 'br' });
@@ -391,7 +404,7 @@ export class Story {
           break;
         }
         case 'prompt':
-          out.push({ t: 'prompt', var: node.var, input: node.input, key: node.key, args: this.display(node.args) });
+          out.push({ t: 'prompt', var: node.var, input: node.input, key: node.key, ...this.display(node.args) });
           yield node;
           break;
         case 'ui': {
@@ -414,13 +427,32 @@ export class Story {
   }
 
   /** Evaluates values that are only shown, so random picks in them don't count as branches. */
-  private display(args: Expr[] | undefined): string[] {
+  private display(args: Expr[] | undefined): ShownArgs {
     this.displayDepth++;
     try {
-      return (args ?? []).map((a) => toText(this.eval(a)));
+      const parts = (args ?? []).map((a) => this.pieces(a).map(toText));
+      return { args: parts.map((p) => p.join('')), ...(parts.some((p) => p.length > 1) ? { parts } : {}) };
     } finally {
       this.displayDepth--;
     }
+  }
+
+  /** The values a shown text is joined from; a single one unless texts are added together. */
+  private pieces(e: Expr): Value[] {
+    if ('cases' in e) {
+      const c = e.cases.find((c) => !c.cond || truthy(this.eval(c.cond)));
+      if (c) return this.pieces(c.value);
+    }
+    if ('fn' in e && e.fn === 'either') {
+      return this.pieces(e.args[this.chooser.choose(e.args.length, `${this.passage}:either`, this.displayDepth > 0)]!);
+    }
+    if ('op' in e && e.op === '+') {
+      const a = this.pieces(e.a), b = this.pieces(e.b);
+      if ([...a, ...b].every((v) => typeof v === 'string')) return [...a, ...b];
+      // Numbers add up, and mixed types fail as they do anywhere else.
+      return [binary('+', join(a), join(b))];
+    }
+    return [this.eval(e)];
   }
 
   /** The output entry of the prompt that is waiting (its arguments were evaluated there). */
@@ -445,9 +477,9 @@ export class Story {
     this.vars[name] = value;
   }
 
-  private addLink(out: Out[], passage: Passage, target: LinkTarget, key: string, args: string[] = [], role?: LinkRole): void {
+  private addLink(out: Out[], passage: Passage, target: LinkTarget, key: string, shown: ShownArgs = { args: [] }, role?: LinkRole): void {
     const id = this.nextLinkId++;
-    const o: Out = { t: 'link', id, key, ...(role ? { role } : {}), args };
+    const o: Out = { t: 'link', id, key, ...(role ? { role } : {}), ...shown };
     const entry: LinkEntry = { passage, replace: target.replace ?? false, container: out, out: o };
     if (target.to !== undefined) entry.to = target.to;
     if (target.reveal !== undefined) entry.reveal = target.reveal;

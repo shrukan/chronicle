@@ -234,6 +234,24 @@ export interface StringEntry {
 /** One language: key → text. */
 export type StringTable = Record<string, StringEntry>;
 
+/**
+ * A translated string table's entry: what `StringEntry` holds, plus the hash of the English text
+ * each version was translated from (`textHash`), so the tester can tell when English has changed.
+ */
+export interface TranslatedEntry extends StringEntry {
+  from: Partial<Record<ReadingMode, string>>;
+}
+
+/**
+ * Words the story logic holds and shows through placeholders (`phrases.<lang>.json`): English →
+ * translation. The logic compares the English words, so they are translated only when shown.
+ */
+export interface Phrases {
+  all: Record<string, string>;
+  /** For one text (by string key) where the word needs another form, e.g. another case. */
+  only?: Record<string, Record<string, string>>;
+}
+
 // ---------------------------------------------------------------------------
 // Extras (`extras.json`): data the app shows outside the story text
 // ---------------------------------------------------------------------------
@@ -319,6 +337,8 @@ export interface GlossaryTerm {
   text: string;
   /** The rule behind it (a section's id). */
   rule?: string;
+  /** In a translation: the name on the components, which are in English. */
+  printed?: string;
 }
 
 /** The game's terms, explained in the app's own words (`glossary.en.json`). */
@@ -326,6 +346,24 @@ export interface Glossary {
   title: string;
   intro: string;
   groups: { id: string; title: string; terms: (GlossaryTerm & { id: string })[] }[];
+}
+
+/**
+ * A translation of the rules (`rules.<lang>.json`): texts only, block by block; pictures, pages
+ * and links stay in the English file. `from`: `textHash` of the English `[title, body]`.
+ */
+export interface RulesTranslation {
+  chapters: string[];
+  sections: Record<string, { title: string; body: RuleBlockText[]; from: string }>;
+}
+export type RuleBlockText = string | { list?: string[]; example?: string[]; alt?: string };
+
+/** A translation of the glossary; `from`: `textHash` of the English `[term, text]`. */
+export interface GlossaryTranslation {
+  title: string;
+  intro: string;
+  groups: Record<string, string>;
+  terms: Record<string, { term: string; text: string; from: string }>;
 }
 
 /**

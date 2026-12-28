@@ -4,22 +4,30 @@ import {
   PLAYER_NAME_VARIABLES,
   Story,
   StoryError,
+  translateArgs,
   ValueError,
   type Out,
   type ReadingMode,
+  type ShownArgs,
   type StorySnapshot,
   type StoryView,
   type TextKind,
   type Value,
 } from '@chronicle/engine';
 import { AudioPlayer } from './audio';
-import { isScenarioId, loadContent, type ScenarioContent, type ScenarioId } from './content';
+import {
+  isScenarioId,
+  loadContent,
+  translateContent,
+  type ScenarioContent,
+  type ScenarioId,
+} from './content';
 import { boxOnly, revealPlainContinues, takeBoxesTogether } from '../utils/auto-steps';
 import { ROUNDS, roundPosition, roundsAfter } from '../utils/rounds';
 import { migrateSave } from '../utils/save-migration';
 import { titleKey } from '../utils/story-output';
 import { newSaveId, SAVE_VERSION, SaveStore, type GameSetup, type UndoStep } from './save-store';
-import { Settings } from './settings';
+import { LANGUAGES, Settings } from './settings';
 
 /**
  * What became of continuing the saved game: `none` when there is none, `changed` when the story
@@ -29,8 +37,8 @@ export type ResumeResult = 'resumed' | 'none' | 'changed' | 'newer';
 
 /** What to tell the players when the saved game can't be continued. */
 export const NOT_RESUMED: Record<'changed' | 'newer', string> = {
-  changed: 'The story has changed in an update since it was saved.',
-  newer: 'A newer version of Chronicle saved it. Reload to update, then continue.',
+  changed: $localize`The story has changed in an update since it was saved.`,
+  newer: $localize`A newer version of Chronicle saved it. Reload to update, then continue.`,
 };
 
 /** How many choices can be undone. */
@@ -53,7 +61,7 @@ export class Game {
   readonly saveId = signal<string | undefined>(undefined);
   /** Loaded content of the current scenario (undefined until loaded). */
   readonly content = signal<ScenarioContent | undefined>(undefined);
-  private readonly loading = new Map<ScenarioId, Promise<ScenarioContent>>();
+  private readonly loading = new Map<string, Promise<ScenarioContent>>();
 
   readonly setup = signal<GameSetup | undefined>(undefined);
   readonly view = signal<StoryView | undefined>(undefined);
@@ -108,9 +116,21 @@ export class Game {
   private readonly undoSteps = signal<UndoStep[]>([]);
   readonly canUndo = computed(() => this.undoSteps().length > 0);
 
+  /** The values for a text's placeholders, in the chosen language. */
+  args(shown: ShownArgs & { key: string }): string[] {
+    return translateArgs(shown, shown.key, this.content()?.phrases);
+  }
+
   /** Looks up a string; placeholders are filled by the rich-text renderer. */
   text(key: string, kind: TextKind = 'instruction'): string {
     const strings = this.content()?.strings;
+    return strings ? resolveText(strings, key, this.settings.readingMode(), kind) : '';
+  }
+
+  /** The English text in every language: the rules' terms are looked up in it. */
+  english(key: string, kind: TextKind = 'instruction'): string {
+    const content = this.content();
+    const strings = content?.source ?? content?.strings;
     return strings ? resolveText(strings, key, this.settings.readingMode(), kind) : '';
   }
 
@@ -356,12 +376,25 @@ export class Game {
     return content;
   }
 
-  /** Loads (once) a scenario's content, without making it the current one. */
+  /** Loads (once) a scenario's content in the chosen language, without making it the current one. */
   contentOf(id: ScenarioId): Promise<ScenarioContent> {
-    let loading = this.loading.get(id);
+    const english = this.once(id, () => loadContent(id));
+    const language = this.settings.language();
+    const translated = LANGUAGES.find((l) => l.code === language)?.scenarios.includes(id);
+    if (language === 'en' || !translated) return english;
+    // Without its translation (offline, say) the story is in English rather than not there.
+    return this.once(`${id}.${language}`, async () =>
+      translateContent(id, await english, language),
+    ).catch(() => english);
+  }
+
+  private once(key: string, load: () => Promise<ScenarioContent>): Promise<ScenarioContent> {
+    let loading = this.loading.get(key);
     if (!loading) {
-      loading = loadContent(id);
-      this.loading.set(id, loading);
+      loading = load();
+      this.loading.set(key, loading);
+      // A failed load (offline, say) is tried again the next time.
+      loading.catch(() => this.loading.delete(key));
     }
     return loading;
   }
