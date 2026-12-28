@@ -45,6 +45,8 @@ interface Stored {
 }
 
 const KEY = 'chronicle.settings';
+/** Set while the app starts again in another language (this tab only). */
+const SWITCHED = 'chronicle.language-switched';
 const DEFAULTS: Stored = {
   language: 'en',
   voice: 'female',
@@ -90,7 +92,26 @@ export class Settings {
     const versions = LANGUAGES.find((l) => l.code === code)?.versions ?? {};
     if (!(this.readingMode() in versions)) this.readingMode.set('full');
     this.store();
+    try {
+      sessionStorage.setItem(SWITCHED, 'true');
+    } catch {
+      // Without it the settings just don't open again.
+    }
     location.reload();
+  }
+
+  /**
+   * Whether the app has just started again in another language: the dialog with the settings
+   * opens again then, where the player was. True only once.
+   */
+  takeLanguageSwitched(): boolean {
+    try {
+      const switched = sessionStorage.getItem(SWITCHED) !== null;
+      sessionStorage.removeItem(SWITCHED);
+      return switched;
+    } catch {
+      return false;
+    }
   }
 
   constructor() {

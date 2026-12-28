@@ -81,7 +81,8 @@ export class Play {
   );
 
   protected readonly logOpen = signal(false);
-  protected readonly pauseOpen = signal(false);
+  /** Stays open when changing the language there starts the app again. */
+  protected readonly pauseOpen = signal(this.settings.takeLanguageSwitched());
 
   private readonly answer = signal({ value: '' });
   protected readonly answerForm = form(this.answer, (p) => required(p.value), {

@@ -13,6 +13,7 @@ import { Game } from '../../../../core/services/game';
 import { Install } from '../../../../core/services/install';
 import { Library } from '../../../../core/services/library';
 import { SavedGames } from '../../../../core/services/saved-games';
+import { Settings } from '../../../../core/services/settings';
 import { WhatsNew } from '../../../../core/services/whats-new';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { SettingsPanel } from '../../../../shared/components/settings-panel/settings-panel';
@@ -43,7 +44,8 @@ export class MainMenu {
   protected readonly toContinue = computed(() =>
     this.saves.value()?.find((s) => s.status === 'ok' && !s.finished),
   );
-  protected readonly settingsOpen = signal(false);
+  /** Stays open when changing the language there starts the app again. */
+  protected readonly settingsOpen = signal(inject(Settings).takeLanguageSwitched());
 
   protected t(key: string, fallback: string): string {
     return this.library.text(key, fallback);

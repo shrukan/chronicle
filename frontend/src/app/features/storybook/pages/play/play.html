@@ -183,8 +183,10 @@
     </div>
   </cr-modal>
 
+  <!-- Opened again after a change of language, it waits for the hand-over: around it, the page
+       would show. -->
   <cr-modal
-    [open]="pauseOpen()"
+    [open]="pauseOpen() && !handover()"
     [dismissable]="true"
     (closed)="pauseOpen.set(false)"
     label="Paused"
