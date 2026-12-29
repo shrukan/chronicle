@@ -84,6 +84,7 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     const dialog = page.locator('dialog[open]');
     await dialog.locator('.sections button').first().waitFor();
     await shotOf('2-rules');
+    await page.waitForTimeout(360); // Taps right after a window opens are ignored (TapGuard).
     await dialog.getByRole('searchbox').fill('occult');
     await dialog.getByRole('button', { name: /WILD/ }).first().click();
     await dialog.locator('article').waitFor();
