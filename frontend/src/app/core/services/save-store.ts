@@ -76,7 +76,7 @@ export class SaveStore {
   private db?: Promise<IDBDatabase>;
 
   private open(): Promise<IDBDatabase> {
-    this.db ??= new Promise((resolve, reject) => {
+    this.db ??= new Promise<IDBDatabase>((resolve, reject) => {
       const req = indexedDB.open(DB, 3);
       req.onupgradeneeded = () => {
         const db = req.result;
@@ -101,9 +101,15 @@ export class SaveStore {
           db.close();
           this.db = undefined;
         };
+        // The browser closed it, e.g. to free memory: the next step opens it again.
+        db.onclose = () => (this.db = undefined);
         resolve(db);
       };
       req.onerror = () => reject(req.error ?? new Error('IndexedDB could not be opened'));
+    }).catch((e: unknown) => {
+      // Not for good: the next step tries again.
+      this.db = undefined;
+      throw e;
     });
     return this.db;
   }
