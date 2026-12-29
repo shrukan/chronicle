@@ -10,6 +10,7 @@ import type {
   TextKind,
 } from '@chronicle/engine';
 import { eachOut } from './story-output';
+import { escapeRegExp, splitNames, straight } from './words';
 
 /** The rules in the chosen language, and finding them: by a storybook page's words, by searching. */
 
@@ -51,8 +52,6 @@ export function glossaryChapter(
   return { title, sections };
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 /**
  * The sections a page's instructions and choices mention, in reading order. Flavour text doesn't
  * count, and terms match in their exact case: the game writes its own words with a capital.
@@ -75,7 +74,7 @@ export function rulesFor(
   const terms = [...targets.keys()].filter((k) => !/^(\{icon|screen):/.test(k));
   terms.sort((a, b) => b.length - a.length);
   if (!terms.length) return [];
-  const mention = new RegExp(`\\{icon:\\w+\\}|\\b(${terms.map(escape).join('|')})s?\\b`, 'g');
+  const mention = new RegExp(`\\{icon:\\w+\\}|\\b(${terms.map(escapeRegExp).join('|')})s?\\b`, 'g');
 
   const found = new Set<RuleSection>();
   const add = (key: string) => targets.get(key)?.forEach((s) => found.add(s));
@@ -116,7 +115,7 @@ export interface RuleHit {
 }
 
 /** Same length as `s`, so positions found in it hold for the original too. */
-const fold = (s: string) => s.toLowerCase().replace(/’/g, "'");
+const fold = (s: string) => straight(s.toLowerCase());
 
 /** Words of a question that say nothing about its subject ("what is a resource?"). */
 const FILLER = new Set(
@@ -127,7 +126,7 @@ const FILLER = new Set(
 );
 
 /** Matches a text at the start of a word: "tie" finds "tied", not "abilities"; "VP" finds "8VP". */
-const wordStart = (s: string) => new RegExp(`(?<!\\p{L})${escape(s)}`, 'u');
+const wordStart = (s: string) => new RegExp(`(?<!\\p{L})${escapeRegExp(s)}`, 'u');
 
 /** The words a query is about; its filler only when there is nothing else. */
 function queryWords(query: string): string[] {
@@ -139,7 +138,9 @@ function queryWords(query: string): string[] {
 
 /** Everything a term is called: "Journal, Journal Track" are two names of one term. */
 const termNames = (t: GlossaryTerm) =>
-  [...t.term.split(', '), ...(t.forms ?? []), ...(t.printed?.split(', ') ?? [])].map(fold);
+  [...splitNames(t.term), ...(t.forms ?? []), ...(t.printed ? splitNames(t.printed) : [])].map(
+    fold,
+  );
 
 /** The terms of the glossary, which is a part of the rules. */
 export function glossaryTerms(sections: readonly RuleSection[]): GlossaryTerm[] {
@@ -164,7 +165,8 @@ export function searchTerms(terms: readonly GlossaryTerm[], query: string): Glos
  */
 export function titleTerms(terms: readonly GlossaryTerm[], section: RuleSection): GlossaryTerm[] {
   const title = fold(section.title).split(/ [-–] /)[0]!;
-  const named = (n: string) => new RegExp(`(?<!\\p{L})${escape(n)}(?!\\p{L})`, 'u').test(title);
+  const named = (n: string) =>
+    new RegExp(`(?<!\\p{L})${escapeRegExp(n)}(?!\\p{L})`, 'u').test(title);
   return terms.filter((t) => t.rule === section.id && termNames(t).some(named));
 }
 

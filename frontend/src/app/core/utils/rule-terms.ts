@@ -6,6 +6,7 @@ import {
   type TextKind,
 } from '@chronicle/engine';
 import type { TextOut } from './story-output';
+import { escapeRegExp, splitNames, straight } from './words';
 
 /** The game's terms in a page's text, which open the rule behind them. */
 
@@ -27,34 +28,29 @@ export interface TermIndex {
   joined: RegExp;
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const plain = (s: string) => s.replace(/’/g, "'");
-/** "Journal, Journal Track" are two names of one term. */
-const names = (term: string) => term.split(', ');
-
 export function termIndex(english: Glossary, translation?: GlossaryTranslation): TermIndex {
   const byForm = new Map<string, { id: string; rule: string }>();
   const printed = new Set<string>();
   for (const t of english.groups.flatMap((g) => g.terms)) {
     if (!t.rule) continue;
     const shown = translation?.terms[t.id] ?? t;
-    for (const form of [...names(shown.term), ...(shown.forms ?? [])])
-      byForm.set(plain(form), { id: t.id, rule: t.rule });
-    if (translation) names(t.term).forEach((n) => printed.add(plain(n)));
+    for (const form of [...splitNames(shown.term), ...(shown.forms ?? [])])
+      byForm.set(straight(form), { id: t.id, rule: t.rule });
+    if (translation) splitNames(t.term).forEach((n) => printed.add(straight(n)));
   }
   // Longest first: "Vanity Estate Upgrade" is not also an "Estate Upgrade".
   const any = (words: Iterable<string>) =>
     [...words]
       .sort((a, b) => b.length - a.length)
-      .map(escape)
+      .map(escapeRegExp)
       .join('|');
   // A translation's printed name belongs to the word before it: "Kirche (Church)".
   const bracket = printed.size ? `(?: \\((?:${any(printed)})\\))?` : '';
   // Not inside a longer word or before a hyphen ("Church-goer"); after one it counts ("A-Experiment").
   const pattern = byForm.size
-    ? `(?<![\\p{L}\\p{N}])(${any([...byForm.keys(), ...(english.names ?? []).map(plain)])})(?![\\p{L}\\p{N}]|-\\p{L})${bracket}`
+    ? `(?<![\\p{L}\\p{N}])(${any([...byForm.keys(), ...(english.names ?? []).map(straight)])})(?![\\p{L}\\p{N}]|-\\p{L})${bracket}`
     : '(?!)';
-  const tiles = (english.names ?? []).map(plain);
+  const tiles = (english.names ?? []).map(straight);
   const joined = tiles.length ? new RegExp(`^ and (?:${any(tiles)})`, 'u') : /(?!)/;
   return { pattern: new RegExp(pattern, 'gu'), byForm, joined };
 }
@@ -81,7 +77,7 @@ export function termLinks(
       const spans = parseMarkup(text(o.key, o.kind), args(o));
       /** The text from a place on, across bold and italics. */
       const from = (span: number, at: number) =>
-        plain(
+        straight(
           spans
             .slice(span)
             .map((s) => (s.t === 'text' ? s.text : ' '))
@@ -90,7 +86,7 @@ export function termLinks(
         );
       spans.forEach((s, span) => {
         if (s.t !== 'text') return;
-        for (const m of plain(s.text).matchAll(index.pattern)) {
+        for (const m of straight(s.text).matchAll(index.pattern)) {
           const term = index.byForm.get(m[1]!);
           if (!term || seen.has(term.id)) continue;
           if (index.joined.test(from(span, m.index + m[0].length))) continue;
