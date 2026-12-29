@@ -42,9 +42,12 @@ export class RulesStore {
   readonly open = signal(false);
   /** The section they open at; the contents when unset. */
   readonly start = signal<string | undefined>(undefined);
+  /** The term they were opened with, explained on top of the section. */
+  readonly startTerm = signal<string | undefined>(undefined);
 
-  show(section?: string): void {
+  show(section?: string, term?: string): void {
     this.start.set(section);
+    this.startTerm.set(term);
     this.open.set(true);
   }
 

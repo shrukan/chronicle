@@ -94,7 +94,9 @@ describe('termLinks', () => {
       (key) => key,
       () => ['Ada'],
     );
-    expect(links.get(page[0]!)).toEqual([{ span: 1, start: 12, end: 18, rule: 'places' }]);
+    expect(links.get(page[0]!)).toEqual([
+      { span: 1, start: 12, end: 18, rule: 'places', id: 'church' },
+    ]);
   });
 
   it('skips a panel that is a button as a whole, not the mention after it', () => {

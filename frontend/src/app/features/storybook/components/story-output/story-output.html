@@ -25,7 +25,7 @@
         [text]="game.text(o.key, o.kind)"
         [args]="game.args(o)"
         [terms]="terms().get(o)"
-        (follow)="rules.show($event)"
+        (follow)="rules.show($event.rule, $event.id)"
         [class]="o.kind"
       />
     }

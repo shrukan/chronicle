@@ -1,14 +1,14 @@
 @for (span of spans(); track $index) {
   @switch (span.t) {
     @case ('text') {
-      @if (span.rule; as rule) {
+      @if (span.term; as term) {
         <!-- A link rather than a button: only its text wraps like the words around it. -->
         <a
           class="term"
           href="rules"
           [class.font-semibold]="span.bold"
           [class.italic]="span.italic"
-          (click)="open($event, rule)"
+          (click)="open($event, term)"
           >{{ span.text }}</a
         >
       } @else {

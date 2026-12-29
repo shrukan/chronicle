@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import type { GlossaryTerm, RuleSection } from '@chronicle/engine';
 import { RulesStore } from '../../../core/services/rules-store';
-import { searchRules } from '../../../core/utils/rules';
+import { glossaryTerms, searchRules, searchTerms, titleTerms } from '../../../core/utils/rules';
 import { RichText } from '../../../features/storybook/components/rich-text/rich-text';
 
 /** Any `RuleBlock`, with a paragraph as `text`: one shape for the template. */
@@ -46,11 +46,25 @@ export class Rulebook {
   readonly onPage = input<RuleSection[]>([]);
   /** The section to open at. */
   readonly start = input<string>();
+  /** The term of the glossary it was opened with. */
+  readonly startTerm = input<string>();
   /** A section was opened, or the contents (undefined). */
   readonly opened = output<string | undefined>();
 
   protected readonly query = signal('');
   protected readonly hits = computed(() => searchRules(this.store.sections(), this.query()));
+
+  private readonly terms = computed(() => glossaryTerms(this.store.sections()));
+  /** Terms the search names: their explanation comes before the sections. */
+  protected readonly found = computed(() => searchTerms(this.terms(), this.query()));
+  private readonly term = linkedSignal(() => this.startTerm());
+  /** In our own words: the term a section was opened with, or those its title names. */
+  protected readonly short = computed(() => {
+    const section = this.section();
+    if (!section) return [];
+    const opened = this.terms().find((t) => t.id === this.term() && t.rule === section.id);
+    return opened ? [opened] : titleTerms(this.terms(), section);
+  });
 
   /** The section being read; the contents when unset. */
   protected readonly section = linkedSignal(() => this.rule(this.start()));
@@ -75,8 +89,9 @@ export class Rulebook {
   private readonly top = viewChild<ElementRef<HTMLElement>>('top');
 
   /** Opens a section (or the contents), read from its top. */
-  protected show(section?: RuleSection, from?: RuleSection): void {
+  protected show(section?: RuleSection, from?: RuleSection, term?: GlossaryTerm): void {
     this.section.set(section);
+    this.term.set(term?.id);
     this.origin.set({ of: section?.id, from });
     this.opened.emit(section?.id);
     afterNextRender(
@@ -87,6 +102,15 @@ export class Rulebook {
         this.top()?.nativeElement.focus({ preventScroll: true });
       },
       { injector: this.injector },
+    );
+  }
+
+  /** Opens a section found by searching, with the term searched for when it is about that. */
+  protected showHit(section: RuleSection): void {
+    this.show(
+      section,
+      undefined,
+      this.found().find((t) => t.rule === section.id),
     );
   }
 

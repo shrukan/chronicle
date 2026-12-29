@@ -39,9 +39,11 @@ describe('RichText', () => {
   it('makes a term a link that opens its rule instead of a page', async () => {
     const fixture = TestBed.createComponent(RichText);
     fixture.componentRef.setInput('text', 'Take {icon:S1_HeartToken}, then visit the Church.');
-    fixture.componentRef.setInput('terms', [{ span: 2, start: 17, end: 23, rule: 'places' }]);
+    fixture.componentRef.setInput('terms', [
+      { span: 2, start: 17, end: 23, rule: 'places', id: 'church' },
+    ]);
     const followed: string[] = [];
-    fixture.componentInstance.follow.subscribe((rule) => followed.push(rule));
+    fixture.componentInstance.follow.subscribe((t) => followed.push(t.rule, t.id));
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
@@ -51,6 +53,6 @@ describe('RichText', () => {
     const click = new MouseEvent('click', { bubbles: true, cancelable: true });
     link.dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
-    expect(followed).toEqual(['places']);
+    expect(followed).toEqual(['places', 'church']);
   });
 });

@@ -3,11 +3,11 @@ import { parseMarkup } from '@chronicle/engine';
 import { Library } from '../../../../core/services/library';
 import type { TermLink } from '../../../../core/utils/rule-terms';
 
-/** A span, with the punctuation an icon keeps or the rule a term opens. */
+/** A span, with the punctuation an icon keeps or the term that opens its rule. */
 type Part = ReturnType<typeof parseMarkup>[number] & {
   tail?: string;
   tailBold?: boolean;
-  rule?: string;
+  term?: TermLink;
 };
 
 /** Renders string-table markup: **bold**, *italic*, {icon:NAME}, {0} placeholders. */
@@ -24,8 +24,8 @@ export class RichText {
 
   /** Terms in the text that open their rule. */
   readonly terms = input<readonly TermLink[]>();
-  /** A term was tapped: the rule's section. */
-  readonly follow = output<string>();
+  /** A term was tapped. */
+  readonly follow = output<TermLink>();
 
   /** The text's spans, with each term as a span of its own. */
   private readonly parts = computed(() => {
@@ -36,9 +36,10 @@ export class RichText {
       if (span.t !== 'text') return [span];
       const parts: Part[] = [];
       let at = 0;
-      for (const { start, end, rule } of terms.filter((t) => t.span === i)) {
+      for (const term of terms.filter((t) => t.span === i)) {
+        const { start, end } = term;
         if (start > at) parts.push({ ...span, text: span.text.slice(at, start) });
-        parts.push({ ...span, text: span.text.slice(start, end), rule });
+        parts.push({ ...span, text: span.text.slice(start, end), term });
         at = end;
       }
       if (at < span.text.length) parts.push({ ...span, text: span.text.slice(at) });
@@ -62,9 +63,9 @@ export class RichText {
     });
   });
 
-  protected open(event: Event, rule: string): void {
+  protected open(event: Event, term: TermLink): void {
     event.preventDefault();
-    this.follow.emit(rule);
+    this.follow.emit(term);
   }
 
   protected iconLabel(name: string): string {

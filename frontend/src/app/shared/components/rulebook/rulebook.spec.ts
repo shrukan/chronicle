@@ -20,7 +20,10 @@ const glossary = {
     {
       id: 'p',
       title: 'Pieces',
-      terms: [{ id: 's', term: 'Servant', text: 'A helper.', rule: 'lost' }],
+      terms: [
+        { id: 's', term: 'Servant', text: 'A helper.', rule: 'lost', forms: ['Servants'] },
+        { id: 'l', term: 'Lost', text: 'Out of play.', rule: 'lost' },
+      ],
     },
   ],
 };
@@ -88,10 +91,23 @@ describe('Rulebook', () => {
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
     expect(el.querySelector('mark')?.textContent).toBe('Lost');
-    expect(el.querySelectorAll('.sections button').length).toBe(1);
-    await tap('Servants');
+    expect(el.querySelector('.terms button')?.textContent).toContain('Out of play.');
+    await tap('Sent to');
+    expect(el.querySelector('.short')?.textContent).toContain('Out of play.');
     await tap('Search results');
     expect(el.querySelector('input')?.value).toBe('lost');
+  });
+
+  it('explains in short the term it was opened with, or the one a section is named after', async () => {
+    const { fixture, el, tap } = await open();
+    await tap('Servants');
+    expect(el.querySelector('.short')?.textContent).toContain('A helper.');
+    await tap('End of a Round');
+    expect(el.querySelector('.short')).toBeNull();
+    fixture.componentRef.setInput('startTerm', 'l');
+    fixture.componentRef.setInput('start', 'lost');
+    await fixture.whenStable();
+    expect(el.querySelector('.short')?.textContent).toContain('Out of play.');
   });
 
   it('opens at a section, with the contents one step back', async () => {

@@ -333,6 +333,7 @@ export type RuleBlock =
   | { terms: GlossaryTerm[] };
 
 export interface GlossaryTerm {
+  id?: string;
   term: string;
   text: string;
   /** The rule behind it (a section's id). */

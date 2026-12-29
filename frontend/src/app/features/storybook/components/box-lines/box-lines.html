@@ -6,7 +6,7 @@
           [text]="game.text(line.key, line.kind)"
           [args]="game.args(line)"
           [terms]="terms().get(line)"
-          (follow)="rules.show($event)"
+          (follow)="rules.show($event.rule, $event.id)"
         />
       </li>
     }
@@ -19,7 +19,7 @@
           [text]="game.text(line.key, line.kind)"
           [args]="game.args(line)"
           [terms]="terms().get(line)"
-          (follow)="rules.show($event)"
+          (follow)="rules.show($event.rule, $event.id)"
         />
       </li>
     }

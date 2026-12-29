@@ -1,5 +1,13 @@
 import type { Out, RuleSection } from '@chronicle/engine';
-import { glossaryChapter, plainText, rulesFor, searchRules, translateRules } from './rules';
+import {
+  glossaryChapter,
+  plainText,
+  rulesFor,
+  searchRules,
+  searchTerms,
+  titleTerms,
+  translateRules,
+} from './rules';
 
 const SECTIONS: RuleSection[] = [
   {
@@ -78,6 +86,52 @@ describe('searchRules', () => {
   it('lists title matches first', () => {
     const more = [{ id: 'x', title: 'X', page: 9, body: ['About servants.'] }, ...SECTIONS];
     expect(searchRules(more, 'servants').map((h) => h.section.id)).toEqual(['lost', 'x']);
+  });
+});
+
+describe('searchTerms', () => {
+  const terms = [
+    { id: 'track', term: 'Journal, Journal Track', text: '' },
+    { id: 'r', term: 'Ressource', text: '', forms: ['Ressourcen'], printed: 'Resource' },
+    { id: 'j', term: 'Journ', text: '' },
+  ];
+  const found = (q: string) => searchTerms(terms, q).map((t) => t.id);
+
+  it('knows every name and form, the exact one first', () => {
+    expect(found('What is a resource?')).toEqual(['r']);
+    expect(found('ressourcen')).toEqual(['r']);
+    expect(found('journal track')).toEqual(['track']);
+    expect(found('journ')).toEqual(['j', 'track']);
+    expect(found('track')).toEqual(['track']);
+  });
+
+  it('waits for three letters unless they are the whole name', () => {
+    expect(found('jo')).toEqual([]);
+    expect(found('')).toEqual([]);
+  });
+});
+
+describe('titleTerms', () => {
+  const term = (id: string, name: string, forms: string[] = [], rule = 'r') => ({
+    id,
+    term: name,
+    text: '',
+    forms,
+    rule,
+  });
+  const terms = [
+    term('in', 'Ingredient', ['Ingredients']),
+    term('park', 'Park'),
+    term('s', 'Servant', ['Servants']),
+    term('sp', 'Spouse'),
+    term('other', 'Servants', [], 'elsewhere'),
+  ];
+  const about = (title: string) => titleTerms(terms, { id: 'r', title, body: [] }).map((t) => t.id);
+
+  it('finds every term of the section in its title, but not after a dash', () => {
+    expect(about('Servants (and Spouse)')).toEqual(['s', 'sp']);
+    expect(about('Ingredients - Park')).toEqual(['in']);
+    expect(about('Parking')).toEqual([]);
   });
 });
 

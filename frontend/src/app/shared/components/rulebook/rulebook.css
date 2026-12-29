@@ -116,7 +116,7 @@ mark {
 .toc:focus {
   outline: none;
 }
-article p {
+article > p {
   margin: 0 0 0.8rem;
 }
 article ul,
@@ -158,6 +158,19 @@ article .terms li {
   margin-left: 0.4rem;
   color: var(--color-muted);
 }
+/* The terms a search names, below its field. */
+.toc > .terms {
+  margin-top: 0.6rem;
+}
+/* The glossary's explanation above a rule: no frame, those are the rulebook's. */
+.short {
+  margin: 0 0 1.1rem;
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 3px solid var(--color-accent-text);
+}
+.short p {
+  margin: 0.15rem 0 0;
+}
 /* The rulebook's framed notes and examples: a double line around italics. */
 .example {
   margin: 0.3rem 0 1.1rem;
@@ -166,6 +179,9 @@ article .terms li {
   border-radius: 0.5rem;
   background: var(--color-field);
   font-style: italic;
+}
+.example p {
+  margin: 0 0 0.8rem;
 }
 .example > :last-child {
   margin-bottom: 0;

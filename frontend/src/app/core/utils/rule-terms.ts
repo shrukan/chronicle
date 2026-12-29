@@ -15,6 +15,8 @@ export interface TermLink {
   start: number;
   end: number;
   rule: string;
+  /** The term's id in the glossary. */
+  id: string;
 }
 
 /** Every form of the terms that have a rule, in the language shown. */
@@ -93,7 +95,7 @@ export function termLinks(
           if (!term || seen.has(term.id)) continue;
           if (index.joined.test(from(span, m.index + m[0].length))) continue;
           seen.add(term.id);
-          found.push({ span, start: m.index, end: m.index + m[0].length, rule: term.rule });
+          found.push({ span, start: m.index, end: m.index + m[0].length, ...term });
         }
       });
       if (found.length) links.set(o, found);

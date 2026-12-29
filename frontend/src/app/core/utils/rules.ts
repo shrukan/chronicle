@@ -1,5 +1,6 @@
 import type {
   Glossary,
+  GlossaryTerm,
   GlossaryTranslation,
   Out,
   RuleBlock,
@@ -38,9 +39,11 @@ export function glossaryChapter(
 ): Rules['chapters'][number] {
   const { title, intro } = translation ?? english;
   const sections = english.groups.map((g): RuleSection => {
-    const terms = g.terms.map(({ id, term, text, rule }) => {
+    const terms = g.terms.map(({ id, term, text, rule, forms }) => {
       const own = translation?.terms[id];
-      return own ? { term: own.term, text: own.text, rule, printed: term } : { term, text, rule };
+      return own
+        ? { id, term: own.term, text: own.text, rule, forms: own.forms, printed: term }
+        : { id, term, text, rule, forms };
     });
     const title = translation?.groups[g.id] ?? g.title;
     return { id: `glossary-${g.id}`, title, body: [intro, { terms }] };
@@ -126,12 +129,48 @@ const FILLER = new Set(
 /** Matches a text at the start of a word: "tie" finds "tied", not "abilities"; "VP" finds "8VP". */
 const wordStart = (s: string) => new RegExp(`(?<!\\p{L})${escape(s)}`, 'u');
 
-/** Sections with every word of the query; by title first, then by the whole phrase. */
-export function searchRules(sections: readonly RuleSection[], query: string): RuleHit[] {
+/** The words a query is about; its filler only when there is nothing else. */
+function queryWords(query: string): string[] {
   const all = fold(query)
     .split(/[\s?!.,;:"“”]+/)
     .filter(Boolean);
-  const words = all.some((w) => !FILLER.has(w)) ? all.filter((w) => !FILLER.has(w)) : all;
+  return all.some((w) => !FILLER.has(w)) ? all.filter((w) => !FILLER.has(w)) : all;
+}
+
+/** Everything a term is called: "Journal, Journal Track" are two names of one term. */
+const termNames = (t: GlossaryTerm) =>
+  [...t.term.split(', '), ...(t.forms ?? []), ...(t.printed?.split(', ') ?? [])].map(fold);
+
+/** The terms of the glossary, which is a part of the rules. */
+export function glossaryTerms(sections: readonly RuleSection[]): GlossaryTerm[] {
+  return sections.flatMap((s) =>
+    s.body.flatMap((b) => (typeof b === 'object' && 'terms' in b ? b.terms : [])),
+  );
+}
+
+/** The terms a query names, at most three: the exact name first, then names with a word like it. */
+export function searchTerms(terms: readonly GlossaryTerm[], query: string): GlossaryTerm[] {
+  const phrase = queryWords(query).join(' ');
+  if (!phrase) return [];
+  const named = (is: (name: string) => boolean) => terms.filter((t) => termNames(t).some(is));
+  // One or two letters begin too many words.
+  const like = phrase.length < 3 ? /(?!)/ : wordStart(phrase);
+  return [...new Set([...named((n) => n === phrase), ...named((n) => like.test(n))])].slice(0, 3);
+}
+
+/**
+ * The terms a section is about: those it is the rule of, when its title names them. What follows
+ * a dash only lists places ("Ingredients - Park, Blacksmith").
+ */
+export function titleTerms(terms: readonly GlossaryTerm[], section: RuleSection): GlossaryTerm[] {
+  const title = fold(section.title).split(/ [-–] /)[0]!;
+  const named = (n: string) => new RegExp(`(?<!\\p{L})${escape(n)}(?!\\p{L})`, 'u').test(title);
+  return terms.filter((t) => t.rule === section.id && termNames(t).some(named));
+}
+
+/** Sections with every word of the query; by title first, then by the whole phrase. */
+export function searchRules(sections: readonly RuleSection[], query: string): RuleHit[] {
+  const words = queryWords(query);
   if (!words.length) return [];
   const phrase = words.join(' ');
   const starts = words.map(wordStart);
