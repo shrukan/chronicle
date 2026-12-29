@@ -97,14 +97,14 @@ features/<feature>/pages/<name>/        routed pages
 features/<feature>/components/<name>/   components only that feature uses
 features/<feature>/utils/               plain helpers only that feature uses (storybook:
                                         page layout, panels, play session)
-shared/components/<name>/        reused across features: modal (+ modal-stack), tabs, rulebook,
+shared/components/<name>/        reused across features: modal (+ modal-stack), tabs, rulebook, rich-text,
                                  settings-panel, round-bar
 shared/directives/<name>/        e.g. autofocus
 shared/utils/                    e.g. duration formatting
 ```
 
 Features: `menu` (main menu, title scene), `saves` (the list of saved games), `setup` (player
-count to scenario choice), `storybook` (play page; story output, rich text, box lines, screen
+count to scenario choice), `storybook` (play page; story output, box lines, screen
 cards for end of round / votes / special events / scoring hand-off, log book), `scoring`, `endings`, `info`
 (about, help, rules, what's new), `dev` (the `/voices` test page, development builds only). Put a new
 component in the feature that uses it; move it to `shared/` only once a second feature needs it.

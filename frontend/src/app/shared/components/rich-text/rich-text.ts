@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { parseMarkup } from '@chronicle/engine';
-import { Library } from '../../../../core/services/library';
-import type { TermLink } from '../../../../core/utils/rule-terms';
+import { Library } from '../../../core/services/library';
+import type { TermLink } from '../../../core/utils/rule-terms';
 
 /** A span, with the punctuation an icon keeps or the term that opens its rule. */
 type Part = ReturnType<typeof parseMarkup>[number] & {

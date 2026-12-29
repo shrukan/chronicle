@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { SETUP_CONTINUE_KEY, type Out } from '@chronicle/engine';
 import { Game } from '../../../../core/services/game';
 import { Library } from '../../../../core/services/library';
-import { RichText } from '../rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 import { ScreenCard } from '../screen-card/screen-card';
 import { RulesStore } from '../../../../core/services/rules-store';
 import type { TermLink } from '../../../../core/utils/rule-terms';

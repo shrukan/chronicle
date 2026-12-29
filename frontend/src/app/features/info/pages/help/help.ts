@@ -5,7 +5,7 @@ import { AudioPlayer } from '../../../../core/services/audio';
 import { Install } from '../../../../core/services/install';
 import { Library } from '../../../../core/services/library';
 import { Settings } from '../../../../core/services/settings';
-import { RichText } from '../../../storybook/components/rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
 import { Tabs } from '../../../../shared/components/tabs/tabs';
 

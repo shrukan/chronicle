@@ -5,7 +5,7 @@ import { Game } from '../../../../core/services/game';
 import { RulesStore } from '../../../../core/services/rules-store';
 import type { TermLink } from '../../../../core/utils/rule-terms';
 import type { TextOut } from '../../../../core/utils/story-output';
-import { RichText } from '../rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 /**
  * A box's lines as a list, when the content says they read that way (`list` of a block):

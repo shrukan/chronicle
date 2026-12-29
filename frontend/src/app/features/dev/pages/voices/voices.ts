@@ -12,7 +12,7 @@ import { AudioPlayer } from '../../../../core/services/audio';
 import { loadContent, SCENARIOS } from '../../../../core/services/content';
 import { Library } from '../../../../core/services/library';
 import { LANGUAGES } from '../../../../core/services/settings';
-import { RichText } from '../../../storybook/components/rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 /**
  * Development only: each scenario's introduction in every version, with a player per narrator,

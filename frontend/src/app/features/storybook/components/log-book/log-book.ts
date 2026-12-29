@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { Game } from '../../../../core/services/game';
 import { Library } from '../../../../core/services/library';
-import { RichText } from '../rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 const PER_PAGE = 4;
 

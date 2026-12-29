@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Library } from '../../../../core/services/library';
+import { Library } from '../../../core/services/library';
 import { RichText } from './rich-text';
 
 describe('RichText', () => {

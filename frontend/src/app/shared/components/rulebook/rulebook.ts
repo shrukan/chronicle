@@ -16,7 +16,7 @@ import {
 import type { GlossaryTerm, RuleSection } from '@chronicle/engine';
 import { RulesStore } from '../../../core/services/rules-store';
 import { glossaryTerms, searchRules, searchTerms, titleTerms } from '../../../core/utils/rules';
-import { RichText } from '../../../features/storybook/components/rich-text/rich-text';
+import { RichText } from '../rich-text/rich-text';
 
 /** Any `RuleBlock`, with a paragraph as `text`: one shape for the template. */
 interface Block {

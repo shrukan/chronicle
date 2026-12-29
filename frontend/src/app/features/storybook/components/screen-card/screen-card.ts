@@ -23,7 +23,7 @@ import {
   roundPosition,
 } from '../../../../core/utils/rounds';
 import { Modal } from '../../../../shared/components/modal/modal';
-import { RichText } from '../rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 
 type Screen = Extract<Out, { t: 'ui' }>;
 

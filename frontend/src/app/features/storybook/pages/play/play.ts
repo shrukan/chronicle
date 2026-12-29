@@ -24,7 +24,7 @@ import { Library } from '../../../../core/services/library';
 import { Settings } from '../../../../core/services/settings';
 import { LogBook } from '../../components/log-book/log-book';
 import { RoundBar } from '../../../../shared/components/round-bar/round-bar';
-import { RichText } from '../../components/rich-text/rich-text';
+import { RichText } from '../../../../shared/components/rich-text/rich-text';
 import { ScreenCard } from '../../components/screen-card/screen-card';
 import { StoryOutput } from '../../components/story-output/story-output';
 import { formatDuration } from '../../../../shared/utils/duration';
