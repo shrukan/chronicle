@@ -69,12 +69,15 @@ const madeFor = new WeakMap<StorySnapshot, Scenario>();
 
 /**
  * Short hash of a passage's nodes (FNV-1a over its JSON, without the source reference). Text
- * edits don't change it – they live in the string tables – but added or removed nodes do.
+ * edits don't change it – they live in the string tables – nor does how a box's lines are shown
+ * (`list`), but added or removed nodes do.
  */
 export function passageFingerprint(passage: Passage): string {
   let hash = fingerprints.get(passage);
   if (hash === undefined) {
-    const json = JSON.stringify({ body: passage.body, fragments: passage.fragments });
+    const json = JSON.stringify({ body: passage.body, fragments: passage.fragments }, (key, value: unknown) =>
+      key === 'list' && typeof value === 'string' ? undefined : value,
+    );
     let h = 0x811c9dc5;
     for (let i = 0; i < json.length; i++) h = Math.imul(h ^ json.charCodeAt(i), 0x01000193);
     hash = (h >>> 0).toString(16).padStart(8, '0');

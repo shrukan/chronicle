@@ -2,12 +2,7 @@
   <ol class="steps">
     @for (line of lines(); track $index) {
       <li>
-        <cr-rich-text
-          [text]="game.text(line.key, line.kind)"
-          [args]="game.args(line)"
-          [terms]="terms().get(line)"
-          (follow)="rules.show($event.rule, $event.id)"
-        />
+        <ng-container [ngTemplateOutlet]="pieces" [ngTemplateOutletContext]="{ line }" />
       </li>
     }
   </ol>
@@ -15,13 +10,19 @@
   <ul class="items">
     @for (line of lines(); track $index) {
       <li>
-        <cr-rich-text
-          [text]="game.text(line.key, line.kind)"
-          [args]="game.args(line)"
-          [terms]="terms().get(line)"
-          (follow)="rules.show($event.rule, $event.id)"
-        />
+        <ng-container [ngTemplateOutlet]="pieces" [ngTemplateOutletContext]="{ line }" />
       </li>
     }
   </ul>
 }
+
+<ng-template #pieces let-line="line">
+  @for (piece of line; track $index) {
+    <cr-rich-text
+      [text]="game.text(piece.key, piece.kind)"
+      [args]="game.args(piece)"
+      [terms]="terms().get(piece)"
+      (follow)="rules.show($event.rule, $event.id)"
+    />
+  }
+</ng-template>

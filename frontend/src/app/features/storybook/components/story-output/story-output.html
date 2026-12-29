@@ -95,12 +95,10 @@
 }
 <!-- A box's content; lines the content marks as a list (items or steps) become one. -->
 <ng-template #boxBody let-box>
-  @if (box.list) {
-    <cr-box-lines
-      [terms]="terms()"
-      [lines]="lines(box.children)"
-      [numbered]="box.list === 'steps'"
-    />
+  @let lines = boxLines(box.children);
+  <!-- Some lines depend on the game: a single one is no list. -->
+  @if (box.list && lines.length > 1) {
+    <cr-box-lines [terms]="terms()" [lines]="lines" [numbered]="box.list === 'steps'" />
     <cr-story-output
       [items]="besideLines(box.children)"
       [terms]="terms()"

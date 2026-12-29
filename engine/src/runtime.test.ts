@@ -229,6 +229,11 @@ describe('Story', () => {
     // A text added at the top of B: B.1 is now another text.
     const changed = scenario({ A: sc.passages['A']!, B: { body: [{ t: 'text', key: 'B.1', kind: 'narrative' }, { t: 'text', key: 'B.2', kind: 'narrative' }] } });
     assert.deepEqual(snapshotProblems(changed, snap), ['passage "B" changed']);
+    // How a box's lines are shown is no change: saves from before still fit.
+    const boxed = (list?: 'steps') => scenario({ A: { body: [{ t: 'block', style: 'setup', ...(list ? { list } : {}), body: [] }] } });
+    const before = new Story(boxed());
+    before.start();
+    assert.deepEqual(snapshotProblems(boxed('steps'), before.snapshot()), []);
     // Snapshots from before fingerprints are not checked for it.
     assert.deepEqual(snapshotProblems(changed, { ...snap, sources: undefined }), []);
   });

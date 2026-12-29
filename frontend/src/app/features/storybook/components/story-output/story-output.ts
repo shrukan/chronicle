@@ -5,9 +5,9 @@ import { Game } from '../../../../core/services/game';
 import { Library } from '../../../../core/services/library';
 import { RichText } from '../rich-text/rich-text';
 import { ScreenCard } from '../screen-card/screen-card';
-import type { TextOut } from '../../../../core/utils/story-output';
 import { RulesStore } from '../../../../core/services/rules-store';
 import type { TermLink } from '../../../../core/utils/rule-terms';
+import { boxLines } from '../../utils/box-lines';
 import { panels, type Panel } from '../../utils/panels';
 import { BoxLines } from '../box-lines/box-lines';
 
@@ -43,17 +43,14 @@ export class StoryOutput {
     return false;
   }
 
-  /** Line breaks at the start or end of a block only add empty space. */
-  /** A listed box's lines: its texts, in order. */
-  protected lines(out: Out[]): TextOut[] {
-    return out.filter((o): o is TextOut => o.t === 'text');
-  }
+  protected readonly boxLines = boxLines;
 
   /** What a listed box holds besides its lines (e.g. a box's Accept). */
   protected besideLines(out: Out[]): Out[] {
     return out.filter((o) => o.t !== 'text' && o.t !== 'br');
   }
 
+  /** Line breaks at the start or end of a block only add empty space. */
   protected trim(out: Out[]): Out[] {
     let start = 0,
       end = out.length;
