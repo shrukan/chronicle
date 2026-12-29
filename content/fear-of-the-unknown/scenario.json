@@ -827,6 +827,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "items",
          "body": [
           {
            "t": "set",
@@ -3260,6 +3261,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "items",
          "body": [
           {
            "t": "set",
@@ -3934,6 +3936,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "items",
          "body": [
           {
            "t": "set",
@@ -6747,6 +6750,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "items",
          "body": [
           {
            "t": "set",
@@ -7019,6 +7023,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "items",
          "body": [
           {
            "t": "set",
@@ -8394,6 +8399,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "steps",
          "body": [
           {
            "t": "set",
@@ -8817,6 +8823,7 @@
         {
          "t": "block",
          "style": "setup",
+         "list": "steps",
          "body": [
           {
            "t": "br"
@@ -9636,6 +9643,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -15434,6 +15442,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -15880,6 +15889,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "set",
@@ -16216,6 +16226,7 @@
     {
      "t": "block",
      "style": "setupEvent",
+     "list": "steps",
      "body": [
       {
        "t": "set",
@@ -21047,6 +21058,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -24515,6 +24527,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -25298,6 +25311,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -27825,6 +27839,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "set",
@@ -31806,6 +31821,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -31987,6 +32003,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -32157,6 +32174,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -34709,6 +34727,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -39030,6 +39049,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -39675,6 +39695,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "set",
@@ -57603,6 +57624,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -60959,6 +60981,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -65393,6 +65416,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "set",
@@ -66978,6 +67002,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -67884,6 +67909,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "set",
@@ -72234,6 +72260,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -74317,6 +74344,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -74483,6 +74511,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "items",
       "body": [
        {
         "t": "set",
@@ -78650,6 +78679,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "if",
@@ -79159,6 +79189,7 @@
      {
       "t": "block",
       "style": "setupEvent",
+      "list": "steps",
       "body": [
        {
         "t": "if",
