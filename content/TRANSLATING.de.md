@@ -38,7 +38,7 @@ a place, a card or an action space**: „wenn jemand die Kirche (Church) besucht
 - „Verschollen“ has no article: „auf Verschollen“, „aus Verschollen“.
 - 1 Wissen in Chemie, Chemie-Wissen, okkultes Wissen, but „kein Okkultes“ with no noun after it;
   Experimentkarte, Experimentstapel.
-- Tracks: Wahnsinnsleiste, Unheimlichkeitsleiste, Mob-Leiste, Tagebuchleiste (Journal),
+- Tracks: Wahnsinnsleiste, Verrufsleiste, Mob-Leiste, Tagebuchleiste (Journal),
   Forschungsleiste. They carry markers, not figures: Mob-Marker, Verdachtsmarker.
 - Action names used as a name stand in quotation marks, the bracket inside: „Experiment durchführen
   (Perform Experiment)“.
@@ -50,6 +50,7 @@ a place, a card or an action space**: „wenn jemand die Kirche (Church) besucht
 | round, generation; GENERATION I | Runde, Generation; GENERATION I |
 | End of Round, End of Generation | Rundenende, Generationsende |
 | Special Event | das besondere Ereignis |
+| creepy as a word in a sentence | unheimlich („unheimliche Aktionen“); the penalty itself is Verruf |
 | Mayor | der Bürgermeister (the office: das Bürgermeisteramt) |
 | University | die Universität (University) |
 | Hospital | das Hospital, in the story too (not „Krankenhaus“) |

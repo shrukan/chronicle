@@ -315,7 +315,7 @@
     },
     "angry-mob": {
       "term": "Wütender Mob",
-      "text": "Der Zorn der Stadtbewohner. Holt sein Marker deinen Marker für Unheimlichkeit ein, darfst du in der Stadt nichts mehr tun.",
+      "text": "Der Zorn der Stadtbewohner. Holt sein Marker deinen Marker für Verruf ein, darfst du in der Stadt nichts mehr tun.",
       "forms": [
         "Wütenden Mob",
         "Wütenden Mobs",
@@ -327,9 +327,9 @@
       "from": "69980c49"
     },
     "creepy": {
-      "term": "Unheimlichkeit",
+      "term": "Verruf",
       "text": "Wie verdächtig dich die Stadtbewohner finden. Teilt sich die Leiste mit dem Wütenden Mob.",
-      "forms": ["Unheimlichkeitsleiste"],
+      "forms": ["Verrufsleiste"],
       "from": "7f6028fb"
     },
     "suspicion": {

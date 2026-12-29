@@ -3,7 +3,7 @@
     "Das Spiel",
     "Dein Zug",
     "Stadt",
-    "Leisten für Wütenden Mob, Unheimlichkeit und Wahnsinn",
+    "Leisten für Wütenden Mob, Verruf und Wahnsinn",
     "Aktionen auf dem Anwesen",
     "Experimente",
     "Abschlüsse und Wertung",
@@ -53,7 +53,7 @@
         },
         {
           "example": [
-            "Wenn auf einem Ausbau eine Strafe steht, musst du diese Strafe auch zu Beginn jeder Generation erleiden. Hast du zum Beispiel einen Dungeon, erhältst du zu Beginn jeder Generation 1 Unheimlichkeit und 1 Wahnsinn."
+            "Wenn auf einem Ausbau eine Strafe steht, musst du diese Strafe auch zu Beginn jeder Generation erleiden. Hast du zum Beispiel einen Dungeon, erhältst du zu Beginn jeder Generation 1 Verruf und 1 Wahnsinn."
           ]
         }
       ],
@@ -155,14 +155,14 @@
       "from": "57fe59b5"
     },
     "penalty-locations": {
-      "title": "Orte mit Unheimlichkeit, Wahnsinn und Wütendem Mob",
+      "title": "Orte mit Verruf, Wahnsinn und Wütendem Mob",
       "body": [
-        "Manche Orte in der Stadt haben einen dunkleren Hintergrund mit Zacken und Strafsymbole auf dem Rand. Das kennzeichnet einen Ort, den die Stadtbewohner für verdächtig halten. Wenn du Figuren auf einen solchen Ort setzt, musst du auch die angegebene Strafe (oder Strafen) erleiden. Wenn du Wahnsinn oder Unheimlichkeit erhältst, bewege deinen Marker auf der passenden Leiste ein Feld **nach rechts**. Wenn du den Mob erzürnst, bewege den Mob-Marker ein Feld **nach links**. Egal wie viele Figuren du für eine einzelne Aktion setzt, du erleidest die Strafe nur **einmal pro Zug**. Deine eigene Figur (Self) erlaubt dir zum Beispiel, den Effekt eines Ortes zweimal zu nutzen, du erhältst den Nachteil aber nur einmal.",
+        "Manche Orte in der Stadt haben einen dunkleren Hintergrund mit Zacken und Strafsymbole auf dem Rand. Das kennzeichnet einen Ort, den die Stadtbewohner für verdächtig halten. Wenn du Figuren auf einen solchen Ort setzt, musst du auch die angegebene Strafe (oder Strafen) erleiden. Wenn du Wahnsinn oder Verruf erhältst, bewege deinen Marker auf der passenden Leiste ein Feld **nach rechts**. Wenn du den Mob erzürnst, bewege den Mob-Marker ein Feld **nach links**. Egal wie viele Figuren du für eine einzelne Aktion setzt, du erleidest die Strafe nur **einmal pro Zug**. Deine eigene Figur (Self) erlaubt dir zum Beispiel, den Effekt eines Ortes zweimal zu nutzen, du erhältst den Nachteil aber nur einmal.",
         {
           "example": [
-            "John möchte 2 Leichen vom Friedhof (Cemetery) sammeln. Annette hat dort bereits einen Diener gesetzt. John beschließt, seine eigene Figur dorthin zu setzen. Er sammelt 2 Leichen vom Friedhof und muss den zusätzlichen $1 nicht bezahlen (weil er seine eigene Figur setzt). Danach erleidet er die Strafe für diesen Ort – 1 Unheimlichkeit und 1 Wütender Mob – nur einmal."
+            "John möchte 2 Leichen vom Friedhof (Cemetery) sammeln. Annette hat dort bereits einen Diener gesetzt. John beschließt, seine eigene Figur dorthin zu setzen. Er sammelt 2 Leichen vom Friedhof und muss den zusätzlichen $1 nicht bezahlen (weil er seine eigene Figur setzt). Danach erleidet er die Strafe für diesen Ort – 1 Verruf und 1 Wütender Mob – nur einmal."
           ],
-          "alt": "Eine eigene Figur (Self) auf dem besetzten Friedhof (Cemetery) bringt 2 Leichen, 1 Unheimlichkeit und 1 Wütenden Mob"
+          "alt": "Eine eigene Figur (Self) auf dem besetzten Friedhof (Cemetery) bringt 2 Leichen, 1 Verruf und 1 Wütenden Mob"
         }
       ],
       "from": "24f1871f"
@@ -255,10 +255,10 @@
           "alt": "Die Bauplätze nach den ersten drei kosten $1 oder $2"
         },
         "Wenn deine ersten drei Bauplätze voll sind und du einen Ausbau erhältst, **musst** du entweder das auf dem nächsten freien Bauplatz angegebene $ ausgeben, um dein Anwesen um das nächste Feld zu erweitern (immer von links nach rechts), **ODER** einen Ausbau von deinem Anwesen ablegen und den neuen Ausbau auf diesem Bauplatz bauen. Das abgelegte Plättchen kommt zurück in die Spielschachtel. Du musst von links nach rechts erweitern: Du darfst nicht zuerst auf einem teureren Bauplatz bauen.",
-        "Bei Ausbauten mit Strafen für Wahnsinn oder Unheimlichkeit (mit einem Rahmen aus rissigem Stein) musst du die Strafe erleiden, **wenn du das Plättchen kaufst, und erneut zu Beginn jeder Generation**. Bewege deinen Marker auf der passenden Leiste für jedes abgebildete Symbol ein Feld nach rechts.",
+        "Bei Ausbauten mit Strafen für Wahnsinn oder Verruf (mit einem Rahmen aus rissigem Stein) musst du die Strafe erleiden, **wenn du das Plättchen kaufst, und erneut zu Beginn jeder Generation**. Bewege deinen Marker auf der passenden Leiste für jedes abgebildete Symbol ein Feld nach rechts.",
         {
           "example": [
-            "Annette möchte den Ausbau Hedge Maze für $2 kaufen. Ihre ersten drei Bauplätze sind jedoch schon mit Ausbauten belegt. Sie könnte ein vorhandenes Plättchen ablegen, aber da sie genug $ hat, bezahlt sie insgesamt $3 und legt den Ausbau auf den nächsten freien Bauplatz von links nach rechts. Auf dem Hedge Maze steht ein Symbol für Unheimlichkeit, daher bewegt sie ihren Marker auf der Unheimlichkeitsleiste 1 Feld vorwärts."
+            "Annette möchte den Ausbau Hedge Maze für $2 kaufen. Ihre ersten drei Bauplätze sind jedoch schon mit Ausbauten belegt. Sie könnte ein vorhandenes Plättchen ablegen, aber da sie genug $ hat, bezahlt sie insgesamt $3 und legt den Ausbau auf den nächsten freien Bauplatz von links nach rechts. Auf dem Hedge Maze steht ein Symbol für Verruf, daher bewegt sie ihren Marker auf der Verrufsleiste 1 Feld vorwärts."
           ]
         }
       ],
@@ -279,23 +279,23 @@
       "from": "3c0fa502"
     },
     "angry-mob": {
-      "title": "Leiste für Wütenden Mob und Unheimlichkeit",
+      "title": "Leiste für Wütenden Mob und Verruf",
       "body": [
         "Manche deiner Aktionen verlangen, dass du Marker auf diesen Leisten bewegst.",
         {
-          "alt": "Die gemeinsame Leiste: Unheimlichkeit bewegt sich nach rechts, der Wütende Mob nach links"
+          "alt": "Die gemeinsame Leiste: Verruf bewegt sich nach rechts, der Wütende Mob nach links"
         },
         "Diese Leiste zeigt sowohl, wie unheimlich du den Stadtbewohnern insgesamt erscheinst, als auch, wie aufgebracht sie sind. Deshalb teilen sich diese gegensätzlichen Kräfte dieselbe Leiste.",
         "Der Verdachtsmarker legt den höchsten Wert für den Mob-Marker fest. Er versperrt die Leiste und verhindert, dass sich der Mob-Marker nach rechts auf oder über das Feld bewegt, auf dem der Verdachtsmarker gerade liegt.",
         {
-          "alt": "Der Mob-Marker auf demselben Feld wie ein Marker für Unheimlichkeit"
+          "alt": "Der Mob-Marker auf demselben Feld wie ein Marker für Verruf"
         },
         "Wenn du Aktionen ausführst, die die Stadtbewohner erzürnen, bewegt sich der Mob-Marker jedoch weiter nach links. Wenn du unheimliche Aktionen ausführst, bewegt sich dein Marker weiter nach rechts. Und wenn sie sich je begegnen, jagt dich der Wütende Mob mit Fackeln und hoch erhobenen Mistgabeln aus der Stadt.",
         "Immer wenn dein Marker vom Mob-Marker eingeholt oder überholt wird, **darfst du mit keiner deiner Figuren mehr Aktionen in der Stadt ausführen.**",
         "**Ausnahme!:** Die **Kirche (Church)** ist immer von dieser Regel ausgenommen. Auch wenn dich der Wütende Mob eingeholt hat, darfst du immer Diener oder deine eigene Figur (Self) zur Kirche schicken (falls die Kirche verfügbar ist), um in den Augen der Stadtbewohner weniger unheimlich zu wirken. Sobald du nicht mehr eingeholt bist, darfst du wieder wie gewohnt Aktionen ausführen.",
         {
           "example": [
-            "Vom Wütenden Mob eingeholt zu werden, kann deine Möglichkeiten stark einschränken, da keine deiner Figuren Aktionen in der Stadt ausführen kann, solange deine Unheimlichkeit gleich hoch oder höher als der Mob-Marker ist. Du kannst diese Unheimlichkeit aber immer senken, indem du die Kirche besuchst."
+            "Vom Wütenden Mob eingeholt zu werden, kann deine Möglichkeiten stark einschränken, da keine deiner Figuren Aktionen in der Stadt ausführen kann, solange dein Verruf gleich hoch oder höher als der Mob-Marker ist. Du kannst diesen Verruf aber immer senken, indem du die Kirche besuchst."
           ]
         }
       ],
@@ -309,7 +309,7 @@
         {
           "alt": "Die Wahnsinnsleiste mit Boni über und Strafen unter ihren Feldern"
         },
-        "**Symbole für Unheimlichkeit/Verschollene Diener:**\nEinige Felder der Wahnsinnsleiste sind mit Symbolen für Unheimlichkeit markiert. Du erhältst eine Unheimlichkeit, wenn du eines dieser Felder erreichst. Wenn du auf ein Feld ziehst, unter dem ein Diener/Ehepartner abgebildet ist, wählst du sofort die passende Figur (egal ob eingesetzt, nicht eingesetzt oder bereits auf Verschollen (Lost)) und stellst sie unter dieses Feld der Wahnsinnsleiste. **Am Ende der Runde** kommt diese Figur auf Verschollen.",
+        "**Symbole für Verruf/Verschollene Diener:**\nEinige Felder der Wahnsinnsleiste sind mit Symbolen für Verruf markiert. Du erhältst Verruf, wenn du eines dieser Felder erreichst. Wenn du auf ein Feld ziehst, unter dem ein Diener/Ehepartner abgebildet ist, wählst du sofort die passende Figur (egal ob eingesetzt, nicht eingesetzt oder bereits auf Verschollen (Lost)) und stellst sie unter dieses Feld der Wahnsinnsleiste. **Am Ende der Runde** kommt diese Figur auf Verschollen.",
         {
           "example": [
             "Wenn du deinen Verstand zurückgewinnst (dich auf der Leiste nach links bewegst), legst du keine Obsessionskarten (Compulsion) ab und erhältst auch keine, du bekommst keine Diener zurück und erleidest nicht die angegebenen Strafen. Rückst du aber wieder vor, erhältst du wie gewohnt alle Boni und Strafen."
@@ -420,7 +420,7 @@
         {
           "alt": "Der Ort Experiment durchführen (Perform Experiment) auf dem Anwesen"
         },
-        "Jede Experimentkarte enthält drei wichtige Angaben: Kosten, Belohnung und Art. Die Kosten für ein Experiment stehen in der oberen linken Ecke und bestehen aus anderen Experimentstufen, Zutaten und Wissen. Die Belohnung für ein abgeschlossenes Experiment steht am unteren Rand und umfasst meist Siegpunkte, Zutaten, Wissen und – bei eindrucksvolleren Experimenten – auch Wahnsinn, Unheimlichkeit und die Aufmerksamkeit des Wütenden Mobs. Auf die Art eines Experiments beziehen sich manchmal Ereignisse der Geschichte und Fähigkeiten. Sie ist an einem Rahmen in der Farbe der jeweiligen Art von Wissen zu erkennen (Chemie, Biologie, Technik, Okkultes).",
+        "Jede Experimentkarte enthält drei wichtige Angaben: Kosten, Belohnung und Art. Die Kosten für ein Experiment stehen in der oberen linken Ecke und bestehen aus anderen Experimentstufen, Zutaten und Wissen. Die Belohnung für ein abgeschlossenes Experiment steht am unteren Rand und umfasst meist Siegpunkte, Zutaten, Wissen und – bei eindrucksvolleren Experimenten – auch Wahnsinn, Verruf und die Aufmerksamkeit des Wütenden Mobs. Auf die Art eines Experiments beziehen sich manchmal Ereignisse der Geschichte und Fähigkeiten. Sie ist an einem Rahmen in der Farbe der jeweiligen Art von Wissen zu erkennen (Chemie, Biologie, Technik, Okkultes).",
         {
           "image": "de/experiment-card",
           "alt": "Eine Experimentkarte: Kosten oben links, Titel oben, Art als Rahmen, Belohnung unten"
@@ -450,7 +450,7 @@
         },
         {
           "example": [
-            "Annette möchte ein Experiment der Stufe C abschließen. Sie setzt ihren Handlanger auf den Ort „Experiment durchführen (Perform Experiment)“. Dann deckt sie „The Mistake“ aus ihrer Hand auf. Dieses Experiment der Stufe C verlangt ein Zahnrad, ein Tier und 4 Wissen in Biologie. Zuerst prüft Annette ihre abgeschlossenen Experimente: Sie hat ein bewahrtes „B“-Experiment und hat in dieser Generation bereits ein „A“- und ein „B“-Experiment abgeschlossen. Sie erfüllt die Voraussetzungen! Annette bezahlt nun ein Zahnrad und ein Tier an den Vorrat. Außerdem bezahlt sie 2 grüne Biologiewürfel aus ihren Gemächern (Quarters). Auf der Tagebuchleiste für Biologie ist sie bereits ein Feld vorgerückt, daher zählt sie das dauerhafte Wissen als ihr drittes Wissen in Biologie. Und schließlich muss sie ein okkultes Wissen aus ihren Gemächern als JOKER-Wissen verwenden – dafür rückt sie auf der Wahnsinnsleiste ein Feld vor. Nun hat sie das Experiment abgeschlossen! Sie rückt auf der Wahnsinnsleiste und auf der Unheimlichkeitsleiste je ein Feld vor. Sie erhält eine Leiche und 10 VP. Da es die zweite Generation ist, erhält sie außerdem einen Bonus von 4 VP, wie auf dem „C“-Experiment angegeben."
+            "Annette möchte ein Experiment der Stufe C abschließen. Sie setzt ihren Handlanger auf den Ort „Experiment durchführen (Perform Experiment)“. Dann deckt sie „The Mistake“ aus ihrer Hand auf. Dieses Experiment der Stufe C verlangt ein Zahnrad, ein Tier und 4 Wissen in Biologie. Zuerst prüft Annette ihre abgeschlossenen Experimente: Sie hat ein bewahrtes „B“-Experiment und hat in dieser Generation bereits ein „A“- und ein „B“-Experiment abgeschlossen. Sie erfüllt die Voraussetzungen! Annette bezahlt nun ein Zahnrad und ein Tier an den Vorrat. Außerdem bezahlt sie 2 grüne Biologiewürfel aus ihren Gemächern (Quarters). Auf der Tagebuchleiste für Biologie ist sie bereits ein Feld vorgerückt, daher zählt sie das dauerhafte Wissen als ihr drittes Wissen in Biologie. Und schließlich muss sie ein okkultes Wissen aus ihren Gemächern als JOKER-Wissen verwenden – dafür rückt sie auf der Wahnsinnsleiste ein Feld vor. Nun hat sie das Experiment abgeschlossen! Sie rückt auf der Wahnsinnsleiste und auf der Verrufsleiste je ein Feld vor. Sie erhält eine Leiche und 10 VP. Da es die zweite Generation ist, erhält sie außerdem einen Bonus von 4 VP, wie auf dem „C“-Experiment angegeben."
           ],
           "image": "de/experiment-example",
           "alt": "Was Annette für The Mistake bezahlt, was sie erhält und welche Experimente sie vorher abgeschlossen hat"
@@ -519,7 +519,7 @@
             "Lege alle Makelkarten (Maladjustment) aus der vorherigen Generation ab.",
             "Prüfe auf neue Makel: Du erhältst 1 Makel für je 2 Obsessionskarten (Compulsion), die du noch auf der Hand hast. Lege danach alle deine Obsessionskarten ab.",
             "Stelle deinen Ehepartner, einen Handlanger und deine eigene Figur (Self) in deine Gemächer (Quarters). Stelle alle deine anderen Figuren auf Verschollen (Lost).",
-            "Setze alle Marker für Unheimlichkeit und Wahnsinn auf null zurück.",
+            "Setze alle Marker für Verruf und Wahnsinn auf null zurück.",
             "**Lege ALLE Ressourcen und alles Geld in den Vorrat ab.**"
           ]
         },
