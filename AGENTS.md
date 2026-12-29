@@ -27,7 +27,7 @@ backend, no accounts: everything stays in the player's browser. Status: beta.
 - **Commits:** Conventional Commits (commitlint). `feat`/`fix` **without a scope** only for what
   players notice, written from their side ("fix: sound effects stop when you mute") – these form
   the player-facing changelog. Everything else uses another type **with a scope**
-  (`engine`, `converter`, `tester`, `frontend`, `content`, `docker`, `task`, `ci`, `deps`,
+  (`engine`, `tester`, `frontend`, `content`, `docker`, `task`, `ci`, `deps`,
   `docs`, `repo`). Subject in lower case, header ≤ 100 characters. Don't edit version numbers:
   release-please manages them.
 - **Check before committing:** `task project:check` (types, lint, unit tests, build, story

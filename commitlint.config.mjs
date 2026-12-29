@@ -30,7 +30,6 @@ export default {
       "always",
       [
         "engine",
-        "converter",
         "tester",
         "frontend",
         "content",
