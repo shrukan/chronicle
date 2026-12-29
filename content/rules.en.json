@@ -29,7 +29,7 @@
           "id": "start-of-generation",
           "title": "Start of a Generation",
           "page": 10,
-          "terms": ["Start of Generation", "Storage Shed"],
+          "terms": ["Start of Generation"],
           "body": [
             "*Consult the Storybook, then:*",
             "At the start of each Generation, all players draw one Experiment each from the A deck, the B deck, and the C deck to form their starting hand of three cards.",
@@ -54,7 +54,6 @@
           "id": "round-structure",
           "title": "Round Structure",
           "page": 10,
-          "terms": ["Start Player"],
           "icons": ["StartPlayerToken"],
           "body": [
             "Beginning with the Start Player, each player takes **one** action for their turn, then play continues to the next player in clockwise order. An action consists of placing one or more pieces on a single Location and receiving the benefit **and** penalties shown there. If a player does not have any pieces available to take an action, they **must** pass. Once a player has passed, they can take no further actions this round. Once all players have passed, the round ends."
@@ -98,7 +97,6 @@
           "id": "servants",
           "title": "Servants (and Spouse)",
           "page": 11,
-          "terms": ["Servant", "Spouse", "Lost"],
           "body": [
             "A circle piece represents a Servant. Servants are oblivious workers that mainly perform actions in Town. The circle piece with spikes represents your Spouse. *Your Spouse functions just like any other Servant, but sometimes story or game effects will refer to this piece specifically.*",
             { "image": "servant-lost", "alt": "The Servant Cost of Record Knowledge: one Servant" },
@@ -112,7 +110,6 @@
           "id": "caretaker",
           "title": "Caretaker",
           "page": 12,
-          "terms": ["Caretaker"],
           "body": [
             "A square piece represents a Caretaker. These corrupted minions are too monstrous to be seen in public, and may **only** perform **Estate** actions, but they suffer no penalties for doing so."
           ]
@@ -121,7 +118,6 @@
           "id": "self",
           "title": "Self",
           "page": 12,
-          "terms": ["Self"],
           "body": [
             "Your “Self” piece represents **you**. You may place your Self in Town or in your Estate to perform either type of action.",
             "When placing your Self to perform an action in Town, you get to perform that action **twice** and you **do not** pay the $1 penalty if that Location already contains other pieces. Some Locations are marked with the **No Self Bonus symbol** (×1). You may only perform the action in these Locations **once** when your place your Self there.",
@@ -171,7 +167,6 @@
           "id": "resources",
           "title": "Resources",
           "page": 13,
-          "terms": ["Resource"],
           "body": [
             "There are two main types of resources in *My Father’s Work*: Ingredients and Knowledge. Both will be integral to completing Experiments and can be gained from various Locations around Town and also from completing Experiments themselves.",
             { "image": "ingredients", "alt": "The Ingredients: Chemical, Animal, Gear and Body" },
@@ -183,7 +178,6 @@
           "id": "ingredients",
           "title": "Ingredients - Park, Blacksmith, Cemetery, Farmer’s Market",
           "page": 13,
-          "terms": ["Ingredient", "Park", "Blacksmith", "Cemetery", "Farmer’s Market", "Farmer's Market"],
           "icons": ["Animal_Icon", "Bodies_Icon", "BodyResource", "Chemical_Icon", "Gears_Icon"],
           "body": [
             { "image": "ingredients", "alt": "The Ingredients: Chemical, Animal, Gear and Body" },
@@ -194,7 +188,6 @@
           "id": "knowledge",
           "title": "Knowledge - Traveling Caravan, Library",
           "page": 13,
-          "terms": ["Knowledge", "Library", "Traveling Caravan"],
           "body": [
             { "image": "knowledge", "alt": "The Knowledge cubes: Chemistry blue, Biology green, Engineering yellow, Occult gray" },
             "Knowledge is represented by cubes of four different colors. For each piece you place at one of these Locations, gain the color of Knowledge listed and add it to your Quarters.",
@@ -207,7 +200,7 @@
           "id": "laborers-union",
           "title": "Laborer’s Union",
           "page": 14,
-          "terms": ["Laborer’s Union", "Laborer's Union", "Lost"],
+          "terms": ["Lost"],
           "body": [
             { "image": "laborers-union", "alt": "The Laborer’s Union: pay to gain a Servant" },
             "The Laborer’s Union may change depending on the scenario, however this Location will always provide you a new Servant. Pay any costs listed, take a Servant of your color from Lost and place it in your Quarters. *You can only gain pieces from Lost and only pieces in your color, so if there are none available, you cannot take this action.* Servants gained in this way may be used later in the same round of play. Unless otherwise stated, Servants (or any other pieces) return to your Quarters at the end of each round to be used again and return to Lost at the end of the Generation.",
@@ -218,7 +211,6 @@
           "id": "builders-office",
           "title": "Builder’s Office",
           "page": 14,
-          "terms": ["Builder’s Office", "Builder's Office"],
           "body": [
             { "image": "builders-office", "alt": "An Estate Upgrade tile with its cost in the bottom corner" },
             "When you place a piece at this Location, you may buy one Estate Upgrade tile from the four available on the board by paying the cost (in $) listed in the circle at the bottom of the tile. Place the tile in the first empty plot on your Estate, from left to right. Then, resolve any penalties on the tile. The listed ability becomes available to use immediately. When an Upgrade is taken from the line-up, immediately slide the other tiles at the Builder’s Office down to fill in any gaps and place a newly-drawn tile into the first space.",
@@ -229,7 +221,6 @@
           "id": "estate-upgrades",
           "title": "Building Estate Upgrades",
           "page": 14,
-          "terms": ["Estate Upgrade"],
           "body": [
             "Your Estate has plots for eight Estate Upgrades. When you buy an Upgrade it must be placed in the next available plot from left to right. The first three plots require no additional $ to build. However, each subsequent plot lists an amount in $ that must be paid in order to place the tile (in addition to the cost of the Upgrade).",
             { "image": "estate-plots", "alt": "The plots after the first three cost $1 or $2" },
@@ -242,7 +233,6 @@
           "id": "church",
           "title": "Arrows in Church or Town Hall",
           "page": 15,
-          "terms": ["Church", "Town Hall"],
           "body": [
             "Arrows are always good. Locations like the Church or Town Hall generally allow you to speak with the townspeople and convince them how creepy or insane you aren’t. An arrow underneath a symbol means that you move it backwards on a track and away from danger. A symbol displayed without an arrow is always a penalty that presses your marker forward on a track."
           ]
@@ -264,7 +254,6 @@
           "id": "angry-mob",
           "title": "Angry Mob/Creepy Track",
           "page": 15,
-          "terms": ["Angry Mob", "Creepy", "Suspicion"],
           "icons": ["AngryMob_Icon", "Creepy_Icon"],
           "body": [
             "Sometimes, actions that you take will require you to move tokens along these tracks.",
@@ -282,7 +271,6 @@
           "id": "insanity",
           "title": "Insanity Track",
           "page": 16,
-          "terms": ["Insanity"],
           "icons": ["Insanity_Icon"],
           "body": [
             "This track represents your descent into madness, which is good at first but can quickly spiral out of control. Each player’s marker moves individually from left to right along this track. For **each space your marker moves, you will gain the bonus and/or penalty listed above and/or below that space.**",
@@ -298,7 +286,6 @@
           "id": "compulsions",
           "title": "Compulsion Cards",
           "page": 16,
-          "terms": ["Compulsion"],
           "body": [
             { "image": "compulsion", "alt": "The back of a Compulsion card" },
             "As any good mad scientist knows, passion can be a good thing. Each time you move into a space on the Insanity Track with a Compulsion card above it, you must draw a Compulsion card. Keep this card secret from the other players. Compulsion cards are random tasks that you now feel are absolutely integral to your work, and they will award you points when you complete them.",
@@ -310,7 +297,6 @@
           "id": "maladjustments",
           "title": "Maladjustments",
           "page": 16,
-          "terms": ["Maladjustment"],
           "body": [
             { "image": "maladjustment", "alt": "The back of a Maladjustment card" },
             "At the end of each Generation, for every two Compulsion cards you still hold, you must draw one Maladjustment. As opposed to Compulsions, which are kept secret, Maladjustments are flipped face-up in view of all players. These are irremovable traits and penalties resulting from poor parenting. Maladjustments remain in effect for the entirety of the **next** Generation and are **always bad**."
@@ -325,7 +311,6 @@
           "id": "estate-affairs",
           "title": "Estate Affairs",
           "page": 17,
-          "terms": ["Estate Affairs"],
           "body": [
             "A true scientific brain requires a laboratory. Estate actions are listed on your player board and rarely change during play. Below is a detailed explanation of each of these actions:",
             { "image": "estate-affairs", "alt": "Estate Affairs: draw three Experiments and keep one, or gain $1" },
@@ -337,7 +322,7 @@
           "id": "record-knowledge",
           "title": "Record Knowledge",
           "page": 17,
-          "terms": ["Record Knowledge", "Journal"],
+          "terms": ["Journal"],
           "body": [
             { "image": "record-knowledge", "alt": "Record Knowledge: pay Knowledge to move a marker, then exchange Experiment cards" },
             "This action allows you to record Knowledge in your Journal, both to pass it on to the next Generation and to use for Experiments during this Generation. There are four Journal Tracks, representing each of the four types of Knowledge (Engineering, Chemistry, Biology, and Occult). Above these tracks is listed the cost, in Knowledge cubes, that you must spend in order to move a track’s marker forward into that space.",
@@ -355,7 +340,6 @@
           "id": "journal-tracks",
           "title": "Journal Tracks",
           "page": 18,
-          "terms": ["Journal"],
           "body": [
             "**There are two benefits to moving your markers along the Journal Tracks:**",
             {
@@ -380,7 +364,7 @@
           "id": "vanity",
           "title": "Vanity Estate Upgrades",
           "page": 19,
-          "terms": ["Vanity Estate Upgrade", "Vanity Upgrade", "Vanity"],
+          "terms": ["Vanity"],
           "body": [
             "When you reach the third level of any Journal Track, you must immediately build a Vanity Estate Upgrade of your choice from those available. You must still pay the $ cost to expand to a new plot or build your tile over an existing Upgrade as normal. You cannot build more than one Vanity Estate Upgrade with the same name.",
             "Vanity Estate Upgrades provide scoring bonuses at the end of the game. A limited supply of 10 (two copies of each) are available for you to gain during play. Vanity Estate Upgrades cannot be bought, and will only be gained through Journal Tracks, Experiment rewards, and Storybook events.",
@@ -400,7 +384,6 @@
           "id": "perform-experiment",
           "title": "Perform an Experiment",
           "page": 20,
-          "terms": ["Experiment", "Perform Experiment", "Perform an Experiment"],
           "body": [
             { "image": "perform-experiment", "alt": "The Perform Experiment Location of the Estate" },
             "Each Experiment card has three important pieces of information: Cost, Reward, and Type. The Cost to perform an Experiment is listed in the upper left corner and is composed of other Experiment Levels, Ingredients, and Knowledge. The Reward for completing an Experiment is listed along the bottom and generally includes victory points, Ingredients, Knowledge, and—for more impressive Experiments—gaining Insanity, Creepy, and attracting the Angry Mob. The Type of an Experiment is sometimes referenced by story events and abilities. It is denoted by a border that shares the same color as the type of Knowledge (Chemistry, Biology, Engineering, Occult).",
@@ -412,7 +395,6 @@
           "id": "occult",
           "title": "Occult is “WILD”",
           "page": 20,
-          "terms": ["Occult Knowledge", "Occult"],
           "body": [
             "Occult Knowledge may be used during an Experiment as required Occult Knowledge or as **ANY** other type of Knowledge. But, when you use Occult Knowledge **in any way** to perform an Experiment, you must **move one space forward on the Insanity Track for each Occult Knowledge you used**. *Occult Knowledge only causes Insanity when used in an Experiment. You do not gain Insanity when collecting Occult Knowledge or recording Occult Knowledge.*"
           ]
@@ -421,7 +403,6 @@
           "id": "experiment-pyramid",
           "title": "Experiment Levels Cost - The Experiment Pyramid",
           "page": 20,
-          "terms": ["Masterwork Experiment", "Masterwork"],
           "body": [
             { "image": "experiment-pyramid", "alt": "Perform Experiment: A allows B, two B allow C, three C allow D" },
             "Early “A” Experiments require only Ingredients as a Cost, but higher level Experiments also require that you have already completed a certain number of lower-level Experiments as well. “B” Experiments require Ingredients and Knowledge. They also require that you have completed at least 1 “A” Experiment. “C” Experiments require Ingredients and Knowledge. They also require that you have completed at least 1 “A” Experiment and 2 “B” Experiments.",
@@ -461,7 +442,6 @@
           "id": "stored-experiments",
           "title": "Stored Experiments",
           "page": 22,
-          "terms": ["Stored Experiment"],
           "body": [
             "At the end of each Generation, you will have the opportunity to store one completed Experiment under the Stored Experiment tab of your player Estate. This Experiment will count as **one completed Experiment of that level,** but provides no other bonuses."
           ]

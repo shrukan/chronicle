@@ -33,6 +33,22 @@ export function translateRules(english: Rules, translation: RulesTranslation): R
   };
 }
 
+/** The rules with every word that points to a section: its own, and the glossary's terms. */
+export function linkTerms(rules: Rules, glossary: Glossary): Rules {
+  const terms = glossary.groups.flatMap((g) => g.terms);
+  const forms = (t: GlossaryTerm) => [...splitNames(t.term), ...(t.forms ?? [])];
+  const linked = (s: RuleSection): RuleSection => {
+    const own = s.terms ?? [];
+    const named = terms.filter(
+      (t) => (t.rule === s.id && t.onPage !== false) || forms(t).some((f) => own.includes(f)),
+    );
+    return { ...s, terms: [...new Set([...own, ...named.flatMap(forms)])] };
+  };
+  return {
+    chapters: rules.chapters.map((c) => ({ ...c, sections: c.sections.map(linked) })),
+  };
+}
+
 /** The glossary as a chapter of the rules; in a translation with the printed English names. */
 export function glossaryChapter(
   english: Glossary,
@@ -66,7 +82,7 @@ export function rulesFor(
   const point = (key: string, section: RuleSection) =>
     targets.set(key, [...(targets.get(key) ?? []), section]);
   for (const s of sections) {
-    for (const t of s.terms ?? []) point(t, s);
+    for (const t of s.terms ?? []) point(straight(t), s);
     for (const i of s.icons ?? []) point(`{icon:${i}}`, s);
     for (const u of s.screens ?? []) point(`screen:${u}`, s);
   }
@@ -82,7 +98,7 @@ export function rulesFor(
     if (o.t === 'ui') add(`screen:${o.ui}`);
     const shown =
       o.t === 'link' ? text(o.key) : o.t === 'text' && o.kind === 'instruction' ? text(o.key) : '';
-    for (const m of shown.matchAll(mention)) add(m[1] ?? m[0]);
+    for (const m of straight(shown).matchAll(mention)) add(m[1] ?? m[0]);
   });
   return [...found];
 }

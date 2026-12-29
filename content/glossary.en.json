@@ -10,20 +10,23 @@
           "id": "town",
           "term": "Town",
           "text": "The shared Locations on the game board. If a Location already holds pieces, you pay $1 more; your Self never does.",
-          "rule": "your-turn"
+          "rule": "your-turn",
+          "onPage": false
         },
         {
           "id": "estate",
           "term": "Estate",
           "text": "Your player board with your own action spaces and the plots for Estate Upgrades. You may take one Estate action per turn.",
           "rule": "estate-affairs",
+          "onPage": false,
           "forms": ["Estates"]
         },
         {
           "id": "quarters",
           "term": "Quarters",
           "text": "Where you keep your available pieces and what you have gained.",
-          "rule": "your-turn"
+          "rule": "your-turn",
+          "onPage": false
         },
         {
           "id": "lost",
@@ -230,13 +233,15 @@
           "id": "village-chronicle",
           "term": "Village Chronicle",
           "text": "The book with the Town’s Locations. The Storybook says which page to use.",
-          "rule": "a-experiments"
+          "rule": "a-experiments",
+          "onPage": false
         },
         {
           "id": "storybook",
           "term": "Storybook",
           "text": "This app. Its rules come before those in the rulebook.",
-          "rule": "storybook"
+          "rule": "storybook",
+          "onPage": false
         }
       ]
     },
@@ -261,19 +266,22 @@
           "id": "biology",
           "term": "Biology",
           "text": "The green Knowledge.",
-          "rule": "knowledge"
+          "rule": "knowledge",
+          "onPage": false
         },
         {
           "id": "chemistry",
           "term": "Chemistry",
           "text": "The blue Knowledge.",
-          "rule": "knowledge"
+          "rule": "knowledge",
+          "onPage": false
         },
         {
           "id": "engineering",
           "term": "Engineering",
           "text": "The yellow Knowledge.",
-          "rule": "knowledge"
+          "rule": "knowledge",
+          "onPage": false
         },
         {
           "id": "occult",
@@ -294,6 +302,7 @@
           "term": "Chemical",
           "text": "An Ingredient.",
           "rule": "ingredients",
+          "onPage": false,
           "forms": ["Chemicals"]
         },
         {
@@ -301,6 +310,7 @@
           "term": "Animal",
           "text": "An Ingredient.",
           "rule": "ingredients",
+          "onPage": false,
           "forms": ["Animals"]
         },
         {
@@ -308,6 +318,7 @@
           "term": "Gear",
           "text": "An Ingredient.",
           "rule": "ingredients",
+          "onPage": false,
           "forms": ["Gears"]
         },
         {
@@ -315,6 +326,7 @@
           "term": "Body",
           "text": "An Ingredient.",
           "rule": "ingredients",
+          "onPage": false,
           "forms": ["Bodies"]
         }
       ]

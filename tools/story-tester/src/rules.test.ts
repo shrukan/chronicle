@@ -37,6 +37,17 @@ test('glossary terms are unique and lead to rules that exist', () => {
   assert.deepEqual(terms.filter((t) => t.rule && !sections.some((s) => s.id === t.rule)).map((t) => t.id), []);
 });
 
+test('a rule does not repeat the glossary terms that lead to it anyway', () => {
+  const terms = read<Glossary>('glossary.en.json').groups.flatMap((g) => g.terms);
+  const repeated = sections.flatMap((s) =>
+    terms
+      .filter((t) => t.rule === s.id)
+      .flatMap((t) => [...t.term.split(', '), ...(t.forms ?? [])])
+      .filter((f) => s.terms?.includes(f)),
+  );
+  assert.deepEqual(repeated, []);
+});
+
 test('every form of a glossary term belongs to one term only', () => {
   const english = read<Glossary>('glossary.en.json').groups.flatMap((g) => g.terms);
   const german = Object.values(read<GlossaryTranslation>('glossary.de.json').terms);

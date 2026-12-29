@@ -301,7 +301,10 @@ export interface RuleSection {
   title: string;
   /** Page of the printed rulebook; none for the glossary, which is the app's own. */
   page?: number;
-  /** Words that point to this section when a storybook page uses them (exact case, or plural). */
+  /**
+   * Words that point to this section when a storybook page uses them (exact case, or plural),
+   * besides the glossary terms it is the rule of. A glossary term stands for all its forms.
+   */
   terms?: string[];
   /** Icons (`{icon:NAME}`) that point to it. */
   icons?: string[];
@@ -327,6 +330,8 @@ export interface GlossaryTerm {
   text: string;
   /** The rule behind it (a section's id). */
   rule?: string;
+  /** `false`: on too many pages for its rule to be listed there; tapping the term still opens it. */
+  onPage?: boolean;
   /** Its other forms (plural, cases): a page's words are looked up with them too. */
   forms?: string[];
   /** In a translation: the name on the components, which are in English. */

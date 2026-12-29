@@ -59,7 +59,8 @@ content/ (JSON, edited directly) ──engine──▶ story tester
 - **Rules** (`content/rules.en.json`, pictures in `content/assets/rules/`): the rulebook's pages
   9–24, word for word, by section; © Renegade, used with permission, not CC BY-NC. A section's
   `terms`, `icons` and `screens` link it to storybook pages that mention them ("On this page";
-  looked up in the English text, whatever the language). Translations hold texts only
+  looked up in the English text, whatever the language). Glossary terms lead to their rule by
+  themselves (unless `onPage` is `false`), so `terms` lists only other words. Translations hold texts only
   (`rules.<lang>.json`), block by block, and are marked as unofficial.
 - **Glossary** (`content/glossary.en.json`): the game's terms explained in our own words, the
   last chapter of the rules. It is the list a translation starts from (`glossary.<lang>.json`),

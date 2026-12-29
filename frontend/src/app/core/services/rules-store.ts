@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, resource, signal } from '@angular/core';
 import type { Glossary, GlossaryTranslation, Rules, RulesTranslation } from '@chronicle/engine';
 import { termIndex } from '../utils/rule-terms';
-import { glossaryChapter, translateRules } from '../utils/rules';
+import { glossaryChapter, linkTerms, translateRules } from '../utils/rules';
 import { Settings } from './settings';
 
 async function json<T>(file: string, signal: AbortSignal): Promise<T> {
@@ -23,12 +23,13 @@ export class RulesStore {
         json<T>(file, abortSignal).catch((): T | undefined => undefined);
       const own = <T>(file: string) =>
         language === 'en' ? undefined : optional<T>(`${file}.${language}.json`);
-      const [english, glossary, rules, terms] = await Promise.all([
+      const [book, glossary, rules, terms] = await Promise.all([
         json<Rules>('rules.en.json', abortSignal),
         optional<Glossary>('glossary.en.json'),
         own<RulesTranslation>('rules'),
         own<GlossaryTranslation>('glossary'),
       ]);
+      const english = glossary ? linkTerms(book, glossary) : book;
       const { chapters } = rules ? translateRules(english, rules) : english;
       return {
         translated: !!rules,

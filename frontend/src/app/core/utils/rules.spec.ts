@@ -1,6 +1,7 @@
 import type { Out, RuleSection } from '@chronicle/engine';
 import {
   glossaryChapter,
+  linkTerms,
   plainText,
   rulesFor,
   searchRules,
@@ -53,6 +54,54 @@ describe('rulesFor', () => {
     expect(ids([text('Lost', 'narrative'), text('Lost', 'title'), text('He lost it.')])).toEqual(
       [],
     );
+  });
+});
+
+describe('linkTerms', () => {
+  const section = (id: string, terms?: string[]): RuleSection => ({
+    id,
+    title: id,
+    terms,
+    body: [],
+  });
+  const term = (name: string, rule: string, more = {}) => ({
+    id: name,
+    term: name,
+    text: '',
+    rule,
+    ...more,
+  });
+  const { chapters } = linkTerms(
+    { chapters: [{ title: '', sections: [section('market'), section('track', ['Journal'])] }] },
+    {
+      title: '',
+      intro: '',
+      groups: [
+        {
+          id: 'g',
+          title: '',
+          terms: [
+            term('Farmer’s Market', 'market'),
+            term('Town', 'market', { onPage: false }),
+            term('Journal, Journal Track', 'other'),
+          ],
+        },
+      ],
+    },
+  );
+  const on = (t: string) => rulesFor(chapters[0]!.sections, [text(t)], (k) => k).map((s) => s.id);
+
+  it('leads a glossary term to its rule, whatever the apostrophe', () => {
+    expect(on("Go to the Farmer's Market.")).toEqual(['market']);
+    expect(on('Go to the Farmer’s Market.')).toEqual(['market']);
+  });
+
+  it('leaves out terms that are on nearly every page', () => {
+    expect(on('Go to Town.')).toEqual([]);
+  });
+
+  it('takes a section’s own word with all its forms in the glossary', () => {
+    expect(on('Your Journal Tracks.')).toEqual(['track']);
   });
 });
 
