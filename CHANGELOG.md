@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.10.0](https://github.com/shrukan/chronicle/compare/v0.9.1...v0.10.0) (2026-12-29)
+
+
+### Features
+
+* setup and event boxes in the cost of disease read as steps or points ([ef4d978](https://github.com/shrukan/chronicle/commit/ef4d9783eec16303eeba9236ef43b5e8d784567c))
+* setup and event boxes in the other two scenarios read as steps or points ([2d7801e](https://github.com/shrukan/chronicle/commit/2d7801e0b611c6252e204b9d3712f4a5e63eaa78))
+* the rules explain a term in short, in the search and above its rule ([df30049](https://github.com/shrukan/chronicle/commit/df30049f4a5e0602e90543f500db37a6b8c56f5e))
+
+
+### Bug Fixes
+
+* a tap outside an open list closes only the list ([37e196e](https://github.com/shrukan/chronicle/commit/37e196e20d3464f94c82dcef3c2041c5a67e5abf))
+* drop-down lists match the paper and everything clickable shows the hand ([7d88ce8](https://github.com/shrukan/chronicle/commit/7d88ce8096c6525e81433ec8e179d252abef3532))
+* numbered steps show their numbers and keep each sentence in one line ([bf3afaa](https://github.com/shrukan/chronicle/commit/bf3afaaec5a91beeb5a8bfaa44df5766aa6b1f40))
+* the game saves again after the browser's storage failed once ([0792159](https://github.com/shrukan/chronicle/commit/079215983e518b4c59fbd2fbd9f3d2de904ceb9a))
+* the german rules say verruf instead of unheimlichkeit ([eb40245](https://github.com/shrukan/chronicle/commit/eb4024541381f38ceb61309f270b5849e46f1ed3))
+
 ## [0.9.1](https://github.com/shrukan/chronicle/compare/v0.9.0...v0.9.1) (2026-12-28)
 
 
