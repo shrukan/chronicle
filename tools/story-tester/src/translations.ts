@@ -1,5 +1,13 @@
 /** Checks of a translated string table against the English one; reports keys, never texts. */
-import { textHash, type Expr, type Node, type ReadingMode, type Scenario, type StringTable, type TranslatedEntry } from '@chronicle/engine';
+import {
+  textHash,
+  type Expr,
+  type Node,
+  type ReadingMode,
+  type Scenario,
+  type StringTable,
+  type TranslatedEntry,
+} from '@chronicle/engine';
 import { eachNode } from './walk.ts';
 
 export interface TranslationReport {
@@ -15,9 +23,16 @@ export interface TranslationReport {
 
 /** What a translation has to keep: icons and placeholders (in any order), bold pairs, lines. */
 const frame = (s: string) =>
-  JSON.stringify([(s.match(/\{[^}]*\}/g) ?? []).sort(), (s.match(/\*\*/g) ?? []).length, (s.match(/\n/g) ?? []).length]);
+  JSON.stringify([
+    (s.match(/\{[^}]*\}/g) ?? []).sort(),
+    (s.match(/\*\*/g) ?? []).length,
+    (s.match(/\n/g) ?? []).length,
+  ]);
 
-export function checkTranslation(english: StringTable, table: Record<string, TranslatedEntry>): TranslationReport {
+export function checkTranslation(
+  english: StringTable,
+  table: Record<string, TranslatedEntry>,
+): TranslationReport {
   const report: TranslationReport = { missing: [], unknown: [], outdated: [], broken: [] };
   for (const key of Object.keys(english)) if (!table[key]) report.missing.push(key);
   for (const [key, entry] of Object.entries(table)) {
@@ -29,7 +44,8 @@ export function checkTranslation(english: StringTable, table: Record<string, Tra
     for (const mode of ['full', 'short'] as ReadingMode[]) {
       const [from, to] = [en[mode], entry[mode]];
       if (from === undefined && to === undefined) continue;
-      if (from === undefined || to === undefined || entry.from[mode] !== textHash(from)) report.outdated.push(`${key} ${mode}`);
+      if (from === undefined || to === undefined || entry.from[mode] !== textHash(from))
+        report.outdated.push(`${key} ${mode}`);
       else if (frame(from) !== frame(to)) report.broken.push(`${key} ${mode}`);
     }
   }
@@ -38,10 +54,16 @@ export function checkTranslation(english: StringTable, table: Record<string, Tra
 
 /** Keys of rules texts (all but the story and its titles) whose translation has other numbers. */
 export function otherNumbers(s: Scenario, english: StringTable, table: StringTable): string[] {
-  const numbers = (key: string, t: StringTable) => JSON.stringify((t[key]?.full.replace(/\{[^}]*\}/g, '').match(/\d+/g) ?? []).sort());
+  const numbers = (key: string, t: StringTable) =>
+    JSON.stringify((t[key]?.full.replace(/\{[^}]*\}/g, '').match(/\d+/g) ?? []).sort());
   const keys = new Set<string>();
   eachNode(s, (n: Node) => {
-    if (n.t === 'link' || n.t === 'prompt' || (n.t === 'text' && (n.kind === 'instruction' || n.kind === 'command'))) keys.add(n.key);
+    if (
+      n.t === 'link' ||
+      n.t === 'prompt' ||
+      (n.t === 'text' && (n.kind === 'instruction' || n.kind === 'command'))
+    )
+      keys.add(n.key);
   });
   return [...keys].filter((k) => table[k] && numbers(k, english) !== numbers(k, table));
 }

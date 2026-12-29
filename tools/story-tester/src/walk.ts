@@ -18,23 +18,42 @@ export function eachNode(s: Scenario, fn: (n: Node, p: Passage) => void): void {
 /** Expressions held directly by a node. */
 export function nodeExprs(n: Node): Expr[] {
   switch (n.t) {
-    case 'text': return n.args ?? [];
-    case 'link': return [...(n.args ?? []), ...(n.to ? [n.to] : [])];
-    case 'prompt': return n.args ?? [];
-    case 'block': return n.next ? [n.next] : [];
-    case 'if': return n.branches.flatMap((b) => (b.cond ? [b.cond] : []));
-    case 'set': return [n.value];
-    case 'goto': return [n.to];
-    case 'include': return [n.passage];
-    case 'ui': return Object.values(n.args ?? {});
-    default: return [];
+    case 'text':
+      return n.args ?? [];
+    case 'link':
+      return [...(n.args ?? []), ...(n.to ? [n.to] : [])];
+    case 'prompt':
+      return n.args ?? [];
+    case 'block':
+      return n.next ? [n.next] : [];
+    case 'if':
+      return n.branches.flatMap((b) => (b.cond ? [b.cond] : []));
+    case 'set':
+      return [n.value];
+    case 'goto':
+      return [n.to];
+    case 'include':
+      return [n.passage];
+    case 'ui':
+      return Object.values(n.args ?? {});
+    default:
+      return [];
   }
 }
 
 export function eachExpr(e: Expr, fn: (e: Expr) => void): void {
   fn(e);
   if ('fn' in e) e.args.forEach((a) => eachExpr(a, fn));
-  else if ('cases' in e) e.cases.forEach((c) => { if (c.cond) eachExpr(c.cond, fn); eachExpr(c.value, fn); });
-  else if ('at' in e) { eachExpr(e.at, fn); eachExpr(e.key, fn); }
-  else if ('op' in e) { eachExpr(e.a, fn); if ('b' in e) eachExpr(e.b, fn); }
+  else if ('cases' in e)
+    e.cases.forEach((c) => {
+      if (c.cond) eachExpr(c.cond, fn);
+      eachExpr(c.value, fn);
+    });
+  else if ('at' in e) {
+    eachExpr(e.at, fn);
+    eachExpr(e.key, fn);
+  } else if ('op' in e) {
+    eachExpr(e.a, fn);
+    if ('b' in e) eachExpr(e.b, fn);
+  }
 }

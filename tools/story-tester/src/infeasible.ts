@@ -10,17 +10,28 @@ import { eachNode } from './walk.ts';
 export function closedDomains(s: Scenario, fixed: Record<string, Value[]>): Map<string, Value[]> {
   const domains = new Map<string, Set<string>>();
   const open = new Set<string>();
-  for (const [v, init] of Object.entries(s.variables)) domains.set(v, new Set([JSON.stringify(init)]));
+  for (const [v, init] of Object.entries(s.variables))
+    domains.set(v, new Set([JSON.stringify(init)]));
   eachNode(s, (n) => {
     if (n.t === 'prompt') open.add(n.var);
     if (n.t !== 'set') return;
     const values = n.value;
-    const lits = 'lit' in values ? [values.lit] : 'fn' in values && values.fn === 'either' && values.args.every((a) => 'lit' in a) ? values.args.map((a) => (a as { lit: Value }).lit) : undefined;
+    const lits =
+      'lit' in values
+        ? [values.lit]
+        : 'fn' in values && values.fn === 'either' && values.args.every((a) => 'lit' in a)
+          ? values.args.map((a) => (a as { lit: Value }).lit)
+          : undefined;
     if (!lits) open.add(n.var);
     else for (const l of lits) domains.get(n.var)?.add(JSON.stringify(l));
   });
   const out = new Map<string, Value[]>();
-  for (const [v, set] of domains) if (!open.has(v)) out.set(v, [...set].map((x) => JSON.parse(x) as Value));
+  for (const [v, set] of domains)
+    if (!open.has(v))
+      out.set(
+        v,
+        [...set].map((x) => JSON.parse(x) as Value),
+      );
   for (const [v, values] of Object.entries(fixed)) out.set(v, values);
   return out;
 }
@@ -34,7 +45,11 @@ function equality(e: Expr | undefined): [string, Value] | undefined {
 }
 
 /** Whether the fall-through slot of `n` after branch `upTo` (exclusive) is impossible. */
-export function isImpossibleFallthrough(n: IfNode, upTo: number, domains: Map<string, Value[]>): boolean {
+export function isImpossibleFallthrough(
+  n: IfNode,
+  upTo: number,
+  domains: Map<string, Value[]>,
+): boolean {
   const checks = n.branches.slice(0, upTo).map((b) => equality(b.cond));
   if (!checks.length || checks.some((c) => !c)) return false;
   const v = checks[0]![0];

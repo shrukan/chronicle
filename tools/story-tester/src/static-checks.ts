@@ -13,9 +13,15 @@ export interface StaticReport {
   manualNodes: number;
 }
 
-export function staticChecks(s: Scenario, strings: StringTable, external: string[], extraKeys: string[] = []): StaticReport {
+export function staticChecks(
+  s: Scenario,
+  strings: StringTable,
+  external: string[],
+  extraKeys: string[] = [],
+): StaticReport {
   const usedKeys = new Set<string>([SETUP_CONTINUE_KEY, ...extraKeys]);
-  const written = new Set<string>(external), read = new Set<string>();
+  const written = new Set<string>(external),
+    read = new Set<string>();
   const missingPassages: { passage: string; target: string }[] = [];
   let manualNodes = 0;
 
@@ -28,14 +34,29 @@ export function staticChecks(s: Scenario, strings: StringTable, external: string
     }
     if (n.t === 'set' || n.t === 'prompt') written.add(n.var);
     if (n.t === 'manual') manualNodes++;
-    for (const e of nodeExprs(n)) eachExpr(e, (x) => { if ('var' in x) read.add(x.var); });
-    const target = n.t === 'link' || n.t === 'goto' ? n.to : n.t === 'include' ? n.passage : n.t === 'block' ? n.next : n.t === 'ui' ? n.args?.['next'] : undefined;
-    if (target && 'lit' in target && typeof target.lit === 'string' && !s.passages[target.lit]) missingPassages.push({ passage: p.name, target: target.lit });
+    for (const e of nodeExprs(n))
+      eachExpr(e, (x) => {
+        if ('var' in x) read.add(x.var);
+      });
+    const target =
+      n.t === 'link' || n.t === 'goto'
+        ? n.to
+        : n.t === 'include'
+          ? n.passage
+          : n.t === 'block'
+            ? n.next
+            : n.t === 'ui'
+              ? n.args?.['next']
+              : undefined;
+    if (target && 'lit' in target && typeof target.lit === 'string' && !s.passages[target.lit])
+      missingPassages.push({ passage: p.name, target: target.lit });
   });
 
   return {
     missingStrings: [...usedKeys].filter((k) => !strings[k]).sort(),
-    unusedStrings: Object.keys(strings).filter((k) => !usedKeys.has(k)).sort(),
+    unusedStrings: Object.keys(strings)
+      .filter((k) => !usedKeys.has(k))
+      .sort(),
     neverSet: [...read].filter((v) => !written.has(v)).sort(),
     neverRead: [...written].filter((v) => !read.has(v) && !external.includes(v)).sort(),
     missingPassages,

@@ -25,6 +25,10 @@ test('every hand-over says in its own text whom the storybook goes to', () => {
       const text: string = (strings.strings ?? strings)[key].full;
       return /\bto (Player )?\**\s*$/.test(text) || (text.includes('{0}') && !args?.length);
     });
-    assert.deepEqual(unnamed.map((h) => h.key), [], file);
+    assert.deepEqual(
+      unnamed.map((h) => h.key),
+      [],
+      file,
+    );
   }
 });

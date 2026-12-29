@@ -5,13 +5,22 @@ import type { Phrases, ReadingMode, StringEntry, StringTable, TextKind } from '.
  * Picks the text for a key. Only narrative text uses the easy or short variant; everything
  * else always shows the full text so no game instruction can get lost.
  */
-export function resolveText(table: StringTable, key: string, mode: ReadingMode = 'full', kind: TextKind = 'narrative'): string {
+export function resolveText(
+  table: StringTable,
+  key: string,
+  mode: ReadingMode = 'full',
+  kind: TextKind = 'narrative',
+): string {
   const entry = table[key];
   return entry ? resolveEntry(entry, mode, kind) : `⟦${key}⟧`;
 }
 
 /** {@link resolveText} for one entry. */
-export function resolveEntry(entry: StringEntry, mode: ReadingMode = 'full', kind: TextKind = 'narrative'): string {
+export function resolveEntry(
+  entry: StringEntry,
+  mode: ReadingMode = 'full',
+  kind: TextKind = 'narrative',
+): string {
   if (kind !== 'narrative') return entry.full;
   if (mode === 'easy' && entry.easy !== undefined) return entry.easy;
   if (mode === 'short' && entry.short !== undefined) return entry.short;
@@ -29,7 +38,9 @@ export type Span =
  */
 export function parseMarkup(src: string, args: readonly string[] = []): Span[] {
   const spans: Span[] = [];
-  let bold = false, italic = false, buf = '';
+  let bold = false,
+    italic = false,
+    buf = '';
   const flush = () => {
     if (buf) spans.push({ t: 'text', text: buf, bold, italic });
     buf = '';
@@ -76,11 +87,22 @@ export function escapeMarkup(s: string): string {
 }
 
 /** Placeholder values in another language; what has no translation (names, numbers) stays. */
-export function translateArgs(shown: ShownArgs, key: string, phrases: Phrases | undefined): string[] {
+export function translateArgs(
+  shown: ShownArgs,
+  key: string,
+  phrases: Phrases | undefined,
+): string[] {
   if (!phrases) return shown.args;
   const own = phrases.only?.[key];
-  const find = (s: string) => (own && Object.hasOwn(own, s) ? own[s] : Object.hasOwn(phrases.all, s) ? phrases.all[s] : undefined);
-  return shown.args.map((arg, i) => find(arg) ?? (shown.parts?.[i] ?? [arg]).map((p) => find(p) ?? p).join(''));
+  const find = (s: string) =>
+    own && Object.hasOwn(own, s)
+      ? own[s]
+      : Object.hasOwn(phrases.all, s)
+        ? phrases.all[s]
+        : undefined;
+  return shown.args.map(
+    (arg, i) => find(arg) ?? (shown.parts?.[i] ?? [arg]).map((p) => find(p) ?? p).join(''),
+  );
 }
 
 /** Short hash of a text (FNV-1a); a translation keeps the one of the English it came from. */

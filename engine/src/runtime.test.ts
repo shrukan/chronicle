@@ -3,14 +3,29 @@ import { describe, it } from 'node:test';
 import { snapshotProblems, Story, StoryError, type Chooser, type Out } from './runtime.ts';
 import { FORMAT_VERSION, type Passage, type Scenario } from './schema.ts';
 
-function scenario(passages: Record<string, Omit<Passage, 'name' | 'tags' | 'fragments'> & Partial<Passage>>): Scenario {
+function scenario(
+  passages: Record<string, Omit<Passage, 'name' | 'tags' | 'fragments'> & Partial<Passage>>,
+): Scenario {
   const ps: Record<string, Passage> = {};
-  for (const [name, p] of Object.entries(passages)) ps[name] = { name, tags: [], fragments: {}, ...p };
-  return { format: FORMAT_VERSION, id: 'test', start: Object.keys(ps)[0]!, variables: { count: 0, who: '' }, passages: ps };
+  for (const [name, p] of Object.entries(passages))
+    ps[name] = { name, tags: [], fragments: {}, ...p };
+  return {
+    format: FORMAT_VERSION,
+    id: 'test',
+    start: Object.keys(ps)[0]!,
+    variables: { count: 0, who: '' },
+    passages: ps,
+  };
 }
 
 const keys = (out: Out[]): string[] =>
-  out.flatMap((o) => (o.t === 'text' || o.t === 'link' ? [o.key] : o.t === 'block' || o.t === 'group' ? keys(o.children) : []));
+  out.flatMap((o) =>
+    o.t === 'text' || o.t === 'link'
+      ? [o.key]
+      : o.t === 'block' || o.t === 'group'
+        ? keys(o.children)
+        : [],
+  );
 
 const first: Chooser = { choose: () => 0 };
 
@@ -18,7 +33,18 @@ describe('Story', () => {
   it('replaces every occurrence in a text', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'set', var: 'who', value: { fn: 'replace', args: [{ lit: 'Ada_1 and Ada_1' }, { lit: '_1' }, { lit: '' }] } }] },
+        A: {
+          body: [
+            {
+              t: 'set',
+              var: 'who',
+              value: {
+                fn: 'replace',
+                args: [{ lit: 'Ada_1 and Ada_1' }, { lit: '_1' }, { lit: '' }],
+              },
+            },
+          ],
+        },
       }),
     );
     s.start();
@@ -28,7 +54,12 @@ describe('Story', () => {
   it('passes roles of texts and links on to the output', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'text', key: 'a', kind: 'command', role: 'handover' }, { t: 'link', key: 'go', to: { lit: 'B' }, role: 'continue' }] },
+        A: {
+          body: [
+            { t: 'text', key: 'a', kind: 'command', role: 'handover' },
+            { t: 'link', key: 'go', to: { lit: 'B' }, role: 'continue' },
+          ],
+        },
         B: { body: [] },
       }),
     );
@@ -42,7 +73,12 @@ describe('Story', () => {
   it('renders text with evaluated arguments and follows links', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'text', key: 'a', kind: 'narrative', args: [{ var: 'who' }] }, { t: 'link', key: 'go', to: { lit: 'B' } }] },
+        A: {
+          body: [
+            { t: 'text', key: 'a', kind: 'narrative', args: [{ var: 'who' }] },
+            { t: 'link', key: 'go', to: { lit: 'B' } },
+          ],
+        },
         B: { body: [{ t: 'text', key: 'b', kind: 'narrative' }] },
       }),
       { vars: { who: 'Ada' } },
@@ -63,7 +99,10 @@ describe('Story', () => {
             {
               t: 'if',
               branches: [
-                { cond: { op: '>', a: { var: 'count' }, b: { lit: 1 } }, body: [{ t: 'text', key: 'big', kind: 'narrative' }] },
+                {
+                  cond: { op: '>', a: { var: 'count' }, b: { lit: 1 } },
+                  body: [{ t: 'text', key: 'big', kind: 'narrative' }],
+                },
                 { body: [{ t: 'text', key: 'small', kind: 'narrative' }] },
               ],
             },
@@ -79,7 +118,11 @@ describe('Story', () => {
     const s = new Story(
       scenario({
         A: {
-          body: [{ t: 'text', key: 'before', kind: 'narrative' }, { t: 'link', key: 'more', reveal: '0', replace: true }, { t: 'text', key: 'after', kind: 'narrative' }],
+          body: [
+            { t: 'text', key: 'before', kind: 'narrative' },
+            { t: 'link', key: 'more', reveal: '0', replace: true },
+            { t: 'text', key: 'after', kind: 'narrative' },
+          ],
           fragments: { '0': [{ t: 'text', key: 'revealed', kind: 'narrative' }] },
         },
       }),
@@ -91,7 +134,13 @@ describe('Story', () => {
   it('tells where a link leads', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'link', key: 'more', reveal: '0', replace: true }, { t: 'link', key: 'go', to: { lit: 'B' } }], fragments: { '0': [] } },
+        A: {
+          body: [
+            { t: 'link', key: 'more', reveal: '0', replace: true },
+            { t: 'link', key: 'go', to: { lit: 'B' } },
+          ],
+          fragments: { '0': [] },
+        },
         B: { body: [] },
       }),
     );
@@ -103,7 +152,10 @@ describe('Story', () => {
   it('disables a non-replacing reveal link after one click', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'link', key: 'more', reveal: '0' }], fragments: { '0': [{ t: 'text', key: 'revealed', kind: 'narrative' }] } },
+        A: {
+          body: [{ t: 'link', key: 'more', reveal: '0' }],
+          fragments: { '0': [{ t: 'text', key: 'revealed', kind: 'narrative' }] },
+        },
       }),
     );
     const v = s.start();
@@ -119,7 +171,15 @@ describe('Story', () => {
         A: {
           body: [
             { t: 'prompt', var: 'count', input: 'number', key: 'q' },
-            { t: 'if', branches: [{ cond: { op: '==', a: { var: 'count' }, b: { lit: 7 } }, body: [{ t: 'goto', to: { lit: 'B' } }] }] },
+            {
+              t: 'if',
+              branches: [
+                {
+                  cond: { op: '==', a: { var: 'count' }, b: { lit: 7 } },
+                  body: [{ t: 'goto', to: { lit: 'B' } }],
+                },
+              ],
+            },
           ],
         },
         B: { body: [{ t: 'text', key: 'b', kind: 'narrative' }] },
@@ -133,7 +193,16 @@ describe('Story', () => {
   it('turns setup pop-ups with a target into a continue link', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'block', style: 'setupEvent', next: { lit: 'B' }, body: [{ t: 'text', key: 'setup', kind: 'instruction' }] }] },
+        A: {
+          body: [
+            {
+              t: 'block',
+              style: 'setupEvent',
+              next: { lit: 'B' },
+              body: [{ t: 'text', key: 'setup', kind: 'instruction' }],
+            },
+          ],
+        },
         B: { body: [] },
       }),
     );
@@ -144,7 +213,13 @@ describe('Story', () => {
 
   it('lets the chooser decide random macros', () => {
     const s = new Story(
-      scenario({ A: { body: [{ t: 'set', var: 'who', value: { fn: 'either', args: [{ lit: 'x' }, { lit: 'y' }] } }] } }),
+      scenario({
+        A: {
+          body: [
+            { t: 'set', var: 'who', value: { fn: 'either', args: [{ lit: 'x' }, { lit: 'y' }] } },
+          ],
+        },
+      }),
       { chooser: first },
     );
     s.start();
@@ -152,17 +227,25 @@ describe('Story', () => {
   });
 
   it('rejects storing a value of the wrong type', () => {
-    const s = new Story(scenario({ A: { body: [{ t: 'set', var: 'count', value: { lit: 'many' } }] } }));
+    const s = new Story(
+      scenario({ A: { body: [{ t: 'set', var: 'count', value: { lit: 'many' } }] } }),
+    );
     assert.throws(() => s.start(), StoryError);
   });
 
   it('rejects unknown variables', () => {
-    const s = new Story(scenario({ A: { body: [{ t: 'text', key: 'a', kind: 'narrative', args: [{ var: 'nope' }] }] } }));
+    const s = new Story(
+      scenario({
+        A: { body: [{ t: 'text', key: 'a', kind: 'narrative', args: [{ var: 'nope' }] }] },
+      }),
+    );
     assert.throws(() => s.start(), StoryError);
   });
 
   it('keeps the prompt open when a number is expected but text is given', () => {
-    const s = new Story(scenario({ A: { body: [{ t: 'prompt', var: 'count', input: 'number', key: 'q' }] } }));
+    const s = new Story(
+      scenario({ A: { body: [{ t: 'prompt', var: 'count', input: 'number', key: 'q' }] } }),
+    );
     s.start();
     assert.throws(() => s.answer('lots'), StoryError);
     assert.equal(s.view().prompt?.var, 'count');
@@ -173,8 +256,16 @@ describe('Story', () => {
   it('snapshots and restores, including revealed fragments and open links', () => {
     const sc = scenario({
       A: {
-        body: [{ t: 'link', key: 'more', reveal: '0', replace: true }, { t: 'link', key: 'go', to: { lit: 'B' } }],
-        fragments: { '0': [{ t: 'set', var: 'count', value: { lit: 5 } }, { t: 'text', key: 'revealed', kind: 'narrative' }] },
+        body: [
+          { t: 'link', key: 'more', reveal: '0', replace: true },
+          { t: 'link', key: 'go', to: { lit: 'B' } },
+        ],
+        fragments: {
+          '0': [
+            { t: 'set', var: 'count', value: { lit: 5 } },
+            { t: 'text', key: 'revealed', kind: 'narrative' },
+          ],
+        },
       },
       B: { body: [{ t: 'text', key: 'b', kind: 'narrative', args: [{ var: 'count' }] }] },
     });
@@ -204,7 +295,13 @@ describe('Story', () => {
 
   it('finds what keeps a snapshot from continuing with a changed scenario', () => {
     const sc = scenario({
-      A: { body: [{ t: 'link', key: 'more', reveal: '0' }, { t: 'link', key: 'go', to: { lit: 'B' } }], fragments: { '0': [] } },
+      A: {
+        body: [
+          { t: 'link', key: 'more', reveal: '0' },
+          { t: 'link', key: 'go', to: { lit: 'B' } },
+        ],
+        fragments: { '0': [] },
+      },
       B: { body: [] },
     });
     const s = new Story(sc);
@@ -212,13 +309,27 @@ describe('Story', () => {
     const snap = s.snapshot();
     assert.deepEqual(snapshotProblems(sc, snap), []);
 
-    const changed: Scenario = { ...sc, variables: { count: '', who: '' }, passages: { A: { ...sc.passages['A']!, fragments: {} } } };
-    assert.deepEqual(snapshotProblems(changed, snap), ['unknown fragment 0 in "A"', 'unknown passage "B"', 'passage "A" changed', 'variable "count" is now string']);
+    const changed: Scenario = {
+      ...sc,
+      variables: { count: '', who: '' },
+      passages: { A: { ...sc.passages['A']!, fragments: {} } },
+    };
+    assert.deepEqual(snapshotProblems(changed, snap), [
+      'unknown fragment 0 in "A"',
+      'unknown passage "B"',
+      'passage "A" changed',
+      'variable "count" is now string',
+    ]);
   });
 
   it('notices when a passage the page was made from changed (its keys may name other texts)', () => {
     const sc = scenario({
-      A: { body: [{ t: 'text', key: 'A.1', kind: 'narrative' }, { t: 'include', passage: { lit: 'B' } }] },
+      A: {
+        body: [
+          { t: 'text', key: 'A.1', kind: 'narrative' },
+          { t: 'include', passage: { lit: 'B' } },
+        ],
+      },
       B: { body: [{ t: 'text', key: 'B.1', kind: 'narrative' }] },
     });
     const s = new Story(sc);
@@ -227,10 +338,21 @@ describe('Story', () => {
     assert.deepEqual(Object.keys(snap.sources), ['A', 'B']);
     assert.deepEqual(snapshotProblems(sc, snap), []);
     // A text added at the top of B: B.1 is now another text.
-    const changed = scenario({ A: sc.passages['A']!, B: { body: [{ t: 'text', key: 'B.1', kind: 'narrative' }, { t: 'text', key: 'B.2', kind: 'narrative' }] } });
+    const changed = scenario({
+      A: sc.passages['A']!,
+      B: {
+        body: [
+          { t: 'text', key: 'B.1', kind: 'narrative' },
+          { t: 'text', key: 'B.2', kind: 'narrative' },
+        ],
+      },
+    });
     assert.deepEqual(snapshotProblems(changed, snap), ['passage "B" changed']);
     // How a box's lines are shown is no change: saves from before still fit.
-    const boxed = (list?: 'steps') => scenario({ A: { body: [{ t: 'block', style: 'setup', ...(list ? { list } : {}), body: [] }] } });
+    const boxed = (list?: 'steps') =>
+      scenario({
+        A: { body: [{ t: 'block', style: 'setup', ...(list ? { list } : {}), body: [] }] },
+      });
     const before = new Story(boxed());
     before.start();
     assert.deepEqual(snapshotProblems(boxed('steps'), before.snapshot()), []);
@@ -244,7 +366,12 @@ describe('Story', () => {
       scenario({
         A: {
           body: [
-            { t: 'text', key: 'a', kind: 'narrative', args: [{ fn: 'either', args: [{ lit: 'x' }, { lit: 'y' }] }] },
+            {
+              t: 'text',
+              key: 'a',
+              kind: 'narrative',
+              args: [{ fn: 'either', args: [{ lit: 'x' }, { lit: 'y' }] }],
+            },
             { t: 'set', var: 'who', value: { fn: 'either', args: [{ lit: 'x' }, { lit: 'y' }] } },
           ],
         },
@@ -261,21 +388,48 @@ describe('Story', () => {
         A: {
           body: [
             { t: 'set', var: 'who', value: { lit: 'Ada' } },
-            { t: 'text', key: 'a', kind: 'narrative', args: [{ op: '+', a: { op: '+', a: { lit: 'the heir ' }, b: { var: 'who' } }, b: { lit: '!' } }] },
-            { t: 'text', key: 'b', kind: 'narrative', args: [{ op: '+', a: { var: 'count' }, b: { lit: 2 } }] },
+            {
+              t: 'text',
+              key: 'a',
+              kind: 'narrative',
+              args: [
+                {
+                  op: '+',
+                  a: { op: '+', a: { lit: 'the heir ' }, b: { var: 'who' } },
+                  b: { lit: '!' },
+                },
+              ],
+            },
+            {
+              t: 'text',
+              key: 'b',
+              kind: 'narrative',
+              args: [{ op: '+', a: { var: 'count' }, b: { lit: 2 } }],
+            },
           ],
         },
       }),
     );
     const [a, b] = s.start().output;
-    assert.deepEqual(a, { t: 'text', key: 'a', kind: 'narrative', args: ['the heir Ada!'], parts: [['the heir ', 'Ada', '!']] });
+    assert.deepEqual(a, {
+      t: 'text',
+      key: 'a',
+      kind: 'narrative',
+      args: ['the heir Ada!'],
+      parts: [['the heir ', 'Ada', '!']],
+    });
     assert.deepEqual(b, { t: 'text', key: 'b', kind: 'narrative', args: ['2'] });
   });
 
   it('includes other passages inline', () => {
     const s = new Story(
       scenario({
-        A: { body: [{ t: 'include', passage: { lit: 'B' } }, { t: 'text', key: 'a', kind: 'narrative' }] },
+        A: {
+          body: [
+            { t: 'include', passage: { lit: 'B' } },
+            { t: 'text', key: 'a', kind: 'narrative' },
+          ],
+        },
         B: { body: [{ t: 'text', key: 'b', kind: 'narrative' }] },
       }),
     );

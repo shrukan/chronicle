@@ -41,7 +41,9 @@ const failures: string[] = [];
 /** The scenario being played, to name it in failures. */
 let current = '';
 const check = (ok: boolean, what: string) =>
-  ok ? console.log(`  ✔ ${what}`) : (failures.push(`${current}: ${what}`), console.log(`  ✖ ${what}`));
+  ok
+    ? console.log(`  ✔ ${what}`)
+    : (failures.push(`${current}: ${what}`), console.log(`  ✖ ${what}`));
 
 async function shot(page: Page, name: string): Promise<void> {
   if (!values.shots) return;
@@ -60,7 +62,9 @@ try {
 }
 
 if (failures.length) {
-  console.error(`\n${failures.length} check(s) failed:\n${failures.map((f) => `  ${f}`).join('\n')}`);
+  console.error(
+    `\n${failures.length} check(s) failed:\n${failures.map((f) => `  ${f}`).join('\n')}`,
+  );
   process.exit(1);
 }
 
@@ -90,7 +94,10 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     await dialog.locator('article').waitFor();
     await page.mouse.click(3, 3); // a tap outside closes it, like Close
     await dialog.waitFor({ state: 'hidden' });
-    check((await story.innerText()) === before, 'the rules open, find a section and leave the page as it was');
+    check(
+      (await story.innerText()) === before,
+      'the rules open, find a section and leave the page as it was',
+    );
   }
 
   /** The rules open from the end-of-round window, which is back once they close. */
@@ -102,7 +109,10 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     await shotOf('2-round-rules');
     await page.goBack(); // Back closes the rules only
     await dialog.locator('.rules-link').waitFor();
-    check((await dialog.count()) === 1 && (await dialog.innerText()) === before, 'the rules open from the end of a round and lead back to it');
+    check(
+      (await dialog.count()) === 1 && (await dialog.innerText()) === before,
+      'the rules open from the end of a round and lead back to it',
+    );
     await shotOf('2-round');
   }
 
@@ -142,23 +152,39 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         const text = await dialog.innerText({ timeout: 2000 }).catch(() => undefined);
         if (text === undefined) continue;
         seen.dialogs++;
-        const fullscreen = await dialog.evaluate((d) => d.classList.contains('fullscreen'), undefined, { timeout: 2000 }).catch(() => false);
+        const fullscreen = await dialog
+          .evaluate((d) => d.classList.contains('fullscreen'), undefined, { timeout: 2000 })
+          .catch(() => false);
         if (fullscreen) {
           // The hand-over hides the next player's page: nothing of it may show through.
           seen.handovers++;
-          const alpha = await dialog.evaluate((d) => {
-            const c = getComputedStyle(d).backgroundColor.match(/[\d.]+/g) ?? [];
-            return c.length < 4 ? 1 : Number(c[3]);
-          }, undefined, { timeout: 2000 }).catch(() => 1);
+          const alpha = await dialog
+            .evaluate(
+              (d) => {
+                const c = getComputedStyle(d).backgroundColor.match(/[\d.]+/g) ?? [];
+                return c.length < 4 ? 1 : Number(c[3]);
+              },
+              undefined,
+              { timeout: 2000 },
+            )
+            .catch(() => 1);
           if (alpha < 1) handoverProblems.add('see-through');
           // Confirming a notice shows its page; the same notice right after costs a second tap.
           if (text === lastNotice) handoverProblems.add(`shown twice: ${text.slice(0, 60)}`);
           lastNotice = text;
-          if (/hand (this|the) storybook( device)? to (?!the player)/i.test(text) && !/Ada|Bram|Cosima/.test(text)) handoverProblems.add(`no name: ${text.slice(0, 60)}`);
+          if (
+            /hand (this|the) storybook( device)? to (?!the player)/i.test(text) &&
+            !/Ada|Bram|Cosima/.test(text)
+          )
+            handoverProblems.add(`no name: ${text.slice(0, 60)}`);
         } else {
           lastNotice = '';
         }
-        if (!roundRules && (await dialog.locator('.rules-link').count()) && (await dialog.getByRole('button', { name: 'Next round' }).count())) {
+        if (
+          !roundRules &&
+          (await dialog.locator('.rules-link').count()) &&
+          (await dialog.getByRole('button', { name: 'Next round' }).count())
+        ) {
           roundRules = true;
           await checkRulesInWindow();
         }
@@ -176,10 +202,19 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         } else {
           if (seen.dialogs === 1) await shotOf('2-dialog');
           // The main button (Accept, Confirm, Continue …); undo sits below it as a plain link.
-          await dialog.locator('button.btn').last().click({ timeout: 5000 }).catch(() => undefined);
+          await dialog
+            .locator('button.btn')
+            .last()
+            .click({ timeout: 5000 })
+            .catch(() => undefined);
         }
         // The app closes it a moment later; until then it would count as another dialog.
-        if (shown) await page.waitForFunction((d) => !d.isConnected || !(d as HTMLDialogElement).open, shown, { timeout: 1000 }).catch(() => undefined);
+        if (shown)
+          await page
+            .waitForFunction((d) => !d.isConnected || !(d as HTMLDialogElement).open, shown, {
+              timeout: 1000,
+            })
+            .catch(() => undefined);
         continue;
       }
       if (await page.locator('form.prompt input').count()) {
@@ -187,7 +222,11 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
         await page.locator('form.prompt input').fill(String(random(8)));
         await page.locator('form.prompt button[type=submit]').click();
         // Answered once the form is gone, or empty for the next question.
-        await page.waitForFunction(() => !document.querySelector<HTMLInputElement>('form.prompt input')?.value, undefined, { timeout: 5000 });
+        await page.waitForFunction(
+          () => !document.querySelector<HTMLInputElement>('form.prompt input')?.value,
+          undefined,
+          { timeout: 5000 },
+        );
         continue;
       }
       if (await button(/score entry/i).count()) {
@@ -197,25 +236,38 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
       }
       // Story links; a page's single way forward is shown as a button.
       lastNotice = '';
-      const links = page.locator('button.story-link, button.continue-inline, button.setup-continue, button.panel.action, button.round-link');
+      const links = page.locator(
+        'button.story-link, button.continue-inline, button.setup-continue, button.panel.action, button.round-link',
+      );
       const n = await links.count();
       if (!n) break;
       if (seen.links === 5) await checkRules();
       seen.links++;
-      await links.nth(random(n)).click({ timeout: 3000 }).catch(() => undefined);
+      await links
+        .nth(random(n))
+        .click({ timeout: 3000 })
+        .catch(() => undefined);
       // Taps right after a page change count as a double tap and are ignored (Game.tap).
       await page.waitForTimeout(360);
     }
-    console.log(`  ${seen.links} links, ${seen.dialogs} dialogs (${seen.bidding} bids, ${seen.handovers} hand-overs), ${seen.prompts} prompts`);
+    console.log(
+      `  ${seen.links} links, ${seen.dialogs} dialogs (${seen.bidding} bids, ${seen.handovers} hand-overs), ${seen.prompts} prompts`,
+    );
     check(page.url().includes('/score'), 'the story reaches final scoring');
     check(roundRules, 'the end of a round was seen, with its rules');
-    check(seen.handovers > 0 && !handoverProblems.size, `hand-overs are opaque and name the player (${[...handoverProblems].join('; ') || `${seen.handovers} checked`})`);
+    check(
+      seen.handovers > 0 && !handoverProblems.size,
+      `hand-overs are opaque and name the player (${[...handoverProblems].join('; ') || `${seen.handovers} checked`})`,
+    );
 
     console.log('scoring');
     const scores = page.locator('input[type=number]');
     await scores.nth(2).waitFor();
     // Scores, then the tie-breakers below them, on one page: typed with Enter only.
-    check(await scores.nth(0).evaluate((e) => e === document.activeElement), 'the first score field has the focus');
+    check(
+      await scores.nth(0).evaluate((e) => e === document.activeElement),
+      'the first score field has the focus',
+    );
     for (const [i, v] of ['42', '42', '30'].entries()) {
       await page.keyboard.type(v);
       if (i < 2) await page.keyboard.press('Enter');
@@ -229,7 +281,10 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     await button('Show ranking').click();
     await page.locator('.ranking').waitFor();
     await shotOf('3-ranking');
-    check((await page.locator('.family').count()) === 1, 'a tie that survives both tie-breakers is a family victory');
+    check(
+      (await page.locator('.family').count()) === 1,
+      'a tie that survives both tie-breakers is a family victory',
+    );
     await button('To the ending').click();
     await page.waitForURL('**/play');
     await page.locator('footer.ending').waitFor({ timeout: 5000 });
@@ -244,26 +299,42 @@ async function playGame(browser: Browser, scenario: (typeof SCENARIOS)[number]):
     await button(scenario.title).click();
     await page.locator('h1', { hasText: scenario.title }).waitFor();
     await page.locator('.slots li').first().waitFor();
-    check((await page.locator('.slots li:not(.locked)').count()) === 1, 'the gallery shows the unlocked ending');
-    check((await page.locator('.slots li.locked strong').allInnerTexts()).every((t) => t === '???'), 'locked endings stay hidden');
+    check(
+      (await page.locator('.slots li:not(.locked)').count()) === 1,
+      'the gallery shows the unlocked ending',
+    );
+    check(
+      (await page.locator('.slots li.locked strong').allInnerTexts()).every((t) => t === '???'),
+      'locked endings stay hidden',
+    );
 
     console.log('saved games');
     await page.goto(url);
     await page.getByRole('link', { name: 'Saved games' }).click();
     await page.locator('.games > li').first().waitFor();
-    const saved = (await page.locator('.games > li').allInnerTexts()).map((t) => t.replace(/\s+/g, ' '));
+    const saved = (await page.locator('.games > li').allInnerTexts()).map((t) =>
+      t.replace(/\s+/g, ' '),
+    );
     check(
-      saved.length === 1 && saved[0]!.includes('Ravensbrück') && saved[0]!.includes(scenario.title) && saved[0]!.includes('Finished'),
+      saved.length === 1 &&
+        saved[0]!.includes('Ravensbrück') &&
+        saved[0]!.includes(scenario.title) &&
+        saved[0]!.includes('Finished'),
       'the finished game is in the saved games',
     );
   } catch (e) {
     const lines = String(e).split('\n');
-    const message = [lines[0], lines.find((l) => l.includes('waiting for'))?.trim()].filter(Boolean).join(' – ');
+    const message = [lines[0], lines.find((l) => l.includes('waiting for'))?.trim()]
+      .filter(Boolean)
+      .join(' – ');
     console.log(`  ✖ ${message} (at ${page.url()})`);
     failures.push(`${current}: ${message}`);
     await shotOf('failure');
   } finally {
-    check(errors.length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
+    check(
+      errors.length === 0,
+      `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`,
+    );
     await context.close();
   }
 }

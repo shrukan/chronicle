@@ -16,7 +16,9 @@ describe('parseMarkup', () => {
 
   it('round-trips escaped characters', () => {
     const raw = 'a * b {c} \\ d';
-    assert.deepEqual(parseMarkup(escapeMarkup(raw)), [{ t: 'text', text: raw, bold: false, italic: false }]);
+    assert.deepEqual(parseMarkup(escapeMarkup(raw)), [
+      { t: 'text', text: raw, bold: false, italic: false },
+    ]);
   });
 });
 
@@ -46,7 +48,10 @@ describe('translateArgs', () => {
 
   it('translates known words, also inside joined values, and keeps names', () => {
     assert.deepEqual(translateArgs({ args: ['red', 'Ada'] }, 'x', phrases), ['rot', 'Ada']);
-    assert.deepEqual(translateArgs({ args: ['the heir Ada'], parts: [['the heir ', 'Ada']] }, 'x', phrases), ['der Erbe Ada']);
+    assert.deepEqual(
+      translateArgs({ args: ['the heir Ada'], parts: [['the heir ', 'Ada']] }, 'x', phrases),
+      ['der Erbe Ada'],
+    );
   });
 
   it('prefers the form one text asks for, and keeps English without phrases', () => {

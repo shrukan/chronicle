@@ -34,7 +34,10 @@ export function toText(v: Value): string {
 }
 
 function sameType(op: string, a: Value, b: Value): void {
-  if (typeOf(a) !== typeOf(b)) throw new ValueError(`Cannot apply ${op} to ${typeOf(a)} ${JSON.stringify(a)} and ${typeOf(b)} ${JSON.stringify(b)}`);
+  if (typeOf(a) !== typeOf(b))
+    throw new ValueError(
+      `Cannot apply ${op} to ${typeOf(a)} ${JSON.stringify(a)} and ${typeOf(b)} ${JSON.stringify(b)}`,
+    );
 }
 
 export function equals(a: Value, b: Value): boolean {
@@ -47,21 +50,28 @@ export function equals(a: Value, b: Value): boolean {
 }
 
 export function truthy(v: Value): boolean {
-  if (typeof v !== 'boolean') throw new ValueError(`Expected a condition (true/false), got ${JSON.stringify(v)}`);
+  if (typeof v !== 'boolean')
+    throw new ValueError(`Expected a condition (true/false), got ${JSON.stringify(v)}`);
   return v;
 }
 
 export function binary(op: BinaryOp, a: Value, b: Value): Value {
   switch (op) {
-    case '==': return equals(a, b);
-    case '!=': return !equals(a, b);
-    case '&&': return truthy(a) && truthy(b);
-    case '||': return truthy(a) || truthy(b);
+    case '==':
+      return equals(a, b);
+    case '!=':
+      return !equals(a, b);
+    case '&&':
+      return truthy(a) && truthy(b);
+    case '||':
+      return truthy(a) || truthy(b);
   }
   sameType(op, a, b);
   if (op === '<' || op === '<=' || op === '>' || op === '>=') {
-    if (typeof a !== 'number' && typeof a !== 'string') throw new ValueError(`Cannot order ${typeOf(a)} values`);
-    const x = a as number | string, y = b as number | string;
+    if (typeof a !== 'number' && typeof a !== 'string')
+      throw new ValueError(`Cannot order ${typeOf(a)} values`);
+    const x = a as number | string,
+      y = b as number | string;
     return op === '<' ? x < y : op === '<=' ? x <= y : op === '>' ? x > y : x >= y;
   }
   if (Array.isArray(a)) {
@@ -73,11 +83,16 @@ export function binary(op: BinaryOp, a: Value, b: Value): Value {
   if (typeof a === 'number') {
     const n = b as number;
     switch (op) {
-      case '+': return a + n;
-      case '-': return a - n;
-      case '*': return a * n;
-      case '/': return a / n;
-      case '%': return a % n;
+      case '+':
+        return a + n;
+      case '-':
+        return a - n;
+      case '*':
+        return a * n;
+      case '/':
+        return a / n;
+      case '%':
+        return a % n;
     }
   }
   throw new ValueError(`Cannot apply ${op} to ${typeOf(a)} values`);
@@ -93,6 +108,7 @@ export function indexList(list: Value, key: Value): Value {
     if (key === 'last') i = list.length - 1;
     else if (m) i = m[2] ? list.length - Number(m[1]) : Number(m[1]) - 1;
   }
-  if (i === undefined || i < 0 || i >= list.length) throw new ValueError(`Index ${JSON.stringify(key)} out of range for a list of ${list.length}`);
+  if (i === undefined || i < 0 || i >= list.length)
+    throw new ValueError(`Index ${JSON.stringify(key)} out of range for a list of ${list.length}`);
   return list[i]!;
 }

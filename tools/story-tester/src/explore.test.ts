@@ -6,9 +6,13 @@ import { controlVariables } from './control.ts';
 import { explore } from './explore.ts';
 import { closedDomains, isImpossibleFallthrough } from './infeasible.ts';
 
-function scenario(passages: Record<string, Partial<Passage> & Pick<Passage, 'body'>>, variables: Scenario['variables']): Scenario {
+function scenario(
+  passages: Record<string, Partial<Passage> & Pick<Passage, 'body'>>,
+  variables: Scenario['variables'],
+): Scenario {
   const ps: Record<string, Passage> = {};
-  for (const [name, p] of Object.entries(passages)) ps[name] = { name, tags: [], fragments: {}, ...p };
+  for (const [name, p] of Object.entries(passages))
+    ps[name] = { name, tags: [], fragments: {}, ...p };
   return { format: FORMAT_VERSION, id: 'test', start: 'Start', variables, passages: ps };
 }
 
@@ -20,7 +24,11 @@ const SCENARIO = scenario(
   {
     Start: {
       body: [
-        { t: 'set', var: 'coin', value: { fn: 'either', args: [{ lit: 'heads' }, { lit: 'tails' }] } },
+        {
+          t: 'set',
+          var: 'coin',
+          value: { fn: 'either', args: [{ lit: 'heads' }, { lit: 'tails' }] },
+        },
         { t: 'link', key: 'go', to: { lit: 'Ask' } },
       ],
     },
@@ -30,8 +38,14 @@ const SCENARIO = scenario(
         {
           t: 'if',
           branches: [
-            { cond: { op: '==', a: { var: 'count' }, b: { lit: 7 } }, body: [{ t: 'goto', to: { lit: 'Broken' } }] },
-            { cond: { op: '==', a: { var: 'count' }, b: { lit: 3 } }, body: [{ t: 'link', key: 'end', to: { lit: 'End' } }] },
+            {
+              cond: { op: '==', a: { var: 'count' }, b: { lit: 7 } },
+              body: [{ t: 'goto', to: { lit: 'Broken' } }],
+            },
+            {
+              cond: { op: '==', a: { var: 'count' }, b: { lit: 3 } },
+              body: [{ t: 'link', key: 'end', to: { lit: 'End' } }],
+            },
             { body: [{ t: 'link', key: 'stuck', to: { lit: 'Stuck' } }] },
           ],
         },
@@ -56,8 +70,17 @@ describe('story tester', () => {
 
   it('finds endings, dead ends and errors', () => {
     const r = explore(SCENARIO, {
-      setup: { players: 2 }, setupChoices: new Map(), candidates: promptCandidates(SCENARIO), control: controlVariables(SCENARIO),
-      branches: new Map(), timeLimitMs: 5000, plateauMs: 500, maxOutcomesPerAction: 100, sampleRangeAbove: 6, maxStepsPerWalk: 50, seed: 1,
+      setup: { players: 2 },
+      setupChoices: new Map(),
+      candidates: promptCandidates(SCENARIO),
+      control: controlVariables(SCENARIO),
+      branches: new Map(),
+      timeLimitMs: 5000,
+      plateauMs: 500,
+      maxOutcomesPerAction: 100,
+      sampleRangeAbove: 6,
+      maxStepsPerWalk: 50,
+      seed: 1,
     });
     assert.deepEqual([...r.endings.keys()], ['End']);
     assert.deepEqual([...r.deadEnds.keys()], ['Stuck']);
@@ -74,21 +97,40 @@ describe('story tester', () => {
       ],
     });
     const s = scenario(
-      { Start: page('nameB', 'Next'), Next: page('nameC', 'End'), End: { body: [], tags: ['ending'] } },
+      {
+        Start: page('nameB', 'Next'),
+        Next: page('nameC', 'End'),
+        End: { body: [], tags: ['ending'] },
+      },
       { nameB: '', nameC: '' },
     );
     const r = explore(s, {
-      setup: { nameB: 'Bram', nameC: '' }, setupChoices: new Map(), candidates: new Map(), control: controlVariables(s),
-      branches: new Map(), timeLimitMs: 5000, plateauMs: 200, maxOutcomesPerAction: 100, sampleRangeAbove: 6, maxStepsPerWalk: 50, seed: 1,
+      setup: { nameB: 'Bram', nameC: '' },
+      setupChoices: new Map(),
+      candidates: new Map(),
+      control: controlVariables(s),
+      branches: new Map(),
+      timeLimitMs: 5000,
+      plateauMs: 200,
+      maxOutcomesPerAction: 100,
+      sampleRangeAbove: 6,
+      maxStepsPerWalk: 50,
+      seed: 1,
     });
-    assert.deepEqual([...r.errors.values()].map((e) => e.message), ['Hand-over without a name: to-nameC']);
+    assert.deepEqual(
+      [...r.errors.values()].map((e) => e.message),
+      ['Hand-over without a name: to-nameC'],
+    );
     assert.deepEqual([...r.endings.keys()], ['End']);
   });
 
   it('recognises impossible fall-throughs', () => {
     const ladder: IfNode = {
       t: 'if',
-      branches: [2, 3, 4, 5].map((n) => ({ cond: { op: '==' as const, a: { var: 'players' }, b: { lit: n } }, body: [] })),
+      branches: [2, 3, 4, 5].map((n) => ({
+        cond: { op: '==' as const, a: { var: 'players' }, b: { lit: n } },
+        body: [],
+      })),
     };
     const domains = closedDomains(SCENARIO, { players: [2, 3, 4, 5] });
     assert.equal(isImpossibleFallthrough(ladder, 4, domains), true);

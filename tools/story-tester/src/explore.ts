@@ -12,7 +12,15 @@
  * Exhaustive search is not an option: around 185 variables decide the path.
  */
 import { createHash } from 'node:crypto';
-import { Story, type IfNode, type Out, type Scenario, type StorySnapshot, type StoryView, type Value } from '@chronicle/engine';
+import {
+  Story,
+  type IfNode,
+  type Out,
+  type Scenario,
+  type StorySnapshot,
+  type StoryView,
+  type Value,
+} from '@chronicle/engine';
 
 export interface ExploreOptions {
   /** Variables the app's setup screens fill in (players, names, …). */
@@ -72,8 +80,17 @@ interface Outcome {
 
 function stateKey(snap: StorySnapshot, control: Set<string>): string {
   const links = snap.links.map((l) => [l.to, l.reveal, l.revealFrom, l.replace]);
-  const vars = Object.keys(snap.vars).filter((v) => control.has(v)).sort().map((v) => [v, snap.vars[v]]);
-  return createHash('sha1').update(snap.passage).update('\0').update(JSON.stringify(vars)).update('\0').update(JSON.stringify(links)).digest('base64');
+  const vars = Object.keys(snap.vars)
+    .filter((v) => control.has(v))
+    .sort()
+    .map((v) => [v, snap.vars[v]]);
+  return createHash('sha1')
+    .update(snap.passage)
+    .update('\0')
+    .update(JSON.stringify(vars))
+    .update('\0')
+    .update(JSON.stringify(links))
+    .digest('base64');
 }
 
 /** mulberry32 */
@@ -106,8 +123,15 @@ function unnamedHandovers(output: Out[]): string[] {
 
 export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult {
   const result: ExploreResult = {
-    corpus: 0, actions: 0, walks: 0, plateaued: false,
-    visited: new Set(), endings: new Map(), deadEnds: new Map(), errors: new Map(), sampledSites: new Set(),
+    corpus: 0,
+    actions: 0,
+    walks: 0,
+    plateaued: false,
+    visited: new Set(),
+    endings: new Map(),
+    deadEnds: new Map(),
+    errors: new Map(),
+    sampledSites: new Set(),
   };
   const rnd = seeded(opts.seed);
   const pick = (n: number) => Math.floor(rnd() * n);
@@ -137,7 +161,12 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
    * Runs one action (start or link click, then any prompts). With `forced`, choices are
    * enumerated systematically and their arities recorded; without, they are random.
    */
-  function act(base: StorySnapshot | undefined, link: number | undefined, forced?: number[], arities?: number[]): Outcome {
+  function act(
+    base: StorySnapshot | undefined,
+    link: number | undefined,
+    forced?: number[],
+    arities?: number[],
+  ): Outcome {
     let i = 0;
     const next = (arity: number) => {
       if (!forced) return pick(arity);
@@ -172,7 +201,9 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
     try {
       let view = base ? (story.restore(base), story.click(link!)) : story.start();
       while (view.prompt) {
-        const cands = opts.candidates.get(view.prompt.var) ?? [view.prompt.input === 'number' ? 0 : 'Test'];
+        const cands = opts.candidates.get(view.prompt.var) ?? [
+          view.prompt.input === 'number' ? 0 : 'Test',
+        ];
         view = story.answer(cands[next(cands.length)]!);
       }
       return { story, view, entered: story.history.slice(before), novel };
@@ -245,7 +276,8 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
   /** Random playthrough from a corpus entry. */
   function walk(entry: Entry): void {
     result.walks++;
-    let snap = entry.snap, trail = entry.trail;
+    let snap = entry.snap,
+      trail = entry.trail;
     for (let step = 0; step < opts.maxStepsPerWalk; step++) {
       const index = pick(snap.links.length);
       const o = act(snap, snap.links[index]!.id);
@@ -257,7 +289,7 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
   }
 
   // The beginning may already contain random choices – enumerate them.
-  for (let forced: number[] | undefined = []; forced; ) {
+  for (let forced: number[] | undefined = []; forced;) {
     const arities: number[] = [];
     record(act(undefined, undefined, forced, arities), [], true);
     forced = nextForced(forced, arities);
@@ -276,7 +308,10 @@ export function explore(scenario: Scenario, opts: ExploreOptions): ExploreResult
       walk(todo);
     } else {
       // Favour recent discoveries: they sit on the frontier of what's covered.
-      const entry = rnd() < 0.5 ? corpus[corpus.length - 1 - pick(Math.min(corpus.length, 20))]! : corpus[pick(corpus.length)]!;
+      const entry =
+        rnd() < 0.5
+          ? corpus[corpus.length - 1 - pick(Math.min(corpus.length, 20))]!
+          : corpus[pick(corpus.length)]!;
       walk(entry);
     }
   }

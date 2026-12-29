@@ -142,6 +142,7 @@ task frontend:serve           # dev server at http://localhost:4200 (copies cont
 task project:check            # types, lint, unit tests, build, story tester
 task project:check:quick      # the same without the story tester
 task frontend:lint FIX=true   # fix lint and formatting in the app
+task tools:lint FIX=true      # fix the formatting of the engine and the tools
 task frontend:i18n            # extract the app's own texts (after changing one; then translate it)
 task frontend:e2e             # a full game of each scenario in headless Chrome
 task content:test             # story tester for SCENARIO=<id> (spoiler-free; details in build/reports/)

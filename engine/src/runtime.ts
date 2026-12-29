@@ -1,5 +1,28 @@
-import { SETUP_CONTINUE_KEY, type BlockList, type BlockStyle, type LinkRole, type TextRole, type Expr, type IfNode, type Node, type Passage, type PromptNode, type Scenario, type TextKind, type Value } from './schema.ts';
-import { binary, equals, indexList, toNumber, toText, truthy, typeOf, ValueError } from './values.ts';
+import {
+  SETUP_CONTINUE_KEY,
+  type BlockList,
+  type BlockStyle,
+  type LinkRole,
+  type TextRole,
+  type Expr,
+  type IfNode,
+  type Node,
+  type Passage,
+  type PromptNode,
+  type Scenario,
+  type TextKind,
+  type Value,
+} from './schema.ts';
+import {
+  binary,
+  equals,
+  indexList,
+  toNumber,
+  toText,
+  truthy,
+  typeOf,
+  ValueError,
+} from './values.ts';
 
 /**
  * Decides every random outcome. The app uses a random chooser; the story tester
@@ -75,8 +98,9 @@ const madeFor = new WeakMap<StorySnapshot, Scenario>();
 export function passageFingerprint(passage: Passage): string {
   let hash = fingerprints.get(passage);
   if (hash === undefined) {
-    const json = JSON.stringify({ body: passage.body, fragments: passage.fragments }, (key, value: unknown) =>
-      key === 'list' && typeof value === 'string' ? undefined : value,
+    const json = JSON.stringify(
+      { body: passage.body, fragments: passage.fragments },
+      (key, value: unknown) => (key === 'list' && typeof value === 'string' ? undefined : value),
     );
     let h = 0x811c9dc5;
     for (let i = 0; i < json.length; i++) h = Math.imul(h ^ json.charCodeAt(i), 0x01000193);
@@ -102,7 +126,8 @@ export function snapshotProblems(scenario: Scenario, snap: StorySnapshot): strin
     passage(l.passage);
     if (l.to !== undefined) passage(l.to);
     const owner = l.revealFrom ?? l.passage;
-    if (l.reveal !== undefined && !passages[owner]?.fragments[l.reveal]) problems.add(`unknown fragment ${l.reveal} in "${owner}"`);
+    if (l.reveal !== undefined && !passages[owner]?.fragments[l.reveal])
+      problems.add(`unknown fragment ${l.reveal} in "${owner}"`);
   }
   for (const [name, hash] of Object.entries(snap.sources ?? {})) {
     const source = passages[name];
@@ -111,7 +136,8 @@ export function snapshotProblems(scenario: Scenario, snap: StorySnapshot): strin
   }
   for (const [name, value] of Object.entries(snap.vars)) {
     const initial = scenario.variables[name];
-    if (initial !== undefined && typeOf(initial) !== typeOf(value)) problems.add(`variable "${name}" is now ${typeOf(initial)}`);
+    if (initial !== undefined && typeOf(initial) !== typeOf(value))
+      problems.add(`variable "${name}" is now ${typeOf(initial)}`);
   }
   return [...problems];
 }
@@ -125,7 +151,14 @@ export interface StorySnapshot {
   history: string[];
   vars: Record<string, Value>;
   output: Out[];
-  links: { id: number; passage: string; to?: string; reveal?: string; revealFrom?: string; replace: boolean }[];
+  links: {
+    id: number;
+    passage: string;
+    to?: string;
+    reveal?: string;
+    revealFrom?: string;
+    replace: boolean;
+  }[];
   nextLinkId: number;
   /**
    * Fingerprint of each passage the page was made from (see `passageFingerprint`). The page
@@ -175,7 +208,10 @@ export class Story {
   private readonly trace: StoryTrace | undefined;
   readonly scenario: Scenario;
 
-  constructor(scenario: Scenario, opts: { chooser?: Chooser; vars?: Record<string, Value>; trace?: StoryTrace } = {}) {
+  constructor(
+    scenario: Scenario,
+    opts: { chooser?: Chooser; vars?: Record<string, Value>; trace?: StoryTrace } = {},
+  ) {
     this.scenario = scenario;
     this.chooser = opts.chooser ?? randomChooser;
     this.trace = opts.trace;
@@ -183,7 +219,11 @@ export class Story {
   }
 
   view(): StoryView {
-    const view: StoryView = { passage: this.passage, output: this.output, links: [...this.links.keys()] };
+    const view: StoryView = {
+      passage: this.passage,
+      output: this.output,
+      links: [...this.links.keys()],
+    };
     if (this.suspended) {
       const p = this.suspended.prompt;
       view.prompt = { var: p.var, input: p.input, key: p.key, ...this.suspended.shown };
@@ -192,7 +232,9 @@ export class Story {
   }
 
   /** Where a link leads: another passage (`to`) or a fragment revealed in place. */
-  linkTarget(id: number): { to?: string; reveal?: string; revealFrom?: string; replace: boolean } | undefined {
+  linkTarget(
+    id: number,
+  ): { to?: string; reveal?: string; revealFrom?: string; replace: boolean } | undefined {
     const l = this.links.get(id);
     if (!l) return undefined;
     return {
@@ -219,7 +261,9 @@ export class Story {
         ...(l.revealFrom !== undefined ? { revealFrom: l.revealFrom } : {}),
       })),
       nextLinkId: this.nextLinkId,
-      sources: Object.fromEntries([...this.sources].map((n) => [n, passageFingerprint(this.scenario.passages[n]!)])),
+      sources: Object.fromEntries(
+        [...this.sources].map((n) => [n, passageFingerprint(this.scenario.passages[n]!)]),
+      ),
     });
     madeFor.set(snap, this.scenario);
     return snap;
@@ -259,8 +303,16 @@ export class Story {
     for (const l of s.links) {
       const passage = this.scenario.passages[l.passage];
       if (!passage) throw new StoryError(`Snapshot refers to unknown passage "${l.passage}"`);
-      const at = placed.get(l.id) ?? { container: [], out: { t: 'link', id: l.id, key: '', args: [] } };
-      const entry: LinkEntry = { passage, replace: l.replace, container: at.container, out: at.out };
+      const at = placed.get(l.id) ?? {
+        container: [],
+        out: { t: 'link', id: l.id, key: '', args: [] },
+      };
+      const entry: LinkEntry = {
+        passage,
+        replace: l.replace,
+        container: at.container,
+        out: at.out,
+      };
       if (l.to !== undefined) entry.to = l.to;
       if (l.reveal !== undefined) entry.reveal = l.reveal;
       if (l.revealFrom !== undefined) entry.revealFrom = l.revealFrom;
@@ -291,7 +343,10 @@ export class Story {
 
     const owner = link.revealFrom ? this.scenario.passages[link.revealFrom] : link.passage;
     const fragment = owner?.fragments[link.reveal!];
-    if (!owner || !fragment) throw new StoryError(`Unknown fragment ${link.reveal} in ${link.revealFrom ?? link.passage.name}`);
+    if (!owner || !fragment)
+      throw new StoryError(
+        `Unknown fragment ${link.reveal} in ${link.revealFrom ?? link.passage.name}`,
+      );
     // The fragment writes into a group placed where the link is (or right after it),
     // so output stays in place even if the fragment pauses for a prompt.
     // A reveal link works once: it is either replaced by the fragment or stays as plain text.
@@ -348,7 +403,11 @@ export class Story {
     const r = input === undefined ? thread.next() : thread.next(input);
     if (!r.done) {
       const out = this.findPromptOut(this.output, r.value);
-      this.suspended = { thread, prompt: r.value, shown: { args: out?.args ?? [], ...(out?.parts ? { parts: out.parts } : {}) } };
+      this.suspended = {
+        thread,
+        prompt: r.value,
+        shown: { args: out?.args ?? [], ...(out?.parts ? { parts: out.parts } : {}) },
+      };
       return;
     }
     if (r.value) this.goTo(r.value.goto, jumps + 1);
@@ -359,19 +418,37 @@ export class Story {
     for (const node of nodes) {
       switch (node.t) {
         case 'text':
-          out.push({ t: 'text', key: node.key, kind: node.kind, ...(node.role ? { role: node.role } : {}), ...this.display(node.args) });
+          out.push({
+            t: 'text',
+            key: node.key,
+            kind: node.kind,
+            ...(node.role ? { role: node.role } : {}),
+            ...this.display(node.args),
+          });
           break;
         case 'br':
           out.push({ t: 'br' });
           break;
         case 'block': {
           const children: Out[] = [];
-          const block: Out = { t: 'block', style: node.style, ...(node.list ? { list: node.list } : {}), children };
+          const block: Out = {
+            t: 'block',
+            style: node.style,
+            ...(node.list ? { list: node.list } : {}),
+            children,
+          };
           out.push(block);
           const flow = yield* this.exec(node.body, children, passage);
-          if (node.style === 'setupEvent' && this.vars['_SetupImage']) block.image = toText(this.vars['_SetupImage']);
+          if (node.style === 'setupEvent' && this.vars['_SetupImage'])
+            block.image = toText(this.vars['_SetupImage']);
           if (flow) return flow;
-          if (node.next) this.addLink(children, passage, { to: toText(this.eval(node.next)) }, SETUP_CONTINUE_KEY);
+          if (node.next)
+            this.addLink(
+              children,
+              passage,
+              { to: toText(this.eval(node.next)) },
+              SETUP_CONTINUE_KEY,
+            );
           break;
         }
         case 'if': {
@@ -407,7 +484,13 @@ export class Story {
           break;
         }
         case 'prompt':
-          out.push({ t: 'prompt', var: node.var, input: node.input, key: node.key, ...this.display(node.args) });
+          out.push({
+            t: 'prompt',
+            var: node.var,
+            input: node.input,
+            key: node.key,
+            ...this.display(node.args),
+          });
           yield node;
           break;
         case 'ui': {
@@ -434,7 +517,10 @@ export class Story {
     this.displayDepth++;
     try {
       const parts = (args ?? []).map((a) => this.pieces(a).map(toText));
-      return { args: parts.map((p) => p.join('')), ...(parts.some((p) => p.length > 1) ? { parts } : {}) };
+      return {
+        args: parts.map((p) => p.join('')),
+        ...(parts.some((p) => p.length > 1) ? { parts } : {}),
+      };
     } finally {
       this.displayDepth--;
     }
@@ -447,10 +533,15 @@ export class Story {
       if (c) return this.pieces(c.value);
     }
     if ('fn' in e && e.fn === 'either') {
-      return this.pieces(e.args[this.chooser.choose(e.args.length, `${this.passage}:either`, this.displayDepth > 0)]!);
+      return this.pieces(
+        e.args[
+          this.chooser.choose(e.args.length, `${this.passage}:either`, this.displayDepth > 0)
+        ]!,
+      );
     }
     if ('op' in e && e.op === '+') {
-      const a = this.pieces(e.a), b = this.pieces(e.b);
+      const a = this.pieces(e.a),
+        b = this.pieces(e.b);
       if ([...a, ...b].every((v) => typeof v === 'string')) return [...a, ...b];
       // Numbers add up, and mixed types fail as they do anywhere else.
       return [binary('+', join(a), join(b))];
@@ -475,12 +566,21 @@ export class Story {
     const current = this.vars[name];
     if (current === undefined) throw new StoryError(`Unknown variable "${name}" (${where})`);
     if (typeOf(current) !== typeOf(value)) {
-      throw new StoryError(`Cannot store ${typeOf(value)} ${JSON.stringify(value)} in ${typeOf(current)} variable "${name}" (${where})`);
+      throw new StoryError(
+        `Cannot store ${typeOf(value)} ${JSON.stringify(value)} in ${typeOf(current)} variable "${name}" (${where})`,
+      );
     }
     this.vars[name] = value;
   }
 
-  private addLink(out: Out[], passage: Passage, target: LinkTarget, key: string, shown: ShownArgs = { args: [] }, role?: LinkRole): void {
+  private addLink(
+    out: Out[],
+    passage: Passage,
+    target: LinkTarget,
+    key: string,
+    shown: ShownArgs = { args: [] },
+    role?: LinkRole,
+  ): void {
     const id = this.nextLinkId++;
     const o: Out = { t: 'link', id, key, ...(role ? { role } : {}), ...shown };
     const entry: LinkEntry = { passage, replace: target.replace ?? false, container: out, out: o };
@@ -529,7 +629,8 @@ export class Story {
     switch (fn) {
       case 'random': {
         const [lo, hi] = args;
-        if (typeof lo !== 'number' || typeof hi !== 'number') throw new ValueError('random needs two numbers');
+        if (typeof lo !== 'number' || typeof hi !== 'number')
+          throw new ValueError('random needs two numbers');
         return lo + this.chooser.choose(hi - lo + 1, site, this.displayDepth > 0);
       }
       case 'num':

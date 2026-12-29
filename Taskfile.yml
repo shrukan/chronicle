@@ -58,6 +58,7 @@ tasks:
     cmds:
       - npx tsc -b
       - task: frontend:lint
+      - task: tools:lint
       - task: engine:test
       - task: tools:test
       - task: frontend:test
@@ -138,6 +139,13 @@ tasks:
     desc: Unit tests of the story engine.
     deps: [deps:install]
     cmd: npm test -w engine
+
+  tools:lint:
+    desc: "Check the formatting of the engine and the tools (Prettier; FIX=true to fix it)."
+    deps: [deps:install]
+    # Prettier is a dependency of the app.
+    dir: frontend
+    cmd: npx prettier {{if .FIX}}--write{{else}}--check{{end}} "../engine/src/**/*.ts" "../tools/*/src/**/*.ts"
 
   tools:test:
     desc: Tests of the story tester, the rules, the glossary and the translations.

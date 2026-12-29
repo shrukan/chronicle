@@ -190,7 +190,8 @@ export type Expr =
   | { cases: { cond?: Expr; value: Expr }[] }
   | { unknown: string };
 
-export type BinaryOp = '==' | '!=' | '<' | '<=' | '>' | '>=' | '&&' | '||' | '+' | '-' | '*' | '/' | '%';
+export type BinaryOp =
+  '==' | '!=' | '<' | '<=' | '>' | '>=' | '&&' | '||' | '+' | '-' | '*' | '/' | '%';
 
 /**
  * Built-in functions. `either` picks one argument, `random` an integer in a range,
@@ -198,7 +199,8 @@ export type BinaryOp = '==' | '!=' | '<' | '<=' | '>' | '>=' | '&&' | '||' | '+'
  * counts entries equal to x, `max`/`min` take numbers or one list, `replace(text, from, to)`
  * replaces every occurrence in a text.
  */
-export type FnName = 'either' | 'random' | 'num' | 'str' | 'array' | 'shuffled' | 'max' | 'min' | 'count' | 'replace';
+export type FnName =
+  'either' | 'random' | 'num' | 'str' | 'array' | 'shuffled' | 'max' | 'min' | 'count' | 'replace';
 
 // ---------------------------------------------------------------------------
 // Text
@@ -356,7 +358,8 @@ export interface RulesTranslation {
   sections: Record<string, { title: string; body: RuleBlockText[]; from: string }>;
 }
 /** `image`: a copy of the picture with translated labels (`de/knowledge`); otherwise the English one. */
-export type RuleBlockText = string | { list?: string[]; example?: string[]; image?: string; alt?: string };
+export type RuleBlockText =
+  string | { list?: string[]; example?: string[]; image?: string; alt?: string };
 
 /** A translation of the glossary; `from`: `textHash` of the English `[term, text]`. */
 export interface GlossaryTranslation {
